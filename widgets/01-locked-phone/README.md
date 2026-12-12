@@ -1,12 +1,14 @@
-# Locked Phone + Aura cast frame
+# Persephone's Phone (standalone)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="360" alt="Locked Phone + Aura cast frame example art"></p>
+<p align="center"><img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="360" alt="Persephone's Phone example art"></p>
 
-12-app phone locked to one size (194cqw glass). Tapping an app opens it full screen over the home grid; the home bar or the icon closes it. Photos uses fixed 28.1cqw grid tracks so an opened photo never pushes past the bezel, and casts to the Aura frame below. Spotify-style Music app scrolls inside the glass (overflow-y:auto).
+Persephone's Phone: a 12-app phone locked to one size (194cqw glass), themed for the Dread Queen and Spring. Tapping an app opens it full screen over the home grid; the home bar or the icon closes it. In Photos, tapping a picture opens it full screen inside the phone glass; tap it again to close. **The phone is completely standalone:** there is no photo frame attached, nothing is cast anywhere, and nothing sits below or bleeds past the bezel. If you want a frame, use the separate [Aura Photo Frame](../02-aura-photo-frame/). Example Messages threads: Hades, Styx (still joking about the Meadow of Enna), Melinoe, Dionysus and Hecate. The Music app plays real public-domain / CC example tracks and scrolls inside the glass.
 
 **File to copy:** [`phone.html`](phone.html)
 
 ## What to customize
+
+Swap the Persephone/Hades example text in every app for your own character. Photos is just a gallery inside the phone: tap to open full screen, tap again to close. (There is no frame and nothing to wire up.)
 
 Apps: Photos, Messages, Notes, Music, Calendar, Oracle (feed), Treasury (bank/inventory), Seasons (counter), Settings, Profile (tabbed), Openers (10), Bot Info (tabbed). Icons are Unicode-6 era emoji only.
 
@@ -27,5 +29,5 @@ Apps: Photos, Messages, Notes, Music, Calendar, Oracle (feed), Treasury (bank/in
 
 - Paste the whole file into the character **Description** (bio) field. It is inline CSS only: no `<style>`, no `class=`, no `position`, no `transform`.
 - Swap any example image URL (`https://ella.janitorai.com/media-approved/...`) for your own Janitor Media Library URL.
-- Replace `https://example.com/your-audio*.mp3` with your own audio (Catbox or File Garden).
+- Audio: every `<audio>` already points at a real, working public-domain / CC example track (credits in the [root README](../../README.md)). Swap in your own Catbox mp3 (File Garden as backup) when you publish.
 - If you rename a `name="uw-..."` group, rename every member of that group the same way.

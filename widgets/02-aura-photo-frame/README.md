@@ -1,8 +1,8 @@
-# Aura Photo Frame
+# Underworld & Spring Digital Photo Frame (Aura-style)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="360" alt="Aura Photo Frame example art"></p>
+<p align="center"><img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="360" alt="Underworld & Spring Digital Photo Frame example art"></p>
 
-3:4 portrait name-brand style digital frame: charcoal bezel, ivory mat, neck and stand. Tap a thumbnail to show it on the frame; tap it again to return to the idle clock.
+A **standalone** 3:4 portrait digital frame (charcoal bezel, ivory mat, neck and stand) with its own four-thumbnail photo switcher, using the live Hades & Persephone example portraits (queen, descent, recognition, sovereignty). Tap a thumbnail to show it on the frame; tap it again to return to the idle clock. It has no dependency on the phone widget or any other widget, so you can drop it into any card.
 
 **File to copy:** [`aura-frame.html`](aura-frame.html)
 
@@ -21,5 +21,5 @@ Swap the idle text, captions and the four thumbnails. Add more by copying one la
 
 - Paste the whole file into the character **Description** (bio) field. It is inline CSS only: no `<style>`, no `class=`, no `position`, no `transform`.
 - Swap any example image URL (`https://ella.janitorai.com/media-approved/...`) for your own Janitor Media Library URL.
-- Replace `https://example.com/your-audio*.mp3` with your own audio (Catbox or File Garden).
+- Audio: every `<audio>` already points at a real, working public-domain / CC example track (credits in the [root README](../../README.md)). Swap in your own Catbox mp3 (File Garden as backup) when you publish.
 - If you rename a `name="uw-..."` group, rename every member of that group the same way.

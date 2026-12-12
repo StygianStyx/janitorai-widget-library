@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Locked Phone + Aura frame widget (Hades & Persephone theme). Janitor-safe inline CSS only. CC0."""
+"""Persephone's Phone: a standalone Locked Phone widget (Hades & Persephone theme). No photo frame attached.
+The Aura photo frame is its own widget (widgets/02-aura-photo-frame). Janitor-safe inline CSS only. CC0."""
 from pathlib import Path
 from html import escape
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tracks import TRACKS as TRACKDATA
 
 NAVY = "#120f18"
 NAVY2 = "#1a1622"
@@ -19,7 +23,7 @@ SANS = "-apple-system,'Segoe UI',Nunito,sans-serif"
 SCRIPT = "Georgia,Times,serif"
 SUM = "display:block;list-style:none;cursor:pointer;"
 APPS = "user-content-uw-phone-apps"
-CAST = "user-content-uw-cast"
+PHOTO = "user-content-uw-photo"
 TRACKS = "user-content-uw-tracks"
 MSGS = "user-content-uw-msgs"
 ALBUMS = "user-content-uw-albums"
@@ -38,12 +42,6 @@ STATUS_H = 12
 HOMEBAR_H = 8
 STAGE_OVER = 4.3478   # (stage width - phone width)/2, in phone cqw = 4% of stage / 0.92
 STAGE_W = 108.6957    # stage width in phone cqw
-# Aura frame well, phone cqw, measured from the stage top-left (filled in from headless measurement)
-WELL_L = 5.596
-WELL_TOP = 209.18
-WELL_W = 97.5
-WELL_H = 130.0
-WELL_GAP = round(WELL_TOP - (SCR_TOP + SCREEN_H), 3)
 # Negative pull for each photo body: distance from the opened body to the stage top (measured, then fixed).
 THUMB_H = 37.5
 PHOTO_PULL = {'01': 75.556, '02': 75.556, '03': 75.556, '04': 75.556, '05': 75.556, '06': 75.556, '07': 75.556, '08': 75.556, '09': 75.556}
@@ -55,7 +53,7 @@ THUMB_GAP = 1.6
 _dx0 = STAGE_OVER + SCR_L + 3
 PHOTO_DX = {f"{n:02d}": round(_dx0 + ((n - 1) % 3) * (THUMB_W + THUMB_GAP), 3) for n in range(1, 10)}
 ROW_PITCH = 20        # v8: 4 rows of 3 icons (12 apps)
-PHOTO_BODY_H = round(SCR_TOP + SCREEN_H + WELL_GAP + WELL_H, 3)
+PHOTO_BODY_H = round(SCR_TOP + SCREEN_H, 3)   # opened photo viewer = one glass, nothing below it
 APP_PULL = {}
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,31 +62,18 @@ _FILES = {"01":"example-01-avatar-hades.png","02":"example-02-avatar-persephone.
 LOCAL = {k: "../../assets/" + _FILES[n] for k, n in _MAP.items()}
 JANITOR = {k: "{{EXAMPLE_%s_URL}}" % n for k, n in _MAP.items()}
 
-TRACKLIST = [
-    ('Pomegranate Seeds', 'Example Artist', '3:12', 'https://example.com/your-audio-01.mp3'),  # <- replace with your own audio URL
-    ('Asphodel Meadows', 'Example Artist', '2:48', 'https://example.com/your-audio-02.mp3'),  # <- replace with your own audio URL
-    ('The Dread Queen', 'Example Artist', '4:05', 'https://example.com/your-audio-03.mp3'),  # <- replace with your own audio URL
-    ('Gold Beneath the Earth', 'Example Artist', '3:30', 'https://example.com/your-audio-04.mp3'),  # <- replace with your own audio URL
-    ('River of Silver', 'Example Artist', '2:56', 'https://example.com/your-audio-05.mp3'),  # <- replace with your own audio URL
-    ('Six Months of Spring', 'Example Artist', '3:44', 'https://example.com/your-audio-06.mp3'),  # <- replace with your own audio URL
-    ('Narcissus at Dusk', 'Example Artist', '3:08', 'https://example.com/your-audio-07.mp3'),  # <- replace with your own audio URL
-    ('Lantern in the Vault', 'Example Artist', '2:39', 'https://example.com/your-audio-08.mp3'),  # <- replace with your own audio URL
-    ('Obsidian Waltz', 'Example Artist', '4:12', 'https://example.com/your-audio-09.mp3'),  # <- replace with your own audio URL
-    ('The Sovereign Returns', 'Example Artist', '3:27', 'https://example.com/your-audio-10.mp3'),  # <- replace with your own audio URL
-    ('Garnet Hymn', 'Example Artist', '2:51', 'https://example.com/your-audio-11.mp3'),  # <- replace with your own audio URL
-    ('When the Meadow Wakes', 'Example Artist', '3:36', 'https://example.com/your-audio-12.mp3'),  # <- replace with your own audio URL
-]
+TRACKLIST = [(t["title"], t["composer"], t["dur"], t["url"]) for t in TRACKDATA]
 
 PRINTS_META = [
-    ("01", "g01", "Vault", "Example 5 &#183; portrait slot."),
-    ("02", "g02", "Vault", "Example 6 &#183; portrait slot."),
-    ("03", "g03", "Vault", "Example 7 &#183; portrait slot."),
-    ("04", "g04", "Spring", "Example 1 &#183; square slot."),
-    ("05", "g05", "Spring", "Example 2 &#183; square slot."),
-    ("06", "g06", "Spring", "Example 9 &#183; square slot."),
-    ("07", "g07", "Relics", "Example 10 &#183; square slot."),
-    ("08", "g08", "Relics", "Example 3 &#183; wide slot."),
-    ("09", "g09", "Relics", "Example 4 &#183; wide slot."),
+    ("01", "g01", "Vault", "Example 5 &#183; pomegranate &amp; Plouton&#39;s gold"),
+    ("02", "g02", "Vault", "Example 6 &#183; asphodel &amp; narcissus by moonlight"),
+    ("03", "g03", "Vault", "Example 7 &#183; the lantern and the key"),
+    ("04", "g04", "Spring", "Example 1 &#183; the bident sigil"),
+    ("05", "g05", "Spring", "Example 2 &#183; pomegranate &amp; narcissus crest"),
+    ("06", "g06", "Spring", "Example 9 &#183; lyre &amp; pomegranate"),
+    ("07", "g07", "Relics", "Example 10 &#183; album art"),
+    ("08", "g08", "Relics", "Example 3 &#183; underworld banner"),
+    ("09", "g09", "Relics", "Example 4 &#183; spring banner"),
 ]
 
 
@@ -119,11 +104,11 @@ class Builder:
 
 
     def photo_thumb(self, key, nid, alt, open_photo=None):
-        """Thumb in the Photos grid. Open: full-screen viewer on the phone + same photo on the Aura frame.
-        v5: no absolute panels. The Photos app is a stage-level layer, so an opened photo body can be pulled
-        up with a negative margin to the top of the stage and then paints the phone viewer (row 1) and the
-        frame well image (row 2) with fixed cqw offsets. Nested same-name details: tapping the open photo or
-        the frame image closes both. All cqw here are phone-container cqw (the layer copies the phone box).
+        """Thumb in the Photos grid. Open: the photo fills the phone glass (full screen inside the phone).
+        Tap the open photo again to close. Nothing is cast anywhere: the Aura frame is a separate widget.
+        No absolute panels: the Photos app is a stage-level layer, so an opened photo body is pulled up with a
+        negative margin to the top of the stage and paints the viewer over the glass with fixed cqw offsets.
+        All cqw here are phone-container cqw (the layer copies the phone box).
         """
         cap = alt
         for meta in PRINTS_META:
@@ -141,24 +126,14 @@ class Builder:
             f'border-radius:10.4cqw;overflow:hidden;background:#000;display:flex;align-items:center;'
             f'justify-content:center;pointer-events:auto;">{fit}</div>'
         )
-        frame_img = (
-            f'<div style="margin-top:{WELL_GAP}cqw;margin-left:{WELL_L}cqw;width:{WELL_W}cqw;height:{WELL_H}cqw;'
-            f'box-sizing:border-box;background:#1a1612;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);'
-            f'pointer-events:auto;">'
-            f'<div style="grid-area:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;">{fit}</div>'
-            f'<div style="grid-area:1/1;align-self:end;box-sizing:border-box;padding:1.4cqw 2cqw;'
-            f'background:linear-gradient(180deg,transparent,#0008);font-family:{SANS};'
-            f'font-size:2.2cqw;font-weight:500;letter-spacing:.08em;color:{CREAM};text-align:center;'
-            f'pointer-events:none;">Cast from the phone &#183; Example slot</div></div>'
-        )
         pull = PHOTO_PULL[nid]
         return (
-            f'<details name="{CAST}" id="user-content-uw-cast-{nid}"{opened} style="margin:0;padding:0;border:0;width:{THUMB_W}cqw;min-width:0;">'
+            f'<details name="{PHOTO}" id="user-content-uw-photo-{nid}"{opened} style="margin:0;padding:0;border:0;width:{THUMB_W}cqw;min-width:0;">'
             f'<summary style="{SUM}height:{THUMB_H}cqw;box-sizing:border-box;border-radius:1.6cqw;overflow:hidden;border:1px solid {GOLD}55;background:#000;">'
             f'{img(src, cap)}</summary>'
-            f'<details name="{CAST}" style="margin:0;padding:0;border:0;">'
+            f'<details name="{PHOTO}" style="margin:0;padding:0;border:0;">'
             f'<summary style="{SUM}">'
-            f'<div style="margin-top:-{pull}cqw;margin-left:-{PHOTO_DX[nid]}cqw;width:{STAGE_W}cqw;padding-top:{SCR_TOP}cqw;margin-bottom:-{PHOTO_BODY_H}cqw;box-sizing:border-box;opacity:.999;pointer-events:none;">{viewer}{frame_img}</div>'
+            f'<div style="margin-top:-{pull}cqw;margin-left:-{PHOTO_DX[nid]}cqw;width:{STAGE_W}cqw;padding-top:{SCR_TOP}cqw;margin-bottom:-{PHOTO_BODY_H}cqw;box-sizing:border-box;opacity:.999;pointer-events:none;">{viewer}</div>'
             f'</summary></details></details>'
         )
 
@@ -211,7 +186,7 @@ class Builder:
         ring = (
             f'<span style="display:inline-block;width:8cqw;height:8cqw;line-height:7cqw;box-sizing:border-box;'
             f'border:.8cqw solid {GOLD};border-radius:50%;text-align:center;font-family:{SERIF};font-style:italic;'
-            f'{t(3.6, 700, CREAM)}box-shadow:0 0 1.6cqw {GOLD}66,inset 0 0 1cqw {GOLD}44;">EX</span>'
+            f'{t(3.6, 700, CREAM)}box-shadow:0 0 1.6cqw {GOLD}66,inset 0 0 1cqw {GOLD}44;">P</span>'
         )
         return (
             f'<div style="grid-area:1/1;pointer-events:none;overflow:hidden;box-sizing:border-box;'
@@ -220,13 +195,13 @@ class Builder:
             f'border:1px solid {GOLD}40;text-align:center;box-shadow:0 1cqw 3cqw #0007;">'
             f'<div style="display:flex;align-items:center;justify-content:center;gap:2cqw;">{ring}'
             f'<div style="{t(2.5, 700, GOLD)}letter-spacing:.16em;text-transform:uppercase;">'
-            f'Widget text &#183; date &#183; place</div></div>'
+            f'Dread Queen &#183; Spring &#183; Underworld</div></div>'
             f'<div style="margin:.2cqw 0;{t(11, 300, CREAM)}line-height:1;letter-spacing:-.04em;">9:41</div>'
             f'<div style="font-family:{SERIF};font-style:italic;{t(3.6, 400, CREAM2)}">'
-            f'Your character&#39;s lock-screen line.</div></div>'
-            + note("Messages", "now", "Example notification text goes here.", RED2)
-            + note("Calendar", "tonight", "Example event reminder goes here.")
-            + note("Notes", "draft", "Example note preview goes here.", "#5fb08a")
+            f'Queen below, spring above.</div></div>'
+            + note("Messages", "now", "Hades: Your basalt seat is dusted. Come when ready.", RED2)
+            + note("Calendar", "tonight", "Spring equinox: Despoina ascends at dawn.")
+            + note("Notes", "draft", "Six seeds counted. The household is in order.", "#5fb08a")
             + "</div>"
         )
 
@@ -253,7 +228,7 @@ class Builder:
 
 
     def app_layer(self, i, label, glyph, grad, inner, badge="", open_app=False, scroll=True, bg=None):
-        """Stage-level app layer (outside the clipped glass so Photos can reach the frame).
+        """Stage-level app layer (outside the clipped glass so an opened photo can cover the whole screen).
         Summary = icon placed by margins; open body pulled up to the glass top with a negative margin.
         opacity:.999 makes the body a stacking context so it paints over the other icons."""
         R, TOP = ROW_PITCH, 2
@@ -277,7 +252,7 @@ class Builder:
         if pull is None:
             pull = round(icon_top + (R - 2), 3)
         if label == "Photos":
-            # Body spans the whole stage (phone row + gap + frame row) so opened photos can reach the frame.
+            # Body spans the stage width so an opened photo can paint over the whole glass.
             body_box = (
                 f'<div style="margin-top:-{pull}cqw;margin-left:-{STAGE_OVER}cqw;width:{STAGE_W}cqw;'
                 f'opacity:.999;pointer-events:none;">'
@@ -317,7 +292,7 @@ class Builder:
             return (f'<div style="display:grid;grid-template-columns:{THUMB_W}cqw {THUMB_W}cqw {THUMB_W}cqw;gap:{THUMB_GAP}cqw;'
                     f'justify-content:start;align-items:start;">{"".join(cells)}</div>')
         tip = (f'<p style="margin:2cqw 0 0;{t(2.6, 400, MUTED)}font-style:italic;">'
-               f'Tap a photo to view it full screen and cast it to the frame. Tap again to close.</p>')
+               f'Tap a photo to open it full screen in the phone. Tap it again to close.</p>')
         a = grid(self.photo_thumb("g01", "01", "Example 5", open_photo), self.photo_thumb("g02", "02", "Example 6", open_photo), self.photo_thumb("g03", "03", "Example 7", open_photo)) + tip
         b = grid(self.photo_thumb("g04", "04", "Example 1", open_photo), self.photo_thumb("g05", "05", "Example 2", open_photo), self.photo_thumb("g06", "06", "Example 9", open_photo)) + tip
         c = grid(self.photo_thumb("g07", "07", "Example 10", open_photo), self.photo_thumb("g08", "08", "Example 3", open_photo), self.photo_thumb("g09", "09", "Example 4", open_photo)) + tip
@@ -352,11 +327,12 @@ class Builder:
             return f'<b style="align-self:center;{t(2.3, 700, MUTED)}letter-spacing:.1em;text-transform:uppercase;">{s}</b>'
         def thread(rows):
             return f'<div style="display:flex;flex-direction:column;gap:1.3cqw;">{rows}</div>'
-        one = thread(stamp("Contact one &#183; 9:12 PM") + bub("Incoming message example. Swap in your own text.") + bub("Outgoing reply example.", True) + bub("Another incoming line."))
-        two = thread(stamp("Contact two &#183; yesterday") + bub("Example thread number two.") + bub("Reply goes here.", True))
-        three = thread(stamp("Contact three &#183; Monday") + bub("Example thread number three.") + bub("Short reply.", True) + stamp("Read"))
-        four = thread(stamp("Drafts") + bub("An unsent draft your character never sent.", True) + stamp("Not sent"))
-        return self.head("Messages", "4") + self._tabs(MSGS, [("One", one), ("Two", two), ("Three", three), ("Drafts", four)])
+        one = thread(stamp("Hades &#183; 9:12 PM") + bub("Your basalt seat is dusted. The Great Hall is lit.") + bub("On my way. Ask first, as always.", True) + bub("Always. I take nothing that is not freely yielded."))
+        two = thread(stamp("Dionysus (Zagreus) &#183; yesterday") + bub("Rebirth rites at the vine terrace tonight. Bring the mysteries.") + bub("Save me a cup of pomegranate wine.", True))
+        three = thread(stamp("Melino&euml; &#183; Monday") + bub("The wandering dead are quiet. The crossroads hold.") + bub("Thank you, little twilight. Keep the lantern lit.", True) + bub("Yet madness may also be mercy when the body's debt is too cruel. I stayed with the dying tonight.") + bub("The saffron veil is finished. The Moirai send word.") + stamp("Read"))
+        four = thread(stamp("Hecate &#183; Sunday") + bub("Torches are lit at the crossroads.") + bub("Light the long road home.", True))
+        five = thread(stamp("Styx &#183; Sunday") + bub("Do you still remember the Meadow of Enna? You swore the narcissus was following you.") + bub("It was. Gaia&#39;s flowers have no manners. I still laugh about it.", True) + bub("You were so serious. I swore an oath on the river that I would never tell anyone. I only told the whole house."))
+        return self.head("Messages", "5") + self._tabs(MSGS, [("Hades", one), ("Styx", five), ("Melino&euml;", three), ("Dionysus", two), ("Hecate", four)])
 
 
     def notes(self):
@@ -364,9 +340,9 @@ class Builder:
             return (f'<div style="padding:3cqw;border-radius:3.4cqw;background:#16131c;border:1px solid {c}44;margin:0 0 2.4cqw;">'
                     f'<div style="{t(2.4, 700, c)}letter-spacing:.16em;text-transform:uppercase;margin-bottom:1cqw;">{title}</div>{body}</div>')
         return (self.head("Notes", "3")
-            + card("Note title", f'<p style="margin:0;font-family:{SERIF};font-style:italic;{t(3.3, 400, CREAM)}">A handwritten-feeling note. Replace with a letter, a list, or a secret your character keeps.</p>')
-            + card("Second note", f'<p style="margin:0;{t(3.05, 400, CREAM)}">Plain note text. Notes scroll inside the locked screen, so long text never stretches the phone.</p>', "#5fb08a")
-            + card("Third note", f'<p style="margin:0;{t(3.0, 400, SOFT)}">A short list: item one &#183; item two &#183; item three.</p>', RED2))
+            + card("Pomegranate ledger", f'<p style="margin:0;font-family:{SERIF};font-style:italic;{t(3.3, 400, CREAM)}">Six seeds, six months. A handwritten-feeling note: swap in a letter, a list, or a secret your character keeps.</p>')
+            + card("The household", f'<p style="margin:0;{t(3.05, 400, CREAM)}">Thanatos at the gate, Hypnos on the stair, Nyx at the veil, Cerberus at the threshold: blood remembers blood. Notes scroll inside the locked screen, so long text never stretches the phone.</p>', "#5fb08a")
+            + card("Vault checklist", f'<p style="margin:0;{t(3.0, 400, SOFT)}">Gold &#183; silver &#183; garnet &#183; obsidian.</p>', RED2))
 
 
     def music(self, open_track=None):
@@ -410,7 +386,7 @@ class Builder:
         banner = (
             f'<div style="display:flex;align-items:center;gap:2.4cqw;height:19cqw;box-sizing:border-box;padding:1.5cqw 0;">'
             f'{tile(16, 8)}'
-            f'<div style="min-width:0;"><div style="font-size:3cqw;font-weight:700;line-height:1.2;color:{sp_white};">Liked Songs</div>'
+            f'<div style="min-width:0;"><div style="font-size:3cqw;font-weight:700;line-height:1.2;color:{sp_white};">Underworld Mix</div>'
             f'<div style="margin-top:.6cqw;font-size:2.2cqw;line-height:1.3;color:{sp_muted};">Tap a song to play.</div></div></div>'
         )
         rows = []
@@ -439,14 +415,14 @@ class Builder:
         head = (
             f'<div style="height:{HEAD}cqw;box-sizing:border-box;overflow:hidden;">'
             f'<div style="display:flex;align-items:center;justify-content:space-between;padding:0 0 1cqw;">'
-            f'<b style="font-size:4.2cqw;font-weight:700;color:{sp_white};">Liked Songs</b>'
+            f'<b style="font-size:4.2cqw;font-weight:700;color:{sp_white};">Underworld Mix</b>'
             f'<span style="padding:.45cqw 1.6cqw;border-radius:2cqw;border:.28cqw solid {sp_green};'
             f'font-size:1.8cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{sp_hi};">Premium</span></div>'
-            f'<div style="font-size:2.2cqw;color:{sp_muted};">Example playlist &#183; {len(TRACKLIST)} songs, {mins}+ min</div></div>'
+            f'<div style="font-size:2.2cqw;color:{sp_muted};">Hades &amp; Persephone &#183; {len(TRACKLIST)} songs, {mins}+ min</div></div>'
         )
         foot = (
             f'<div style="height:{FOOT}cqw;box-sizing:border-box;overflow:hidden;padding-top:1.6cqw;font-size:1.9cqw;line-height:1.3;color:{sp_muted};">'
-            f'Credit your artists and licenses here. Every audio URL is a placeholder: replace https://example.com/your-audio-NN.mp3. '
+            f'Public-domain, CC0 and CC BY recordings. Credits in the repo README (Clair de Lune: Laurens Goedhart, CC BY; Prelude Op. 28 No. 4: Ivan Ilić, CC BY 3.0). Swap in your own audio. '
             f'</div>'
         )
         scroll = (
@@ -467,9 +443,9 @@ class Builder:
                     f'<div style="width:14cqw;text-align:center;"><b style="display:block;{t(5.2, 700, accent)}line-height:1;">{day}</b>'
                     f'<span style="{t(2.3, 700, MUTED)}letter-spacing:.12em;text-transform:uppercase;">{mon}</span></div>'
                     f'<div><b style="display:block;{t(3.2, 700, CREAM)}">{title}</b><span style="{t(2.7, 400, SOFT)}">{sub}</span></div></div>')
-        return (self.head("Calendar", "Mar") + ev("20", "Mar", "Spring equinox", "Example event. The meadow wakes.", RED2)
-            + ev("21", "Mar", "Event two", "Example description.") + ev("01", "Apr", "Event three", "Example description.")
-            + ev("22", "Sep", "Autumn equinox", "Example event. The return below.", "#5fb08a"))
+        return (self.head("Calendar", "Mar") + ev("20", "Mar", "Spring equinox", "The meadow wakes. Despoina ascends.", RED2)
+            + ev("21", "Mar", "Festival of Mysteries", "Example event. Dionysus hosts the rebirth rites.") + ev("01", "Apr", "Vault audit", "Example event. Plouton counts the gems and gold.") + ev("13", "Dec", "Ambrosia in bed with Hades", "Example event. Do not disturb. Thanatos guards the door.", RED2) + ev("14", "Dec", "Cerberus walk", "Example event. Hades insists on carrying the leash.")
+            + ev("22", "Sep", "Autumn equinox", "The descent. Recognition. Cerberus bows.", "#5fb08a"))
 
 
     def never_settle(self):
@@ -478,8 +454,8 @@ class Builder:
                     f'<b style="{t(3.0, 700, CREAM)}">{who}</b><span style="{t(2.3, 400, MUTED)}">{when}</span></div>'
                     f'<div style="{t(2.9, 400, SOFT)}margin-top:.4cqw;">{text}</div></div>')
         return (self.head("Oracle", "Feed")
-            + f'<div style="padding:2cqw 2.4cqw;margin:0 0 2cqw;border-radius:3cqw;background:{GOLD}18;border:1px solid {GOLD}55;{t(2.7, 700, GOLD)}">Pinned: an example social or group-chat feed.</div>'
-            + row("Account one", "Example post text.", "2h") + row("Account two", "Example reply text.", "1h") + row("You", "Example post by the phone&#39;s owner.", "now"))
+            + f'<div style="padding:2cqw 2.4cqw;margin:0 0 2cqw;border-radius:3cqw;background:{GOLD}18;border:1px solid {GOLD}55;{t(2.7, 700, GOLD)}">Pinned: the Oracle feed. An example social or group-chat feed.</div>'
+            + row("Hermes", "Word from above: the meadow is waking early this year.", "2h") + row("Nyx", "Dusk is gentle tonight. Rest, house of Aïdes.", "1h") + row("Persephone", "Two seats, two offices. The house stands.", "now"))
 
 
     def bank(self):
@@ -492,8 +468,8 @@ class Builder:
             + f'<div style="padding:3cqw;margin:0 0 2.4cqw;border-radius:3.4cqw;background:#16131c;border:1px solid {GOLD}55;text-align:center;">'
             f'<div style="{t(2.4, 700, GOLD)}letter-spacing:.16em;text-transform:uppercase;">Balance</div>'
             f'<div style="font-family:{SERIF};{t(9, 500, CREAM)}line-height:1.1;margin:.6cqw 0;">&#9670; 1,000</div>'
-            f'<div style="{t(2.6, 400, MUTED)}">Example banking or inventory app.</div></div>'
-            + line("Income example", "+250", "Example line", True) + line("Expense example", "-80", "Example line") + line("Item example", "x3", "Example line"))
+            f'<div style="{t(2.6, 400, MUTED)}">Pluto&#39;s vaults. An example banking or inventory app.</div></div>'
+            + line("Gold ingots", "+250", "Tribute from the deep veins", True) + line("Silver of the river", "-80", "Spent on the Festival of Mysteries") + line("Garnet seeds", "x6", "Kept in the crystal bowl"))
 
 
     def sober(self):
@@ -510,8 +486,9 @@ class Builder:
             return (f'<div style="padding:2.2cqw 0;border-bottom:1px solid {CREAM}14;"><div style="display:flex;justify-content:space-between;gap:2cqw;">'
                     f'<b style="{t(3.15, 600, CREAM)}">{lab}</b><span style="{t(3.0, 400, GOLD)}">{right}</span></div>'
                     + (f'<div style="{t(2.5, 400, MUTED)}">{sub}</div>' if sub else "") + "</div>")
-        return (self.head("Settings", "About") + row("Name", "Character Name", "Short one-line descriptor.")
-            + row("Home", "Example place", "Where the story is set.") + row("Wallpaper", "Example 8", "Swap {{EXAMPLE_08_URL}} for your own 9:16 image.")
+        return (self.head("Settings", "About") + row("Name", "Persephone (Despoina)", "Dread Queen. Sovereign equal of Hades.")
+            + row("Home", "The Underworld", "An oikos of mineral fire, gemstone veins and asphodel.")
+            + row("Household", "Hades, Dionysus, Melinoë", "Cerberus keeps the threshold.") + row("Wallpaper", "Example 8", "Swap in your own 9:16 image.")
             + row("Theme", "Obsidian &amp; Gold", "Hades &amp; Persephone palette."))
 
 
@@ -540,16 +517,19 @@ class Builder:
         return f'<p style="margin:0;{t(2.7, 600, c)}line-height:1.5;">' + " &#183; ".join(words) + "</p>"
 
     def profile_app(self):
-        about = (self._card("Contact", self._kv("Name", "Character Name") + self._kv("Age", "Adult (21+)") + self._kv("Role", "Who they are to {{user}}.") + self._kv("Lives", "Example location.", last=True))
-            + self._card("The premise", self._p("Two or three sentences that set up the scene. Keep spoilers in the private definition.", mb=0), RED2, f"{RED}55", mb=0))
-        look = self._card("Appearance", self._kv("Build", "Example") + self._kv("Hair", "Example") + self._kv("Eyes", "Example") + self._kv("Wearing", "Example", last=True), mb=0)
-        voice = self._card("Voice", self._p("How they talk.", mb=1.4) + f'<div style="font-family:{SERIF};font-style:italic;{t(3.0, 400, CREAM2)}line-height:1.45;">&#8220;An example quote.&#8221;<br>&#8220;A second example quote.&#8221;</div>', mb=0)
-        likes = self._card("Likes", self._pills(["pomegranates", "spring rain", "old gold", "quiet halls"]), GOLD, f"{GOLD}33", mb=1.6) + self._card("Dislikes", self._pills(["example", "example", "example"], c=SOFT), RED2, f"{RED}44", mb=0)
+        about = (self._card("Contact", self._kv("Name", "Persephone") + self._kv("Age", "Adult (21+)") + self._kv("Role", "Dread Queen, sovereign equal of Hades.") + self._kv("Lives", "The Underworld, an oikos of gemstone and asphodel.", last=True))
+            + self._card("The premise", self._p("Queen-right is older than the king: a basalt seat already waits beside his obsidian-and-gold throne. Two or three sentences set up the scene; keep spoilers in the private definition.", mb=0), RED2, f"{RED}55", mb=0))
+        look = self._card("Appearance", self._kv("Build", "Tall, regal") + self._kv("Hair", "Dark waves, asphodel and gold") + self._kv("Eyes", "Garnet red") + self._kv("Wearing", "Obsidian gown, gold thread", last=True), mb=0)
+        voice = self._card("Voice", self._p("Calm, low and sovereign. Warm as spring when she chooses.", mb=1.4) + f'<div style="font-family:{SERIF};font-style:italic;{t(3.0, 400, CREAM2)}line-height:1.45;">&#8220;No sun commands here, yet nothing withers without purpose.&#8221;<br>&#8220;Spring is mine to give. The dark is mine to keep.&#8221;</div>', mb=0)
+        likes = self._card("Likes", self._pills(["pomegranates", "spring rain", "old gold", "quiet halls"]), GOLD, f"{GOLD}33", mb=1.6) + self._card("Dislikes", self._pills(["being decided for", "locked doors", "withered altars"], c=SOFT), RED2, f"{RED}44", mb=0)
         return self.head("Profile", "Contact") + self._tabs("user-content-uw-profile", [("About", about), ("Look", look), ("Voice", voice), ("Likes", likes)])
 
 
     def openers(self):
-        rows = [(str(i), f"Opener {i} title", "time &#183; place", "One-line teaser for this greeting.") for i in range(1, 10)]
+        titles = [("The Meadow at Dawn", "equinox &#183; above"), ("The Descent", "dusk &#183; the chariot"), ("Recognition", "night &#183; Asphodel"),
+                  ("The Basalt Seat", "evening &#183; the throne room"), ("River Styx at Dusk", "dusk &#183; Charon&#39;s ferry"), ("Melino&euml;&#39;s Crossroads", "twilight &#183; below"),
+                  ("The Ascent", "dawn &#183; the stair"), ("The Vault of Plouton", "night &#183; gold and gems"), ("Festival of Mysteries", "evening &#183; the vine terrace")]
+        rows = [(str(i), ti, wh, "One-line teaser for this greeting.") for i, (ti, wh) in enumerate(titles, 1)]
         rows.append(("10", "Your Own Scene", "Open-ended", "The player chooses when, where and who they are."))
         out = []
         for n, title, when, tease in rows:
@@ -563,9 +543,9 @@ class Builder:
 
 
     def bot_info(self):
-        tags = self._card("Tags", self._pills(["Tag", "Tag", "Tag", "Tag"], c=GOLD), GOLD, f"{GOLD}33", mb=1.8) + self._card("Content notes", self._p("List content warnings here.", c=SOFT, mb=0), RED2, f"{RED}55", mb=0)
+        tags = self._card("Tags", self._pills(["Underworld", "Chthonic myth", "Sovereign couple", "Oikos"], c=GOLD), GOLD, f"{GOLD}33", mb=1.8) + self._card("Content notes", self._p("List content warnings here. Example: mythic themes, grief, mature romance.", c=SOFT, mb=0), RED2, f"{RED}55", mb=0)
         play = self._card("Your persona", self._p("Your persona is the only source of truth for you. Play any gender, any life.", mb=0)) + self._card("No godmoding", self._p("The bot never writes your words, thoughts or actions. Every reply ends on your turn.", mb=0), RED2, f"{RED}44", mb=0)
-        lore = self._card("Lorebook", self._p("List keyword-triggered lorebook entries here.", c=SOFT, mb=0), mb=0)
+        lore = self._card("Lorebook", self._p("List keyword-triggered lorebook entries here. Example: Dionysus, Melino&euml;, Cerberus, Hecate, Nyx.", c=SOFT, mb=0), mb=0)
         return self.head("Bot Info", "Card") + self._tabs("user-content-uw-botinfo", [("Tags", tags), ("Play", play), ("Lore", lore)])
 
 
@@ -585,7 +565,7 @@ class Builder:
 
     def phone(self, open_app=None, open_photo=None, open_album=None, open_track=None):
         """Phone shell + glass. Home screen only (wallpaper, status bar, widgets).
-        App layers, icon summaries and the home bar are stage-level layers in cast_stage()."""
+        App layers, icon summaries and the home bar are stage-level layers in stage()."""
         body = (
             f'<div style="display:grid;grid-template-columns:minmax(0,1fr);">'
             f'{self.wallpaper()}'
@@ -644,49 +624,11 @@ class Builder:
         return "".join(self.app_layer(i, lab, g, grad, inner, bd, open_app=(open_app == lab)) for i, (lab, g, grad, inner, bd) in enumerate(apps))
 
 
-    def photo_frame(self):
-        """Full-width Aura-style 3:4 desk frame, wider than the 92% phone. Idle: warm clock."""
-        standby = (
-            f'<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;'
-            f'align-items:center;justify-content:center;text-align:center;padding:6cqw 5cqw;'
-            f'background:radial-gradient(circle at 50% 28%,#2a2433,#16131c 58%,#0b0a0f);">'
-            f'<div style="font-family:{SERIF};font-size:13cqw;font-weight:500;line-height:1;color:#d4af37;">9:41</div>'
-            f'<div style="margin-top:1.8cqw;font-family:{SERIF};font-size:3.2cqw;letter-spacing:.18em;'
-            f'text-transform:uppercase;color:#e6d7a8;">Example frame idle text</div>'
-            f'<i style="display:block;width:16cqw;height:.2cqw;margin:3cqw auto 2.8cqw;background:#d4af37;"></i>'
-            f'<div style="font-family:{SANS};font-size:2.8cqw;font-weight:500;letter-spacing:.04em;line-height:1.35;color:#c9ccd6;">'
-            f'Tap a photo in the phone<br>to cast it here</div></div>'
-        )
-        charcoal = "linear-gradient(180deg,#3c3f44 0%,#2c2e32 22%,#1f2124 100%)"
-        return (
-            f'<div id="user-content-uw-frame" style="width:100%;margin:4.5cqw auto 0;">'
-            f'<div style="padding:.65cqw .65cqw 0;border-radius:.85cqw;background:{charcoal};'
-            f'box-shadow:0 .08cqw 0 #111,0 .6cqw 1.2cqw #0005,0 2cqw 4.5cqw #0006,'
-            f'inset 0 .1cqw .2cqw #ffffff20,inset 0 -.08cqw .15cqw #0008;">'
-            f'<div style="padding:4.5cqw;background:linear-gradient(180deg,#faf7f1,#f3eee6);'
-            f'box-shadow:inset 0 0 0 .1cqw #e6dfd2,inset 0 .25cqw .5cqw #0001;">'
-            f'<div style="width:100%;aspect-ratio:3/4;background:#1a1612;overflow:hidden;'
-            f'box-shadow:inset 0 0 0 .1cqw #0003;">{standby}</div></div>'
-            f'<div style="height:2.5cqw;line-height:2.5cqw;text-align:center;font-family:{SANS};'
-            f'font-size:1.35cqw;font-weight:500;letter-spacing:.36em;text-transform:lowercase;color:#9a9690;">aura</div>'
-            f'</div>'
-            f'<div style="width:16cqw;height:.55cqw;margin:0 auto;background:linear-gradient(180deg,#4a4d52,#2a2c30);'
-            f'box-shadow:0 .15cqw .25cqw #0005;"></div>'
-            f'<div style="width:10cqw;height:1.6cqw;margin:0 auto;border-radius:0 0 .35cqw .35cqw;'
-            f'background:linear-gradient(180deg,#3a3d42,#1c1e22 70%,#141518);'
-            f'box-shadow:0 .35cqw .5cqw #0005;"></div>'
-            f'<div style="width:64cqw;height:2.4cqw;margin:.15cqw auto 0;border-radius:50%;'
-            f'background:radial-gradient(ellipse at 50% 30%,#0006,transparent 68%);"></div>'
-            f'</div>'
-        )
-
-
-    def cast_stage(self, open_app=None, open_photo=None, open_album=None, open_track=None):
+    def stage(self, open_app=None, open_photo=None, open_album=None, open_track=None):
         return (
             f'<div id="user-content-uw-stage" style="display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;width:100%;margin:0 auto;">'
             f'<div style="grid-area:1/1;">'
             f'{self.phone(open_app=open_app, open_photo=open_photo, open_album=open_album, open_track=open_track)}'
-            f'{self.photo_frame()}'
             f'</div>'
             f'{self.app_layers(open_app=open_app, open_photo=open_photo, open_album=open_album, open_track=open_track)}'
             f'{self.home_bar(open_home=(open_app is None))}'
@@ -695,10 +637,10 @@ class Builder:
 
     def card_inner(self, open_app=None, open_photo=None, open_album=None, open_track=None):
         title = (f'<div style="text-align:center;margin:0 0 12px;padding:0 8px;">'
-            f'<div style="font-family:{SERIF};font-size:0.62rem;letter-spacing:0.28em;color:{GOLD};text-transform:uppercase;">Subtitle &#183; time &#183; place</div>'
-            f'<div style="font-family:{SERIF};font-size:1.7rem;color:{CREAM};line-height:1.2;margin:4px 0;">Character&#39;s Phone</div>'
-            f'<div style="font-family:{SANS};font-style:italic;color:{SOFT};font-size:0.92rem;">an example tagline in italics.</div></div>')
-        return f'<div style="padding:0 8px 28px;font-family:{SANS};text-align:left;">' + title + self.cast_stage(open_app=open_app, open_photo=open_photo, open_album=open_album, open_track=open_track) + '</div>'
+            f'<div style="font-family:{SERIF};font-size:0.62rem;letter-spacing:0.28em;color:{GOLD};text-transform:uppercase;">The Dread Queen &#183; Spring &#183; Underworld</div>'
+            f'<div style="font-family:{SERIF};font-size:1.7rem;color:{CREAM};line-height:1.2;margin:4px 0;">Persephone&#39;s Phone</div>'
+            f'<div style="font-family:{SANS};font-style:italic;color:{SOFT};font-size:0.92rem;">no sun commands here, yet nothing withers without purpose.</div></div>')
+        return f'<div style="padding:0 8px 28px;font-family:{SANS};text-align:left;">' + title + self.stage(open_app=open_app, open_photo=open_photo, open_album=open_album, open_track=open_track) + '</div>'
 
 
     def theme_song(self, open_song=False):
@@ -706,7 +648,7 @@ class Builder:
 
 
     def hook(self):
-        return '<p style="text-align:center;margin:16px 12px;">Your one-line listing hook goes here.</p>'
+        return '<p style="text-align:center;margin:16px 12px;">Persephone&#39;s Phone: a standalone, locked-size phone widget. Swap in your own character and text.</p>'
 
 
     def wrapper(self, inner):
@@ -724,7 +666,7 @@ PREVIEW_CHROME = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Locked Phone preview</title>
+<title>Persephone's Phone preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -737,7 +679,7 @@ PREVIEW_CHROME = """<!DOCTYPE html>
 </head>
 <body>
 <div class="stage">
-<p class="note">Local preview of the Locked Phone widget. The card HTML itself has no style or script tags.</p>
+<p class="note">Local preview of Persephone's Phone widget. The card HTML itself has no style or script tags.</p>
 __CARD__
 </div>
 </body>
@@ -758,7 +700,7 @@ def main():
     def w(name, **kw):
         (prev / name).write_text(chrome.replace("__CARD__", build("preview", **kw)), encoding="utf-8")
     w("phone_home.html")
-    w("phone_photos_cast.html", open_app="Photos", open_photo="01")
+    w("phone_photos.html", open_app="Photos", open_photo="01")
     w("phone_music.html", open_app="Music", open_track=1)
     w("phone_messages.html", open_app="Messages")
     w("phone_profile.html", open_app="Profile")

@@ -1,8 +1,10 @@
-# Photo Gallery + Cast Cards
+# Persephone's Gallery + Household Cards
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="360" alt="Photo Gallery + Cast Cards example art"></p>
 
 Three 3:4 portrait thumbnails that open into a full-width viewer, plus expandable cast cards with round avatars.
+
+**Theme:** pomegranate, asphodel and the lantern-and-key portraits, plus household cards for Hades, Persephone, Dionysus (Zagreus reborn), Melinoe and Cerberus.
 
 **File to copy:** [`gallery.html`](gallery.html)
 
@@ -22,5 +24,5 @@ Images, captions, cast names, roles and bios.
 
 - Paste the whole file into the character **Description** (bio) field. It is inline CSS only: no `<style>`, no `class=`, no `position`, no `transform`.
 - Swap any example image URL (`https://ella.janitorai.com/media-approved/...`) for your own Janitor Media Library URL.
-- Replace `https://example.com/your-audio*.mp3` with your own audio (Catbox or File Garden).
+- Audio: every `<audio>` already points at a real, working public-domain / CC example track (credits in the [root README](../../README.md)). Swap in your own Catbox mp3 (File Garden as backup) when you publish.
 - If you rename a `name="uw-..."` group, rename every member of that group the same way.

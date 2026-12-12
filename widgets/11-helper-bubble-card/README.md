@@ -1,8 +1,10 @@
-# Helper Bubble (card-safe)
+# Hecate's Helper Bubble (card-safe)
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="360" alt="Helper Bubble (card-safe) example art"></p>
 
 A corner-style helper sprite with a speech-bubble hint; tap it to open the full speech panel. Default sprite is the blinking GIF; Option B blinks two stills on a timer.
+
+**Theme:** Hecate, keeper of the crossroads torch, as the in-card helper.
 
 **File to copy:** [`helper-bubble-card.html`](helper-bubble-card.html)
 
@@ -20,5 +22,5 @@ Helper name, speech text, link.
 
 - Paste the whole file into the character **Description** (bio) field. It is inline CSS only: no `<style>`, no `class=`, no `position`, no `transform`.
 - Swap any example image URL (`https://ella.janitorai.com/media-approved/...`) for your own Janitor Media Library URL.
-- Replace `https://example.com/your-audio*.mp3` with your own audio (Catbox or File Garden).
+- Audio: every `<audio>` already points at a real, working public-domain / CC example track (credits in the [root README](../../README.md)). Swap in your own Catbox mp3 (File Garden as backup) when you publish.
 - If you rename a `name="uw-..."` group, rename every member of that group the same way.

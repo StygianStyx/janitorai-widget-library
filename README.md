@@ -36,30 +36,30 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)).
 1. Pick a widget below and open its `html` file. Click **Raw** and copy everything.
 2. Paste it into your character's **Description** on JanitorAI.
 3. Upload the images you want to the **Janitor Media Library**, then swap the example `https://ella.janitorai.com/media-approved/...` URLs for your approved ones. The examples are already live on Janitor, so every file works the moment you paste it.
-4. Replace `https://example.com/your-audio.mp3` with your own mp3 links (Catbox, or File Garden as a backup).
+4. Every audio player already plays a real, working public-domain / CC example track (see **Music credits** below). Swap in your own mp3 links (Catbox, or File Garden as a backup) when you publish.
 
 ## 🧩 Card widgets (character Description field)
 
 | # | Widget | Copy this file | Example art |
 |---|---|---|---|
-| 01 | **Locked Phone + Aura cast frame** | [`phone.html`](widgets/01-locked-phone/phone.html) | <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"> |
-| 02 | **Aura Photo Frame** | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="150"> |
-| 03 | **Desktop Computer** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
-| 04 | **Animated Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
-| 05 | **Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 06 | **Spotify-style Music Player** | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
+| 01 | **Persephone's Phone** (standalone, no frame attached) | [`phone.html`](widgets/01-locked-phone/phone.html) | <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"> |
+| 02 | **Underworld & Spring Digital Photo Frame** (standalone Aura-style frame) | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="150"> |
+| 03 | **Hades's PC** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
+| 04 | **Hades & Persephone's Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
+| 05 | **Persephone's Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
+| 06 | **Hades & Persephone Music Player** (Spotify-style) | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
 | 07 | **Top Theme-Song Header** | [`song-header.html`](widgets/07-top-song-header/song-header.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 08 | **Photo Gallery + Cast Cards** | [`gallery.html`](widgets/08-photo-gallery/gallery.html) | <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"> |
-| 09 | **Tabbed Character Dossier** | [`dossier-tabs.html`](widgets/09-profile-tabs-dossier/dossier-tabs.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
-| 10 | **Dividers, Quote Plaques, Stat Bars & Relic Ribbons** | [`blocks.html`](widgets/10-dividers-quotes-stats/blocks.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
-| 11 | **Helper Bubble (card-safe)** | [`helper-bubble-card.html`](widgets/11-helper-bubble-card/helper-bubble-card.html) | <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"> |
-| 12 | **Vault Relic Doors** | [`relic-doors.html`](widgets/12-advent-relic-doors/relic-doors.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
+| 08 | **Persephone's Gallery + Household Cards** | [`gallery.html`](widgets/08-photo-gallery/gallery.html) | <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"> |
+| 09 | **Persephone's Dossier** (tabbed) | [`dossier-tabs.html`](widgets/09-profile-tabs-dossier/dossier-tabs.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
+| 10 | **Hades & Persephone Blocks** (dividers, quote plaque, stat bars, ribbons) | [`blocks.html`](widgets/10-dividers-quotes-stats/blocks.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
+| 11 | **Hecate's Helper Bubble** (card-safe) | [`helper-bubble-card.html`](widgets/11-helper-bubble-card/helper-bubble-card.html) | <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"> |
+| 12 | **Vault of Plouton: Relic Doors** | [`relic-doors.html`](widgets/12-advent-relic-doors/relic-doors.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
 
 ## 🃏 Full card template
 
 | Template | File | What's in it |
 |---|---|---|
-| **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Locked Phone + Aura frame, Jukebox, GIF dividers, dossier tabs |
+| **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Persephone's Phone, the separate Aura photo frame, Jukebox, GIF dividers, dossier tabs |
 
 ## 🌸 Profile-page templates (profile page only)
 
@@ -115,9 +115,29 @@ python3 tools/swap_urls.py --dry-run   # see what would change
 python3 tools/swap_urls.py             # write it
 ```
 
-**Audio.** Search each file for `your-audio` and paste your own mp3 URL into the `src` of that `<audio>` tag. Keep the `pointer-events:auto` that is already on it, or the player can't be clicked inside stacked layouts.
+**Audio.** Every `<audio>` already has a real, working example mp3 (HTTP 200, audio/mpeg). Paste your own mp3 URL into its `src` to replace it. Keep the `pointer-events:auto` that is already on it, or the player can't be clicked inside stacked layouts.
 
 **GIFs.** Any `<img>` can point to a GIF. Keep GIFs under about 2 MB and around 800 px wide for a clean upload.
+
+## 🎵 Music credits
+
+All example audio is public domain, CC0 or CC BY and was checked to return HTTP 200 as audio/mpeg. None of it is anyone's personal song or cover.
+
+| Track | Composer | Recording | Licence |
+|---|---|---|---|
+| Toccata and Fugue in D minor | Bach | Ashtar Moïra, organ | public domain |
+| Clair de Lune | Debussy | Laurens Goedhart, piano | CC BY |
+| Moonlight Sonata, I. Adagio sostenuto | Beethoven | Paul Pitman for Musopen | public domain |
+| Gymnopédie No. 1 | Satie | Robin Alciatore for Musopen | public domain |
+| Funeral March, Sonata No. 2 | Chopin | Paul Pitman for Musopen | public domain |
+| In the Hall of the Mountain King | Grieg | Czech National Symphony Orchestra for Musopen | public domain |
+| Cello Suite No. 1, Prelude | Bach | Chris, cello | CC0 |
+| Nocturne Op. 9 No. 2 | Chopin | Peter Johnston for Musopen | CC0 |
+| Prelude Op. 28 No. 4 | Chopin | Ivan Ilić, piano | CC BY 3.0 |
+| Für Elise | Beethoven | V. Gao, piano | public domain |
+| Winter, I. Allegro non molto | Vivaldi | U.S. Air Force Concert Band | US government work |
+
+CC BY credit: *Clair de Lune* performed by Laurens Goedhart; *Prelude Op. 28 No. 4* performed by Ivan Ilic.
 
 ## 🛡️ Card-safe rules (checked automatically)
 

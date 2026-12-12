@@ -1,8 +1,10 @@
-# Vault Relic Doors
+# Vault of Plouton: Relic Doors
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="360" alt="Vault Relic Doors example art"></p>
 
 Six arched vault doors. Open one to reveal its relic in the panel below (one open at a time).
+
+**Theme:** six vault doors: gold of Plouton, silver of Styx, a lyre of the Mysteries, a saffron veil, a garnet seed and the key of the vault.
 
 **File to copy:** [`relic-doors.html`](relic-doors.html)
 
@@ -23,5 +25,5 @@ Door labels, reveal images and text.
 
 - Paste the whole file into the character **Description** (bio) field. It is inline CSS only: no `<style>`, no `class=`, no `position`, no `transform`.
 - Swap any example image URL (`https://ella.janitorai.com/media-approved/...`) for your own Janitor Media Library URL.
-- Replace `https://example.com/your-audio*.mp3` with your own audio (Catbox or File Garden).
+- Audio: every `<audio>` already points at a real, working public-domain / CC example track (credits in the [root README](../../README.md)). Swap in your own Catbox mp3 (File Garden as backup) when you publish.
 - If you rename a `name="uw-..."` group, rename every member of that group the same way.

@@ -2,17 +2,17 @@
 """Builds widgets 02-12 and the showcase card. Hades & Persephone theme. Janitor-safe inline CSS only (CC0)."""
 from pathlib import Path
 import importlib.util, sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tracks import TRACKS, url as track_url, tr
 ROOT = Path(__file__).resolve().parents[2]
 OB, OB2, GOLD, CRIM, EM, SIL, IV, MUT = "#0b0a0f", "#16131c", "#d4af37", "#8b1e3f", "#2e6f52", "#c9ccd6", "#f3ead8", "#9a93a6"
 SERIF = "'Cinzel','Playfair Display',Georgia,serif"
 SANS = "-apple-system,'Segoe UI',Nunito,sans-serif"
 SUM = "display:block;list-style:none;cursor:pointer;"
-AUDIO = "https://example.com/your-audio.mp3"
 def U(n): return "{{EXAMPLE_%02d_URL}}" % n
-def audio(n=None):
-    url = AUDIO if n is None else "https://example.com/your-audio-%02d.mp3" % n
-    return (f'<!-- AUDIO PLACEHOLDER: replace {url} with your own Catbox / File Garden mp3 -->'
-            f'<audio controls preload="none" src="{url}" style="display:block;width:100%;margin-top:8px;pointer-events:auto;"></audio>')
+def audio(n=1):
+    return (f'<!-- AUDIO: real public-domain / CC example (see README music credits). Replace src with your own Catbox / File Garden mp3 -->'
+            f'<audio controls preload="none" src="{track_url(n)}" style="display:block;width:100%;margin-top:8px;pointer-events:auto;"></audio>')
 def stage(inner, maxw=520):
     return (f'<div style="container-type:inline-size;width:100%;max-width:{maxw}px;margin:0 auto;">'
             f'<div style="display:grid;grid-template-columns:minmax(0,1fr);">{inner}</div></div>')
@@ -42,7 +42,7 @@ def aura():
     idle = (f'<div style="width:{WELL_W}cqw;height:{WELL_H}cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;'
             f'background:radial-gradient(circle at 50% 30%,#2a2433,{OB2} 58%,{OB});text-align:center;">'
             f'<div style="font-family:{SERIF};{t(13,500,GOLD)}line-height:1;">9:41</div>'
-            f'<div style="margin-top:2cqw;font-family:{SERIF};{t(3,400,"#e6d7a8")}letter-spacing:.2em;text-transform:uppercase;">Idle screen text</div>'
+            f'<div style="margin-top:2cqw;font-family:{SERIF};{t(3,400,"#e6d7a8")}letter-spacing:.2em;text-transform:uppercase;">The Unseen &#183; Spring</div>'
             f'<i style="display:block;width:16cqw;height:.25cqw;margin:3cqw auto;background:{GOLD};"></i>'
             f'<div style="{t(2.8,400,SIL)}">Tap a photo below<br>to show it on the frame</div></div>')
     frame = (f'<div style="padding:2cqw;border-radius:1.2cqw;background:linear-gradient(180deg,#2c2a31,#1a181e 30%,#111014);'
@@ -54,14 +54,14 @@ def aura():
              f'<div style="width:70cqw;height:2.6cqw;margin:.2cqw auto 0;border-radius:50%;background:radial-gradient(ellipse,#0008,transparent 68%);"></div>')
     TY, TW, TH = 142, 22, 29.333
     out = [base(frame + f'<div style="height:{TH+4}cqw;"></div>')]
-    for i, (n, cap) in enumerate([(5, "Example 5"), (6, "Example 6"), (7, "Example 7"), (2, "Example 2")]):
+    for i, (n, cap) in enumerate([(5, "I &#183; The Queen"), (6, "II &#183; The Descent"), (7, "III &#183; Recognition"), (2, "IV &#183; Sovereignty")]):
         tx = i * 26
         summ = (f'<div style="height:{TH}cqw;border-radius:1.4cqw;overflow:hidden;border:.3cqw solid {GOLD}88;background:#000;display:flex;align-items:center;justify-content:center;">{cimg(U(n), cap)}</div>')
         body = (f'<div style="height:{WELL_H}cqw;background:#000;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);">'
                 f'<div style="grid-area:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;">{cimg(U(n), cap)}</div>'
-                f'<div style="grid-area:1/1;align-self:end;padding:1.6cqw;background:linear-gradient(180deg,transparent,#000a);text-align:center;{t(2.4,500,IV)}letter-spacing:.08em;pointer-events:none;">{cap} &#183; caption text</div></div>')
+                f'<div style="grid-area:1/1;align-self:end;padding:1.6cqw;background:linear-gradient(180deg,transparent,#000a);text-align:center;{t(2.4,500,IV)}letter-spacing:.08em;pointer-events:none;">Example {n} &#183; {cap}</div></div>')
         out.append(layer(G, tx, TY, TW, TH, summ, WELL_X, WELL_Y, WELL_W, body))
-    return wrap("Aura Photo Frame", "3:4 portrait frame &#183; tap a photo", stage("".join(out)))
+    return wrap("Underworld &amp; Spring Digital Photo Frame", "Aura-style 3:4 frame &#183; tap a photo", stage("".join(out)))
 
 # ---------- 03 Desktop computer ----------
 def computer():
@@ -78,18 +78,20 @@ def computer():
                 f'<div style="height:43cqw;box-sizing:border-box;overflow-y:auto;padding:2cqw 2.4cqw;{t(2.3,400,IV)}line-height:1.45;">{body}</div></div>')
     def row(a, b): return f'<div style="display:flex;justify-content:space-between;padding:1.2cqw 0;border-bottom:1px solid #ffffff12;"><span>{a}</span><span style="color:{MUT};">{b}</span></div>'
     discord = "".join(f'<div style="display:flex;gap:1.6cqw;padding:1.2cqw 0;"><span style="flex:0 0 5cqw;height:5cqw;border-radius:50%;background:{c};"></span><div><b style="color:{c2};">{n}</b> <span style="{t(1.7,400,MUT)}">Today</span><div>{m}</div></div></div>'
-                      for n, c, c2, m in [("user_one", CRIM, "#f2a3b5", "Example chat message."), ("user_two", EM, "#8fd6b4", "Reply in the server."), ("character", GOLD, GOLD, "Your character&#39;s message.")])
+                      for n, c, c2, m in [("Hades", GOLD, GOLD, "She ascends at dawn. I have counted every hour until the equinox."), ("Nyx", "#4a3a78", "#cdbdf0", "My lord asked me to dim the stars for her again. Third time this week."), ("Charon", EM, "#8fd6b4", "He ordered the ferry polished. For Persephone. Nobody else is allowed to ride."), ("Dionysus", CRIM, "#f2a3b5", "Father renamed the Great Hall after her. Again."), ("Hades", GOLD, GOLD, "Everything below is hers. Ask first. Wait for yes. Always.")])
+    chan = f'<div style="{t(1.9,700,MUT)}letter-spacing:.12em;text-transform:uppercase;padding-bottom:.6cqw;border-bottom:1px solid #ffffff12;"># great-hall &#183; Underworld server</div>'
     obs = (f'<div style="height:18cqw;border-radius:1cqw;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;">{cimg(U(3))}</div>'
-           f'<div style="display:flex;gap:1.6cqw;margin-top:1.6cqw;"><b style="padding:.8cqw 2cqw;border-radius:1cqw;background:{CRIM};{t(2,700,IV)}animation:custom-flicker 2s infinite;">&#9679; LIVE</b><span style="{t(2,400,MUT)}">Scene: Example &#183; 01:24:09 &#183; 312 viewers</span></div>')
-    notepad = f'<div style="font-family:Consolas,monospace;white-space:pre-wrap;{t(2.2,400,"#e6d7a8")}">notes.txt\n\n- example note one\n- example note two\n- a secret line the character keeps</div>'
+           f'<div style="display:flex;gap:1.6cqw;margin-top:1.6cqw;"><b style="padding:.8cqw 2cqw;border-radius:1cqw;background:{CRIM};{t(2,700,IV)}animation:custom-flicker 2s infinite;">&#9679; LIVE</b><span style="{t(2,400,MUT)}">Scene: Persephone&#39;s Garden &#183; 01:24:09 &#183; 312 shades watching</span></div>')
+    notepad = f'<div style="font-family:Consolas,monospace;white-space:pre-wrap;{t(2.2,400,"#e6d7a8")}">notes.txt\n\n- PERSEPHONE: spring rain at dawn, pomegranate at dusk\n- set her garnets in the east vault (she liked the red ones)\n- dust her basalt seat every night, never move it\n- ask first. wait for yes. always\n- FRIDAY: ambrosia in bed with Persephone (do not disturb, tell Thanatos)\n- write her name once more, anchor it\n- xenia: she is a guest in no house, this one is hers\n- Melino&euml;: yet madness may also be mercy</div>'
     board = (f'<div style="height:34cqw;border-radius:1cqw;background:#f3efe6;padding:2cqw;box-sizing:border-box;{t(2.6,700,"#3a2a18")}font-family:\'Comic Sans MS\',cursive;">'
-             f'Whiteboard &#8212;<br><span style="color:{CRIM};">&#10007; plan A</span><br><span style="color:{EM};">&#10003; plan B</span><br>&#9733; draw your doodles here</div>')
-    folders = "".join(f'<div style="display:inline-block;width:30%;margin:1%;text-align:center;vertical-align:top;"><div style="height:13cqw;border-radius:1cqw;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;">{cimg(U(n))}</div><span style="{t(1.8,400,MUT)}">example_{n:02d}.png</span></div>' for n in (5, 6, 7))
+             f'Hades&#39;s week &#8212;<br>Mon: count the gems. She picks the garnets.<br><span style="color:{EM};">Wed: ask first, wait for yes</span><br><span style="color:{CRIM};">Fri: Ambrosia in bed with Persephone</span><br>Sat: Cerberus walk, then Persephone again<br>&#9829; everything below is hers</div>')
+    folders = "".join(f'<div style="display:inline-block;width:30%;margin:1%;text-align:center;vertical-align:top;"><div style="height:13cqw;border-radius:1cqw;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;">{cimg(U(n))}</div><span style="{t(1.8,400,MUT)}">{ {5:"her_gold_vault",6:"her_asphodel_garden",7:"persephone_lantern_and_key"}[n] }.png</span></div>' for n in (5, 6, 7))
     spot = "".join(f'<details name="uw-pc-tracks"><summary style="{SUM}pointer-events:auto;">'
                    f'<div style="display:grid;grid-template-columns:4cqw minmax(0,1fr) 6cqw;gap:1.4cqw;align-items:center;height:5.6cqw;border-bottom:1px solid #ffffff10;"><span style="color:{MUT};">{i}</span><b style="{t(2.2,600,IV)}overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{n}</b><span style="color:{MUT};">{d}</span></div></summary>'
                    f'<div style="padding:1cqw 0 1.6cqw;pointer-events:auto;">{audio(i)}</div></details>'
-                   for i, (n, d) in enumerate([("Pomegranate Seeds", "3:12"), ("Asphodel Meadows", "2:48"), ("The Dread Queen", "4:05"), ("Six Months of Spring", "3:44")], 1))
-    apps = [("&#128172;", "Discord", "#7c86f0,#3b438f", discord), ("&#127909;", "OBS", "#4a4650,#1a181e", obs), ("&#128221;", "Notepad", "#fff6cf,#d9c98f", notepad),
+                   for i, (n, d) in enumerate([(tr(k)["title"], tr(k)["dur"]) for k in (1, 2, 3, 4)], 1))
+    spot = f'<div style="padding:0 0 1.2cqw;{t(2.1,700,GOLD)}letter-spacing:.12em;text-transform:uppercase;">&#9829; Songs for Persephone &#183; played 4,213 times</div>' + spot
+    apps = [("&#128172;", "Discord", "#7c86f0,#3b438f", chan + discord), ("&#127909;", "OBS", "#4a4650,#1a181e", obs), ("&#128221;", "Notepad", "#fff6cf,#d9c98f", notepad),
             ("&#9999;", "Whiteboard", "#f3efe6,#bdb4a3", board), ("&#128193;", "Folders", "#f2c45a,#a8781e", folders), ("&#127925;", "Spotify", "#1ED760,#127a3a", spot)]
     desk = (f'<div style="padding:2.4cqw 2.4cqw 0;border-radius:2cqw 2cqw 0 0;background:linear-gradient(180deg,#1f1c24,#0f0e12);box-shadow:0 2cqw 5cqw #000c;">'
             f'<div style="height:{SH}cqw;overflow:hidden;border-radius:.8cqw;background:#000;display:grid;grid-template-columns:minmax(0,1fr);">'
@@ -106,13 +108,13 @@ def computer():
         out.append(layer(G, sx, sy, 12, 13, ico(g, lab, grad), 31, 4, 66, win(lab, body)))
     start = (f'<div style="width:12cqw;height:6cqw;line-height:6cqw;text-align:center;border-radius:.8cqw;background:linear-gradient(180deg,{GOLD},#7a5f16);{t(3,700,OB)}">&#10070;</div>')
     menu = (f'<div style="height:34cqw;box-sizing:border-box;padding:2cqw;border-radius:1.4cqw;background:{OB2}f4;border:.25cqw solid {GOLD}88;">'
-            f'<div style="display:flex;gap:1.6cqw;align-items:center;"><div style="width:8cqw;height:8cqw;border-radius:50%;overflow:hidden;">{img(U(1))}</div><b style="{t(2.6,700,GOLD)}">User Name</b></div>'
-            + "".join(f'<div style="padding:1.2cqw 0;border-bottom:1px solid #ffffff12;{t(2.3,400,IV)}">{x}</div>' for x in ["&#128269; Search", "&#9881; Settings", "&#128274; Lock", "&#9211; Shut down"]) + '</div>')
+            f'<div style="display:flex;gap:1.6cqw;align-items:center;"><div style="width:8cqw;height:8cqw;border-radius:50%;overflow:hidden;">{img(U(1))}</div><b style="{t(2.6,700,GOLD)}">Hades</b></div>'
+            + "".join(f'<div style="padding:1.2cqw 0;border-bottom:1px solid #ffffff12;{t(2.3,400,IV)}">{x}</div>' for x in ["&#128269; Search", "&#9881; Settings", "&#9825; Message Persephone", "&#9211; Shut down"]) + '</div>')
     out.append(layer(G, 4.2, 2.4 + SH - 6, 12, 6, start, 4.2, 2.4 + SH - 6 - 35, 40, menu))
-    return wrap("Desktop Computer", "Zero-banned-CSS desktop OS &#183; tap an icon", stage("".join(out), 560))
+    return wrap("Hades&#39;s PC", "Underworld OS &#183; obsidian &amp; gold &#183; tap an icon", stage("".join(out), 560))
 
 # ---------- 04 Jukebox ----------
-RECORDS = [("Pomegranate Seeds", 9), ("Asphodel Meadows", 10), ("The Dread Queen", 9), ("Gold Beneath", 10), ("Six Months", 9), ("Narcissus", 10)]
+RECORDS = [(tr(k)["short"], a) for k, a in zip(range(1, 7), (9, 10, 9, 10, 9, 10))]
 def vinyl(size, label_src, spin=False):
     anim = "animation:loading 3.2s linear infinite;" if spin else ""
     return (f'<div style="width:{size}cqw;height:{size}cqw;margin:0 auto;border-radius:50%;{anim}'
@@ -130,7 +132,7 @@ def jukebox():
                f'{vinyl(30, U(1))}<div style="margin-top:2cqw;{t(2.6,600,MUT)}letter-spacing:.14em;text-transform:uppercase;">Tap a record to drop the needle</div></div>')
     cab = (f'<div style="box-sizing:border-box;padding:3cqw;border-radius:46cqw 46cqw 3cqw 3cqw;background:linear-gradient(180deg,#3b2a12,#1a1208 18%,{OB} 40%);border:.6cqw solid {GOLD};box-shadow:0 0 0 .6cqw #000,0 0 4cqw {GOLD}44,inset 0 0 3cqw #000;">'
            f'<div style="height:30cqw;box-sizing:border-box;overflow:hidden;padding-top:9cqw;text-align:center;"><div style="height:5cqw;">{lights}</div>'
-           f'<div style="margin-top:3cqw;font-family:{SERIF};{t(5,700,GOLD)}letter-spacing:.12em;line-height:8cqw;text-shadow:0 0 2cqw {GOLD}88;">THE UNDERWORLD</div></div>'
+           f'<div style="margin-top:3cqw;font-family:{SERIF};{t(5,700,GOLD)}letter-spacing:.12em;line-height:8cqw;text-shadow:0 0 2cqw {GOLD}88;">HADES &amp; PERSEPHONE</div></div>'
            f'<div style="display:grid;grid-template-columns:5cqw minmax(0,1fr) 5cqw;height:72cqw;overflow:hidden;"><div>{side}</div>'
            f'<div style="height:72cqw;box-sizing:border-box;border-radius:2cqw;background:linear-gradient(180deg,#120f16,#1d1922);border:.3cqw solid {GOLD}55;"></div><div>{side}</div></div>'
            f'<div style="height:4cqw;"></div>{idle_tt}'
@@ -142,13 +144,13 @@ def jukebox():
         summ = (f'<div style="text-align:center;">{vinyl(20, U(alb))}<b style="display:block;margin-top:1cqw;{t(2.1,700,IV)}white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{name}</b></div>')
         body = (f'<div style="min-height:52cqw;box-sizing:border-box;padding:3cqw;border-radius:2cqw;background:linear-gradient(180deg,#1c1820,#0e0c11);border:.3cqw solid {GOLD};text-align:center;pointer-events:auto;">'
                 f'{vinyl(24, U(alb), spin=True)}<div style="margin-top:1.6cqw;font-family:{SERIF};{t(3.2,700,GOLD)}">Now playing &#183; {name}</div>'
-                f'<div style="{t(2.2,400,MUT)}">Example Artist &#183; tap the record again to lift the needle</div>{audio(i+1)}</div>')
+                f'<div style="{t(2.2,400,MUT)}">{tr(i+1)["composer"]} &#183; tap the record again to lift the needle</div>{audio(i+1)}</div>')
         out.append(layer(G, sx, sy, 22, 26, summ, 3.6, 109.6, 92.8, body))
-    return wrap("Animated Jukebox", "Gold &amp; obsidian &#183; tap a record", stage("".join(out)))
+    return wrap("Hades &amp; Persephone&#39;s Jukebox", "Obsidian &amp; gold &#183; tap a record", stage("".join(out)))
 
 # ---------- 05 Record player ----------
 def record_player():
-    tracks = [("Pomegranate Seeds", "3:12", 9), ("Asphodel Meadows", "2:48", 10), ("The Dread Queen", "4:05", 9)]
+    tracks = [(tr(k)["short"], tr(k)["dur"], a) for k, a in zip((3, 4, 2), (9, 10, 9))]
     deck = (f'<div style="padding:4cqw;border-radius:3cqw;background:linear-gradient(135deg,#3a2614,#1c120a 50%,#2a1a0e);border:.4cqw solid {GOLD}88;box-shadow:0 2cqw 4cqw #000c;">'
             f'<div style="display:grid;grid-template-columns:minmax(0,1fr) 14cqw;align-items:center;gap:3cqw;padding:4cqw;border-radius:2cqw;background:{OB};">'
             f'{vinyl(50, U(9))}<div style="text-align:center;"><div style="width:4cqw;height:30cqw;margin:0 auto;border-radius:2cqw;background:linear-gradient(90deg,#8d8794,{SIL},#6c6772);"></div>'
@@ -156,29 +158,29 @@ def record_player():
     rows = "".join(f'<details name="uw-vinyl"><summary style="{SUM}pointer-events:auto;"><div style="display:flex;align-items:center;gap:3cqw;padding:2.4cqw 2cqw;border-bottom:1px solid {GOLD}33;">'
                    f'<b style="{t(3,700,GOLD)}">&#9654;</b><b style="flex:1;{t(3,600,IV)}">{n}</b><span style="{t(2.6,400,MUT)}">{d}</span></div></summary>'
                    f'<div style="display:flex;gap:3cqw;align-items:center;padding:2.4cqw 2cqw;background:{OB2};pointer-events:auto;"><div style="flex:0 0 18cqw;">{vinyl(18, U(a), spin=True)}</div>'
-                   f'<div style="flex:1;min-width:0;pointer-events:auto;"><b style="{t(2.6,700,GOLD)}">Spinning &#183; {n}</b>{audio(i+1)}</div></div></details>'
+                   f'<div style="flex:1;min-width:0;pointer-events:auto;"><b style="{t(2.6,700,GOLD)}">Spinning &#183; {n}</b>{audio([3, 4, 2][i])}</div></div></details>'
                    for i, (n, d, a) in enumerate(tracks))
     inner = f'<div style="container-type:inline-size;width:100%;max-width:480px;margin:0 auto;">{deck}<div style="margin-top:3cqw;">{rows}</div></div>'
-    return wrap("Record Player", "Standalone turntable &#183; tap a track", inner)
+    return wrap("Persephone&#39;s Record Player", "Spring vinyl &#183; tap a track", inner)
 
 # ---------- 06 Spotify-style player ----------
 def spotify():
-    tracks = [("Pomegranate Seeds", "3:12"), ("Asphodel Meadows", "2:48"), ("The Dread Queen", "4:05"), ("Gold Beneath the Earth", "3:30"), ("River of Silver", "2:56"), ("Six Months of Spring", "3:44")]
+    tracks = [(tr(k)["title"], tr(k)["dur"]) for k in range(1, 7)]
     head = (f'<div style="display:flex;gap:4cqw;align-items:flex-end;padding:5cqw 4cqw 4cqw;background:linear-gradient(180deg,{CRIM}aa,{OB});">'
             f'<div style="flex:0 0 32cqw;box-shadow:0 2cqw 4cqw #000c;">{img(U(9), "album")}</div>'
             f'<div><b style="{t(2.4,700,GOLD)}letter-spacing:.14em;">PLAYLIST</b><div style="font-family:{SERIF};{t(6.4,700,IV)}line-height:1.05;margin:1cqw 0;">Songs of the Underworld</div>'
-            f'<span style="{t(2.6,400,SIL)}">Example Curator &#183; {len(tracks)} songs</span></div></div>')
+            f'<span style="{t(2.6,400,SIL)}">Hades &amp; Persephone &#183; {len(tracks)} songs</span></div></div>')
     rows = "".join(f'<details name="uw-spot"><summary style="{SUM}pointer-events:auto;"><div style="display:grid;grid-template-columns:6cqw 10cqw minmax(0,1fr) 9cqw;gap:2cqw;align-items:center;padding:1.6cqw 4cqw;">'
                    f'<span style="{t(2.8,400,MUT)}text-align:center;">{i}</span><div>{img(U(9 if i % 2 else 10))}</div>'
-                   f'<div style="min-width:0;"><b style="display:block;{t(3,600,IV)}white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{n}</b><span style="{t(2.4,400,MUT)}">Example Artist</span></div>'
+                   f'<div style="min-width:0;"><b style="display:block;{t(3,600,IV)}white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{n}</b><span style="{t(2.4,400,MUT)}">{tr(i)["composer"]} &#183; {tr(i)["perf"].split(" (")[0]}</span></div>'
                    f'<span style="{t(2.6,400,MUT)}text-align:right;">{d}</span></div></summary>'
                    f'<div style="margin:0 4cqw 2cqw;padding:3cqw;border-radius:2cqw;background:{OB2};border:.3cqw solid {GOLD}66;pointer-events:auto;">'
                    f'<b style="{t(2.2,700,GOLD)}letter-spacing:.14em;">NOW PLAYING</b><div style="{t(3.2,700,IV)}">{n}</div>{audio(i)}</div></details>'
                    for i, (n, d) in enumerate(tracks, 1))
     inner = (f'<div style="container-type:inline-size;width:100%;max-width:480px;margin:0 auto;border-radius:14px;overflow:hidden;background:{OB};border:1px solid {GOLD}44;">'
              f'{head}<div style="display:flex;gap:3cqw;align-items:center;padding:0 4cqw 2cqw;"><b style="width:12cqw;height:12cqw;line-height:12cqw;border-radius:50%;text-align:center;background:{GOLD};{t(5,700,OB)}">&#9654;</b>'
-             f'<span style="{t(5,400,MUT)}">&#9825; &#8595; &#8943;</span></div>{rows}<div style="height:3cqw;"></div></div>')
-    return wrap("Music Player", "Spotify-style &#183; obsidian &amp; gold", inner)
+             f'<span style="{t(5,400,MUT)}">&#9825; &#8595; &#8943;</span></div>{rows}<div style="padding:2cqw 4cqw 3cqw;{t(2,400,MUT)}line-height:1.4;">Public-domain, CC0 and CC BY recordings. Credits are in the repo README (Clair de Lune: Laurens Goedhart, CC BY).</div></div>')
+    return wrap("Hades &amp; Persephone Music Player", "Spotify-style &#183; obsidian &amp; gold", inner)
 
 # ---------- 07 Song header ----------
 def song_header():
@@ -189,12 +191,12 @@ def song_header():
             f'background:radial-gradient(circle at 32% 28%,#f6e2a2,#c9a14a 46%,#6e4e16 100%);border:2px solid {GOLD};box-shadow:0 0 0 3px {OB},0 0 0 5px {CRIM}99,0 0 16px {GOLD}66;'
             f'font-size:1.6rem;text-align:center;animation:custom-flicker 2s infinite;">&#127925;</span>'
             f'<span style="display:inline-block;vertical-align:middle;text-align:left;margin-left:12px;">'
-            f'<span style="display:block;font-family:{SERIF};color:{IV};font-size:.98rem;letter-spacing:.06em;">Theme Song Title</span>'
-            f'<span style="display:block;font-family:{SERIF};font-style:italic;color:{GOLD};font-size:.72rem;letter-spacing:.06em;">Example Artist &#183; tap to open</span></span></summary>'
+            f'<span style="display:block;font-family:{SERIF};color:{IV};font-size:.98rem;letter-spacing:.06em;">Toccata and Fugue in D minor</span>'
+            f'<span style="display:block;font-family:{SERIF};font-style:italic;color:{GOLD};font-size:.72rem;letter-spacing:.06em;">Bach &#183; tap to open</span></span></summary>'
             f'<div style="margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,{OB2},{OB});border:1px solid {GOLD};box-shadow:0 8px 22px #000,0 0 0 3px {OB},0 0 0 4px {CRIM}66;pointer-events:auto;">'
             f'<div style="width:72px;margin:0 auto;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px {GOLD};">{img(U(9))}</div>'
-            f'<div style="font-family:{SERIF};font-style:italic;font-size:1.15rem;color:{IV};margin-top:8px;">Theme Song Title</div>'
-            f'<div style="font-family:{SERIF};font-size:.66rem;letter-spacing:.2em;color:{GOLD};margin:3px 0 8px;">EXAMPLE ARTIST</div>{audio()}</div></details></div></div>')
+            f'<div style="font-family:{SERIF};font-style:italic;font-size:1.15rem;color:{IV};margin-top:8px;">Toccata and Fugue in D minor</div>'
+            f'<div style="font-family:{SERIF};font-size:.66rem;letter-spacing:.2em;color:{GOLD};margin:3px 0 8px;">BACH &#183; ASHTAR MO&Iuml;RA (PUBLIC DOMAIN)</div>{audio(1)}</div></details></div></div>')
 
 # ---------- 08 Gallery + cast ----------
 def gallery():
@@ -205,14 +207,24 @@ def gallery():
     for i, n in enumerate((5, 6, 7)):
         summ = f'<div style="height:{TH}cqw;border-radius:1.6cqw;overflow:hidden;border:.3cqw solid {GOLD}88;">{img(U(n))}</div>'
         body = (f'<div style="border-radius:2cqw;overflow:hidden;border:.4cqw solid {GOLD};box-shadow:0 0 4cqw {GOLD}33;">{img(U(n))}'
-                f'<div style="padding:2.4cqw;background:{OB2};text-align:center;font-family:{SERIF};{t(3,400,IV)}">Example {n} &#183; caption text</div></div>')
+                f'<div style="padding:2.4cqw;background:{OB2};text-align:center;font-family:{SERIF};{t(3,400,IV)}">Example {n} &#183; {({5:"Pomegranate &amp; Plouton&#39;s gold",6:"Asphodel &amp; narcissus by moonlight",7:"The lantern and the key"})[n]}</div></div>')
         out.append(layer(G, i * 34.5, 0, TW, TH, summ, 0, VY - 2 + 2, 100, body))
+    house = [
+        ("Hades", "Aidoneus &#183; Plouton &#183; Polydegmon", U(1), None, GOLD, "Sovereign of the Unseen and its gold, silver and gems. Short law-sentences, never honeyed. His vow: he takes nothing that is not freely yielded."),
+        ("Persephone", "Despoina &#183; Dread Queen", U(2), None, CRIM, "Ruler of the dead and of spring, sovereign equal of Hades. Her basalt seat already waits beside his obsidian-and-gold throne."),
+        ("Dionysus", "Zagreus reborn &#183; rebirth and mysteries", None, "&#127815;", EM, "Orphic rebirth: the twice-born son of the house, keeper of the vine terrace and the rites of return."),
+        ("Melino&euml;", "Twilight &#183; ghosts &#183; nightmares", None, "&#9790;", "#cdbdf0", "True daughter of Hades and Persephone&#39;s loving, consensual union. Half moonlit Paros marble and asphodel, half obsidian void, in a saffron veil from the Moirai&#39;s looms. Herald of terror and revealer of truth: she rattles the chains of conscience, leads the wandering dead and shields the forsaken. Yet madness may also be mercy when the body&#39;s debt is too cruel: she cradles the dying (cool silk on one side, void on the other) and eases agony into untarnished memory, then unearths and honors the unburied."),
+        ("Cerberus", "Threshold &#183; blood remembers blood", None, "&#128021;", GOLD, "Bows to the Queen, then faces inward as much as outward. Guest-right is law: no one enters uninvited, no one leaves without permission."),
+    ]
+    def av(a, g, c):
+        if a: return f'<div style="flex:0 0 64px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px {c};">{img(a)}</div>'
+        return f'<div style="flex:0 0 64px;height:64px;line-height:64px;border-radius:50%;text-align:center;font-size:1.7rem;background:{OB};box-shadow:0 0 0 2px {c};">{g}</div>'
     cast = "".join(f'<details name="uw-cast" style="margin:0 0 10px;"><summary style="{SUM}pointer-events:auto;"><div style="display:flex;gap:14px;align-items:center;padding:10px;border-radius:12px;background:{OB2};border:1px solid {c}88;">'
-                   f'<div style="flex:0 0 64px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px {c};">{img(U(a))}</div><div><b style="font-family:{SERIF};font-size:1.05rem;color:{IV};">{nm}</b>'
+                   f'{av(a, g, c)}<div><b style="font-family:{SERIF};font-size:1.05rem;color:{IV};">{nm}</b>'
                    f'<div style="font-size:.78rem;color:{c};letter-spacing:.1em;text-transform:uppercase;">{role}</div></div></div></summary>'
-                   f'<div style="padding:12px 14px;margin-top:-6px;border-radius:0 0 12px 12px;background:#120f16;border:1px solid {c}44;font-size:.9rem;color:{SIL};line-height:1.5;">Example bio text for this cast member. Who they are, how they relate to the lead.</div></details>'
-                   for nm, role, a, c in [("Cast Member One", "Role &#183; example", 1, GOLD), ("Cast Member Two", "Role &#183; example", 2, CRIM)])
-    return wrap("Photo Gallery", "3:4 portraits &#183; cast cards", stage("".join(out)) + f'<div style="max-width:520px;margin:18px auto 0;padding:0 4px;">{cast}</div>')
+                   f'<div style="padding:12px 14px;margin-top:-6px;border-radius:0 0 12px 12px;background:#120f16;border:1px solid {c}44;font-size:.9rem;color:{SIL};line-height:1.5;pointer-events:auto;">{bio}</div></details>'
+                   for nm, role, a, g, c, bio in house)
+    return wrap("Persephone&#39;s Gallery", "3:4 portraits &#183; household cards", stage("".join(out)) + f'<div style="max-width:520px;margin:18px auto 0;padding:0 4px;">{cast}</div>')
 
 # ---------- tabs helper (exclusive details in stacked layers) ----------
 def tabs(group, items):
@@ -236,14 +248,22 @@ def acc(group, title, body):
 
 # ---------- 09 Dossier ----------
 def dossier():
-    about = card("Profile", kv("Name", "Character Name") + kv("Age", "Adult (21+)") + kv("Role", "Who they are to {{user}}") + kv("Realm", "Example setting")) + card("Premise", "Two or three sentences of public premise. Keep twists in the private definition.", CRIM)
+    about = card("Profile", kv("Name", "Persephone (Despoina)") + kv("Age", "Adult (21+)") + kv("Role", "Dread Queen, sovereign equal of Hades") + kv("Realm", "The Underworld, an oikos of mineral fire")) + card("Premise", "Queen-right is older than the king: a basalt seat already waits beside his obsidian-and-gold throne. Keep twists in the private definition. (Example copy.)", CRIM)
     look = (f'<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start;"><div style="border-radius:10px;overflow:hidden;border:1px solid {GOLD};">{img(U(5))}</div>'
-            + card("Appearance", kv("Hair", "Example") + kv("Eyes", "Example") + kv("Wearing", "Example")) + '</div>')
-    voice = card("Voice", f'<i style="font-family:{SERIF};color:#e6d7a8;">&#8220;Example quote one.&#8221;<br>&#8220;Example quote two.&#8221;</i>') + card("Likes", "pomegranates &#183; spring rain &#183; old gold") + card("Dislikes", "example &#183; example", CRIM)
-    openers = "".join(f'<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10;"><b style="flex:0 0 28px;height:28px;line-height:28px;border-radius:50%;text-align:center;border:1px solid {GOLD};color:{GOLD};font-size:.8rem;">{i}</b><div><b style="font-family:{SERIF};color:{IV};">{"Your Own Scene" if i == 10 else "Opener %d title" % i}</b><div style="font-size:.82rem;color:{MUT};">{"Open-ended: you pick the scene and your role." if i == 10 else "One-line teaser for this greeting."}</div></div></div>' for i in range(1, 11))
-    info = acc("uw-info", "Tags", "Tag &#183; Tag &#183; Tag") + acc("uw-info", "Content notes", "List warnings here.") + acc("uw-info", "How to play", "Your persona is the source of truth. The bot never writes your actions.") + acc("uw-info", "Lorebook", "List keyword triggers here.")
-    inner = f'<div style="max-width:520px;margin:0 auto;padding:0 8px;">{tabs("uw-dossier", [("About", about), ("Look", look), ("Voice", voice), ("Openers", openers), ("Bot Info", info)])}</div>'
-    return wrap("Character Dossier", "Tabs &#183; openers &#183; bot info", inner)
+            + card("Appearance", kv("Hair", "Dark, asphodel and gold") + kv("Eyes", "Garnet") + kv("Wearing", "Obsidian, poppy and asphodel etched")) + '</div>')
+    voice = (card("Voice", f'<i style="font-family:{SERIF};color:#e6d7a8;">&#8220;I take nothing that is not freely yielded.&#8221; (Hades)<br>&#8220;No sun commands here, yet nothing withers without purpose.&#8221;</i>')
+             + card("Likes", "pomegranates &#183; spring rain &#183; old gold &#183; asphodel") + card("Dislikes", "being decided for &#183; locked doors &#183; withered altars", CRIM))
+    house = (card("Hades", "Aidoneus, Plouton, Polydegmon. Sovereign of the Unseen and its gold, silver and gems. Darkness is interior, like a hearth: the womb of light. Neither dark nor light is moral; both are necessary.")
+             + card("Dionysus", "Zagreus reborn. Orphic rebirth and the mysteries.", EM)
+             + card("Melino&euml;", "True daughter of Hades and Persephone&#39;s loving union: his death, darkness and decay with her life, growth and spring. Half moonlit Paros marble and asphodel, half obsidian void, in a saffron veil. Terror&#39;s herald and truth&#39;s revealer, leader of the wandering dead. Yet madness may also be mercy when the body&#39;s debt is too cruel: she cradles the dying and eases agony into untarnished memory.", "#cdbdf0")
+             + card("Xenia below", "You do not enter without invitation. You do not leave without permission. You do not violate the household&#39;s boundaries.", CRIM)
+             + card("Plouton, the Rich One", "Rains pure silver obols from subterranean vaults for the penniless righteous. Five rivers: Styx (the unbreakable oath), Acheron, Cocytus, Phlegethon, Lethe.")
+             + card("Isles of the Blessed", "Cronus, the redeemed patriarch, keeps the isles in wheat-colored robes on a living olive-wood seat, golden sickle of the Golden Age in hand, beside Rhadamanthus.", EM))
+    titles = ["The Meadow at Dawn", "The Descent", "Recognition", "The Basalt Seat", "River Styx at Dusk", "Melino&euml;&#39;s Crossroads", "The Ascent", "The Vault of Plouton", "Festival of Mysteries"]
+    openers = "".join(f'<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10;"><b style="flex:0 0 28px;height:28px;line-height:28px;border-radius:50%;text-align:center;border:1px solid {GOLD};color:{GOLD};font-size:.8rem;">{i}</b><div><b style="font-family:{SERIF};color:{IV};">{"Your Own Scene" if i == 10 else titles[i-1]}</b><div style="font-size:.82rem;color:{MUT};">{"Open-ended: you pick the scene and your role." if i == 10 else "One-line teaser for this greeting."}</div></div></div>' for i in range(1, 11))
+    info = acc("uw-info", "Tags", "Underworld &#183; Chthonic myth &#183; Sovereign couple") + acc("uw-info", "Content notes", "List warnings here. Example: mythic themes, grief, mature romance.") + acc("uw-info", "How to play", "Your persona is the source of truth. The bot never writes your actions.") + acc("uw-info", "Lorebook", "Example triggers: Dionysus, Melino&euml;, Cerberus, Hecate, Nyx, Charon.")
+    inner = f'<div style="max-width:520px;margin:0 auto;padding:0 8px;">{tabs("uw-dossier", [("About", about), ("Look", look), ("Voice", voice), ("House", house), ("Openers", openers), ("Info", info)])}</div>'
+    return wrap("Persephone&#39;s Dossier", "Tabs &#183; household &#183; openers &#183; bot info", inner)
 
 # ---------- 10 Blocks ----------
 def blocks():
@@ -251,16 +271,16 @@ def blocks():
     div2 = f'<div style="height:6px;margin:18px 0;border-radius:3px;background:linear-gradient(90deg,{EM},{GOLD},{CRIM},{GOLD},{EM});box-shadow:0 0 12px {GOLD}55;"></div>'
     div3 = f'<!-- ANIMATED GIF DIVIDER: EXAMPLE 15 --><div style="margin:18px 0;">{img(U(15), "animated divider", "border-radius:6px;")}</div>'
     quote = (f'<div style="margin:18px 0;padding:18px 20px;border-radius:4px;background:linear-gradient(180deg,{OB2},{OB});border:1px solid {GOLD};box-shadow:inset 0 0 0 4px {OB},inset 0 0 0 5px {GOLD}66;text-align:center;">'
-             f'<div style="font-family:{SERIF};font-size:1.2rem;font-style:italic;color:{IV};line-height:1.4;">&#8220;An example quote plaque. Six seeds, six months.&#8221;</div>'
-             f'<div style="margin-top:8px;font-size:.72rem;letter-spacing:.24em;color:{GOLD};">&#8212; SPEAKER NAME</div></div>')
+             f'<div style="font-family:{SERIF};font-size:1.2rem;font-style:italic;color:{IV};line-height:1.4;">&#8220;I take nothing that is not freely yielded.&#8221;</div>'
+             f'<div style="margin-top:8px;font-size:.72rem;letter-spacing:.24em;color:{GOLD};">&#8212; HADES &#183; AIDONEUS</div></div>')
     def bar(lab, v, c): return (f'<div style="margin:8px 0;"><div style="display:flex;justify-content:space-between;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;"><b style="color:{IV};">{lab}</b><span style="color:{c};">{v}%</span></div>'
                                 f'<div style="height:10px;margin-top:4px;border-radius:5px;background:#1f1a26;border:1px solid #ffffff14;"><div style="width:{v}%;height:100%;border-radius:5px;background:linear-gradient(90deg,{c}88,{c});box-shadow:0 0 8px {c}88;"></div></div></div>')
-    stats = card("Stat bars", bar("Devotion", 92, GOLD) + bar("Pride", 70, CRIM) + bar("Spring", 55, EM) + bar("Mystery", 80, SIL))
+    stats = card("Stat bars", bar("Sovereignty", 92, GOLD) + bar("Restraint", 80, CRIM) + bar("Spring", 55, EM) + bar("Mystery", 80, SIL))
     ribbons = "".join(f'<span style="display:inline-block;margin:4px;padding:6px 14px;border-radius:2px;background:linear-gradient(180deg,{c},{c}aa);border:1px solid {GOLD}88;font-family:{SERIF};font-size:.78rem;letter-spacing:.1em;color:{IV};box-shadow:0 3px 8px #000a;">{x}</span>'
-                      for x, c in [("&#10022; Relic One", CRIM), ("&#10022; Relic Two", EM), ("&#10022; Relic Three", "#4a3a78"), ("&#10022; Relic Four", "#6e4e16")])
+                      for x, c in [("&#10022; Obsidian Throne", CRIM), ("&#10022; Basalt Seat", EM), ("&#10022; Saffron Veil", "#4a3a78"), ("&#10022; Golden Sickle", "#6e4e16")])
     banner = f'<!-- ANIMATED GIF BANNER OPTION: swap EXAMPLE_03 (still) for EXAMPLE_13 (GIF) --><div style="margin:18px 0;border-radius:10px;overflow:hidden;border:1px solid {GOLD}88;">{img(U(13), "animated banner")}</div>'
     inner = f'<div style="max-width:520px;margin:0 auto;padding:0 10px;">{banner}{div1}{quote}{div2}{stats}{div3}<div style="text-align:center;margin:14px 0;">{ribbons}</div>{div1}</div>'
-    return wrap("Dividers, Quotes &amp; Stats", "Mix-and-match blocks", inner)
+    return wrap("Hades &amp; Persephone Blocks", "Dividers &#183; quotes &#183; stats &#183; ribbons", inner)
 
 # ---------- 11 Helper bubble (card-safe) ----------
 def helper():
@@ -276,15 +296,15 @@ def helper():
     bubble = (f'<details name="uw-helper" style="max-width:520px;margin:0 auto;"><summary style="{SUM}pointer-events:auto;"><div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:6px 10px;">'
               f'<span style="padding:8px 14px;border-radius:16px 16px 4px 16px;background:{OB2};border:1px solid {GOLD}88;font-size:.85rem;color:{IV};">Psst&#8230; tap me!</span>{sprite}</div></summary>'
               f'<div style="margin:4px 10px 0;padding:14px 16px;border-radius:16px 4px 16px 16px;background:linear-gradient(180deg,{OB2},{OB});border:1px solid {GOLD};box-shadow:0 8px 20px #000c;font-size:.92rem;line-height:1.55;color:{IV};pointer-events:auto;">'
-              f'<b style="font-family:{SERIF};color:{GOLD};">Helper Name</b><br>Example helper speech. Point readers to the openers, the music, or the lorebook. '
+              f'<b style="font-family:{SERIF};color:{GOLD};">Hecate</b><br>I keep the crossroads torch. Example helper speech: point readers to the openers, the music, or the lorebook. '
               f'<a href="https://janitorai.com" target="_blank" rel="noopener noreferrer" style="color:{GOLD};pointer-events:auto;">Example link</a>{alt}</div></details>')
-    return wrap("Helper Bubble", "Card-safe &#183; tap the sprite", bubble)
+    return wrap("Hecate&#39;s Helper Bubble", "Card-safe &#183; tap the sprite", bubble)
 
 # ---------- 12 Relic doors ----------
 def relic_doors():
     G = "uw-doors"
     DW, DH = 30, 36
-    gifts = [(1, "Relic One"), (2, "Relic Two"), (9, "Relic Three"), (10, "Relic Four"), (5, "Relic Five"), (7, "Relic Six")]
+    gifts = [(1, "Gold of Plouton"), (2, "Silver of Styx"), (9, "Lyre of the Mysteries"), (10, "Saffron Veil"), (5, "Garnet Seed"), (7, "Key of the Vault")]
     idle = f'<div style="height:{2*DH+6}cqw;"></div><div style="height:66cqw;border-radius:2cqw;border:.3cqw dashed {GOLD}55;display:flex;align-items:center;justify-content:center;{t(3,400,MUT)}text-align:center;">Open a vault door</div>'
     out = [base(idle)]
     for i, (n, nm) in enumerate(gifts):
@@ -298,7 +318,7 @@ def relic_doors():
                 f'<div style="width:42cqw;margin:0 auto;border-radius:1.6cqw;overflow:hidden;border:.3cqw solid {GOLD}88;">{img(U(n))}</div>'
                 f'<div style="margin-top:2cqw;font-family:{SERIF};{t(4,700,GOLD)}">{nm}</div><div style="{t(2.8,400,SIL)}">Example reveal text, a secret, a gift, or a bonus link.</div></div>')
         out.append(layer(G, sx, sy, DW, DH, summ, 0, 2*DH + 6, 100, body))
-    return wrap("Vault Relic Doors", "Six doors &#183; one secret each", stage("".join(out)))
+    return wrap("Vault of Plouton: Relic Doors", "Six doors &#183; one secret each", stage("".join(out)))
 
 # ---------- Showcase card ----------
 def showcase():
@@ -306,12 +326,12 @@ def showcase():
     bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
     phone = bp.Builder(bp.JANITOR).card_inner()
     hero = (f'<div style="max-width:560px;margin:0 auto 10px;border-radius:12px;overflow:hidden;border:1px solid {GOLD}88;box-shadow:0 0 24px {GOLD}33;">{img(U(13), "banner")}</div>'
-            f'<div style="text-align:center;padding:8px 10px;"><div style="font-family:{SERIF};font-size:.62rem;letter-spacing:.3em;color:{GOLD};">SUBTITLE &#183; THE UNDERWORLD &#183; SPRING</div>'
-            f'<div style="font-family:{SERIF};font-size:1.9rem;color:{IV};">Character Name</div><div style="font-style:italic;color:{SIL};">an example tagline in italics.</div></div>')
+            f'<div style="text-align:center;padding:8px 10px;"><div style="font-family:{SERIF};font-size:.62rem;letter-spacing:.3em;color:{GOLD};">QUEEN &#183; DESCENT &#183; RECOGNITION &#183; SOVEREIGNTY</div>'
+            f'<div style="font-family:{SERIF};font-size:1.9rem;color:{IV};">Hades &amp; Persephone</div><div style="font-style:italic;color:{SIL};">No sun commands here, yet nothing withers without purpose.</div></div>')
     gdiv = f'<div style="max-width:520px;margin:18px auto;">{img(U(15), "divider")}</div>'
     juke = jukebox_inner_only()
     dos = f'<div style="max-width:520px;margin:0 auto;padding:0 8px;">{dossier_tabs_only()}</div>'
-    body = (hero + strip_wrap(song_header()) + gdiv + phone + gdiv + juke + gdiv + dos +
+    body = (hero + strip_wrap(song_header()) + gdiv + phone + gdiv + aura() + gdiv + juke + gdiv + dos +
             f'<div style="text-align:center;margin:22px 0 0;font-family:{SERIF};font-size:.7rem;letter-spacing:.3em;color:{GOLD};">&#10022; FOOTER TEXT &#10022;</div>')
     return (f'<div style="background:{OB};color:{IV};font-family:{SANS};">'
             f'<p style="text-align:center;margin:16px 12px;">Your one-line listing hook goes here.</p>{body}<div style="height:20px;"></div></div>')

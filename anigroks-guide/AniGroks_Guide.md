@@ -431,6 +431,8 @@ Wrap the still in the invisible-GIF pattern from 5.4 if you have a loop per pers
 
 ### 5.7 Heart-style music player (top-level audio)
 
+> The audio links in this guide's snippets are real, working examples: Bach's *Toccata and Fugue in D minor* (Ashtar Moïra, public domain). Swap the URL for your own Catbox mp3 before publishing. More credits: see the repo README.
+
 ```html
 <details style="margin:14px auto 4px;max-width:460px;">
   <summary style="display:block;list-style:none;cursor:pointer;text-align:center;">
@@ -441,7 +443,7 @@ Wrap the still in the invisible-GIF pattern from 5.4 if you have a loop per pers
     <div style="font-family:'Courier New',monospace;font-size:0.62rem;letter-spacing:3px;color:#ff4477;">NOW PLAYING</div>
     <div style="font-family:Georgia,serif;font-style:italic;font-size:1.3rem;color:#f7e8ef;">Song Title</div>
     <div style="font-family:'Trebuchet MS',sans-serif;font-size:0.7rem;letter-spacing:3px;color:#bba8c2;">ARTIST</div>
-    <audio controls preload="none" src="https://files.catbox.moe/YOUR_SONG.mp3" style="width:100%;display:block;margin-top:10px;"></audio>
+    <audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3" style="width:100%;display:block;margin-top:10px;"></audio>
   </div>
 </details>
 ```
@@ -470,7 +472,7 @@ The engine is the same as any tile grid: a styled face as the summary, a panel w
       </summary>
       <div style="margin-top:6px;border:1px solid #e6b98088;border-radius:10px;padding:10px;background:#07050a;">
         <div style="color:#e6b980;font-size:0.7rem;">REQUESTED BY CHARACTER A</div>
-        <audio controls preload="none" src="https://files.catbox.moe/YOUR_SONG.mp3" style="width:100%;display:block;margin-top:8px;"></audio>
+        <audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3" style="width:100%;display:block;margin-top:8px;"></audio>
       </div>
     </details>
   </div>
@@ -1108,7 +1110,7 @@ All of these are Janitor-safe (no `url()`, `var()`, `<svg>`, `<script>`, or ifra
       <span style="display:inline-block;width:48px;height:48px;line-height:46px;border-radius:50%;border:2px solid #ff4477;color:#ff4477;animation:dot 1.8s ease-in-out infinite;">&#10084;</span>
       <span style="letter-spacing:3px;margin-left:10px;">TITLE TRACK</span>
     </summary>
-    <audio controls preload="none" src="https://files.catbox.moe/YOUR_SONG.mp3" style="width:100%;display:block;margin-top:10px;"></audio>
+    <audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3" style="width:100%;display:block;margin-top:10px;"></audio>
   </details>
   <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" alt="" style="width:100%;display:block;border-radius:6px;margin-top:12px;">
 </div>
@@ -2713,7 +2715,7 @@ More song rules:
                 animation:dot 1.8s ease-in-out infinite;">&#9835;</div>
     <div style="margin-top:6px;font-family:Georgia,serif;font-style:italic;color:#f7e8ef;">The Bad Touch</div>
   </summary>
-  <audio controls preload="none" src="https://files.catbox.moe/YOUR_SONG.mp3"
+  <audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3"
          style="width:100%;display:block;margin-top:10px;"></audio>
 </details>
 ```

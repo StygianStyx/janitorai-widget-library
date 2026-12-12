@@ -52,20 +52,20 @@ STYLE = """<style>
 </style>"""
 SECTIONS = [
  ("01-header", "HEADER", f'''<div class="uw-head"><div class="uw-arch"><img src="{U(5)}" alt="portrait (EXAMPLE 5, 3:4)"></div>
-<div><div class="uw-sub">Creator &#183; Underworld &amp; Spring</div><div class="uw-name">Your Name</div>
-<p>A short bio line. What you make, what you love, where to find you.</p></div></div>'''),
+<div><div class="uw-sub">Keeper of the oikos &#183; Underworld &amp; Spring</div><div class="uw-name">Your Name</div>
+<p>A short bio line. Bots, myths and a pomegranate or two. No sun commands here, yet nothing withers without purpose.</p></div></div>'''),
  ("02-relic-shelf", "RELIC SHELF", f'''<h2>&#10022; Relic Shelf &#10022;</h2><div class="uw-shelf">
-<a class="uw-relic" href="https://janitorai.com"><img src="{U(1)}" alt=""><span>Bot one</span></a>
-<a class="uw-relic" href="https://janitorai.com"><img src="{U(2)}" alt=""><span>Bot two</span></a>
-<a class="uw-relic" href="https://janitorai.com"><img src="{U(9)}" alt=""><span>Bot three</span></a>
-<a class="uw-relic" href="https://janitorai.com"><img src="{U(10)}" alt=""><span>Bot four</span></a></div>'''),
+<a class="uw-relic" href="https://janitorai.com"><img src="{U(1)}" alt=""><span>Hades</span></a>
+<a class="uw-relic" href="https://janitorai.com"><img src="{U(2)}" alt=""><span>Persephone</span></a>
+<a class="uw-relic" href="https://janitorai.com"><img src="{U(9)}" alt=""><span>The Mysteries</span></a>
+<a class="uw-relic" href="https://janitorai.com"><img src="{U(10)}" alt=""><span>Melino&euml;&#39;s Crossroads</span></a></div>'''),
  ("03-vine-links", "VINE LINKS", '''<h2>&#10022; Vine Links &#10022;</h2><div class="uw-vine">
 <a href="https://example.com">&#127800; Link one</a><a href="https://example.com">&#127925; Link two</a><a href="https://example.com">&#128142; Link three</a><a href="https://example.com">&#128172; Link four</a></div>'''),
  ("04-sovereign-letter", "SOVEREIGN LETTER", '''<h2>&#10022; A Letter &#10022;</h2><div class="uw-letter">
-<p>Dear reader,</p><p>Write a welcome note here. <b>Six seeds, six months</b>: say what your bots are about, what you take requests for, and how to reach you.</p><p>&#8212; Your Name</p></div>'''),
+<p>Dear reader,</p><p>Write a welcome note here. <b>Nothing is taken that is not freely yielded</b>: say what your bots are about, what you take requests for, and how to reach you.</p><p>&#8212; Your Name</p></div>'''),
  ("05-music-ribbons", "MUSIC RIBBONS", f'''<h2>&#10022; Music &#10022;</h2>
-<div class="uw-rib"><img src="{U(9)}" alt=""><b>Song one</b><!-- replace with your mp3 --><audio controls preload="none" src="https://example.com/your-audio-01.mp3"></audio></div>
-<div class="uw-rib"><img src="{U(10)}" alt=""><b>Song two</b><audio controls preload="none" src="https://example.com/your-audio-02.mp3"></audio></div>'''),
+<div class="uw-rib"><img src="{U(9)}" alt=""><b>Toccata and Fugue in D minor &#183; Bach</b><!-- real public-domain example; replace with your own mp3 --><audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3"></audio></div>
+<div class="uw-rib"><img src="{U(10)}" alt=""><b>Clair de Lune &#183; Debussy (Goedhart, CC BY)</b><audio controls preload="none" src="https://files.catbox.moe/di3lqr.mp3"></audio></div>'''),
  ("06-vault-doors", "VAULT DOORS", f'''<h2>&#10022; Vault Doors &#10022;</h2><div class="uw-doors">
 ''' + "\n".join(f'<details><summary>{r}</summary><div>Secret {i+1}: a bonus, a link or a sneak peek.</div></details>' for i, r in enumerate(["I","II","III","IV","V","VI"])) + '</div>'),
  ("07-banner", "BANNER", f'''<h2>&#10022; Banner &#10022;</h2><div class="uw-banner"><!-- animated GIF banner EXAMPLE 13 (or the still EXAMPLE 3 / 4) --><img src="{U(13)}" alt="banner"></div>'''),
@@ -85,7 +85,7 @@ def main():
         "<!-- PROFILE-PAGE ONLY. Paste this <style> once, then put sections between the wrapper div tags. -->\n" + STYLE +
         '\n<div class="uw"><div class="uw-dust"></div>\n<!-- sections go here -->\n</div>\n', encoding="utf-8")
     full = ("<!--\n  UNDERWORLD & SPRING PROFILE TEMPLATE (Hades & Persephone)  |  PROFILE-PAGE ONLY  |  CC0\n"
-            "  Paste the whole file into your JanitorAI profile editor. Swap {{EXAMPLE_NN_URL}} tokens for your own images.\n-->\n"
+            "  Paste the whole file into your JanitorAI profile editor. Swap the example image URLs for your own images.\n-->\n"
             + STYLE + '\n<div class="uw"><div class="uw-dust"></div>\n' + "\n\n".join(body) + "\n</div>\n")
     (d / "profile.html").write_text(full, encoding="utf-8")
     h = ROOT / "profiles/helper-bubble-profile"; h.mkdir(parents=True, exist_ok=True)
