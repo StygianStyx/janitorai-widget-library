@@ -419,7 +419,7 @@ Useful when a full-resolution loop is too heavy to upload, but a compact loop is
       <span style="display:block;font-family:'Trebuchet MS',sans-serif;color:#bba8c2;font-size:0.56rem;letter-spacing:2px;">ROLE · 26</span>
     </div>
     <div style="padding:9px;">
-      <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" alt="" style="width:100%;display:block;border-radius:6px;">
+      <img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt="" style="width:100%;display:block;border-radius:6px;">
       <p style="margin:9px 2px 6px;font-family:Georgia,serif;font-style:italic;color:#ff4477;text-align:center;">"A short quoted hook."</p>
       <p style="margin:0 2px;font-family:Georgia,serif;color:#f7e8ef;font-size:0.86rem;line-height:1.55;">One or two sentences about who they are from the user's point of view.</p>
       <span style="display:inline-block;margin:8px 4px 0 0;padding:2px 9px;border-radius:999px;background:#ff4477;color:#0c0810;font-size:0.6rem;letter-spacing:2px;">TAG</span>
@@ -836,7 +836,7 @@ This is the signature profile trick: a character pinned to the bottom-right, a b
     <span class="line line3"><b>Helper</b>She is lighter than she looks. Do not tell her I said that.</span>
   </div>
   <details class="jp-hm">
-    <summary class="jp-hav"><img class="jp-fig" src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" alt="Helper"></summary>
+    <summary class="jp-hav"><img class="jp-fig" src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" alt="Helper"></summary>
   </details>
 </div>
 ```
@@ -2692,7 +2692,7 @@ Worked examples:
     <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" alt="Roz at the counter"
          style="width:46%;max-width:220px;border-radius:10px;border:2px solid #e8b04a;">
   </summary>
-  <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" alt=""
+  <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" alt=""
        style="display:block;width:100%;height:auto;margin-top:8px;border-radius:10px;">
 </details>
 ```
@@ -2767,7 +2767,7 @@ Put every layer in the same grid cell. The last child paints on top. This replac
 
 ```html
 <div style="display:grid;grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto;">
-  <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" alt="Roz"
+  <img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt="Roz"
        style="grid-area:1/1;width:100%;height:auto;display:block;border-radius:12px;">
   <div style="grid-area:1/1;align-self:end;justify-self:stretch;pointer-events:none;
               padding:28px 12px 10px;border-radius:0 0 12px 12px;
@@ -2809,11 +2809,11 @@ Several `<details>` with the same `name` act like radio tabs: opening one closes
 ```html
 <details name="user-content-bv-outfit" open>
   <summary style="list-style:none;cursor:pointer;min-height:44px;">Apron</summary>
-  <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" alt="" style="width:100%;display:block;">
+  <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" alt="" style="width:100%;display:block;">
 </details>
 <details name="user-content-bv-outfit">
   <summary style="list-style:none;cursor:pointer;min-height:44px;">Night out</summary>
-  <img src="https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp" alt="" style="width:100%;display:block;">
+  <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" alt="" style="width:100%;display:block;">
 </details>
 ```
 
@@ -2841,11 +2841,11 @@ Put `container-type:inline-size` on the outer card, then size type and boxes wit
      style="display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;
             padding:2px 2px 12px;overscroll-behavior-inline:contain;">
   <div style="flex:0 0 min(260px,82%);scroll-snap-align:start;">
-    <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" alt=""
+    <img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt=""
          style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;">
   </div>
   <div style="flex:0 0 min(260px,82%);scroll-snap-align:start;">
-    <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" alt=""
+    <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" alt=""
          style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;">
   </div>
 </div>
