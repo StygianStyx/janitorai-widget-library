@@ -1,0 +1,15 @@
+<!-- PROFILE-PAGE ONLY: CSS-animated blinking corner helper. Open eyes = EXAMPLE 11, blink = EXAMPLE 12 (or one GIF: EXAMPLE 14). -->
+<style>
+.uw-helper{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:flex-end;gap:10px}
+.uw-helper .bub{max-width:220px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--ob2);border:1px solid var(--gold);font-size:.85rem;opacity:0;transform:translateY(8px);transition:.3s}
+.uw-helper:hover .bub{opacity:1;transform:none}
+.uw-sprite{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 18px #d4af3788;animation:uwBob 3s ease-in-out infinite}
+.uw-sprite img{position:absolute;inset:0;width:100%;height:100%}
+.uw-sprite .blink{animation:uwBlink 4s infinite}
+@keyframes uwBlink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}
+@keyframes uwBob{50%{transform:translateY(-6px)}}
+.uw-helper{--ob2:#16131c;--gold:#d4af37;color:#f3ead8;font-family:sans-serif}
+</style>
+<div class="uw-helper"><div class="bub">Hi! I&#39;m your guide. Hover me for tips.</div>
+<div class="uw-sprite"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" alt="helper"><img class="blink" src="https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp" alt=""></div></div>
+<!-- One-image alternative: replace the two imgs with <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp"> (EXAMPLE 14 is an animated blink GIF). -->
