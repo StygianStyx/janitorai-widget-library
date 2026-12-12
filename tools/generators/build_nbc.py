@@ -5,7 +5,10 @@ example audio is public-domain / CC classical (tools/generators/tracks.py). CC0.
 import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_widgets import SUM, U, stage, layer, base
+from build_widgets import SUM, stage, layer, base
+# Live approved Nightmare Before Christmas fan-art (Sally / Jack helper sprites, open + blink), all HTTP 200 image/webp
+NBC_BASE = "https://ella.janitorai.com/media-approved/"
+SALLY, JACK, SALLY_BLINK, JACK_BLINK = (NBC_BASE + h + ".webp" for h in ("t9dJQPZa1Z50e1n53NRqM", "lLvOTD1XIBsy37oOTyO_R", "PCbYO1WLWEGz_TIBUe7Xm", "q6oxaP5L7HEKiBhZRsQIP"))
 from build_v2_widgets import tiles
 from tracks import url as turl, tr
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +44,7 @@ def page(title, sub, inner, tip=""):
             f'<div style="text-align:center;font-size:.62rem;letter-spacing:.3em;color:{OR};text-transform:uppercase;">{sub}</div>'
             f'<div style="text-align:center;font-size:1.6rem;color:#fff;text-shadow:0 0 8px {PU},0 0 18px {OR}88;margin:2px 0 6px;">{title}</div>{inner}{t}</div>')
 def vinyl(sz, label_src=None, spinning=False):
-    lab = f'<img src="{label_src}" alt="" style="display:block;width:100%;height:100%;border-radius:50%;">' if label_src else ""
+    lab = f'<img src="{label_src}" alt="" style="display:block;width:100%;height:100%;">' if label_src else ""
     an = "animation:loading 4s linear infinite;" if spinning else ""
     return (f'<span style="display:block;width:{sz}cqw;height:{sz}cqw;margin:0 auto;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,#111 31%,#222 45%,#0a0a0a 46%,#1d1d1d 60%,#050505 61%,#191919 75%,#000 100%);box-shadow:0 0 0 .4cqw #fff3,0 1cqw 3cqw #000;display:flex;align-items:center;justify-content:center;{an}">'
             f'<span style="display:block;width:{sz * .36:.2f}cqw;height:{sz * .36:.2f}cqw;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#fff 0 9%,transparent 10%),repeating-linear-gradient(45deg,#e0102a 0 1cqw,#ffffff 1cqw 2cqw);">{lab}</span></span>')
@@ -55,7 +58,7 @@ def jukebox():
               f'{vinyl(16)}<b style="display:block;margin-top:1.4cqw;font-size:2.6cqw;color:#fff;">{k["short"]}</b><span style="font-size:2.1cqw;color:{g};letter-spacing:.08em;text-transform:uppercase;">{k["composer"]}</span></div>')
         body = (f'<div style="padding:4cqw;border-radius:3cqw;background:linear-gradient(180deg,#2a1438,#0b0716);border:.5cqw solid {OR};box-shadow:0 0 5cqw {OR}55;text-align:center;">'
                 f'<div style="font-size:2.4cqw;letter-spacing:.3em;color:{YL};">ON THE TURNTABLE &#183; SLOT {i + 1}</div>'
-                f'<div style="display:grid;grid-template-columns:minmax(0,1fr) 12cqw;align-items:center;margin:3cqw 0;"><div>{vinyl(40, U([9, 10][i % 2]), True)}</div>'
+                f'<div style="display:grid;grid-template-columns:minmax(0,1fr) 12cqw;align-items:center;margin:3cqw 0;"><div>{vinyl(40, [SALLY, JACK][i % 2], True)}</div>'
                 f'<span style="display:block;width:2cqw;height:26cqw;margin:0 auto;border-radius:1cqw;background:linear-gradient(180deg,#ddd,#888);box-shadow:0 0 2cqw #000;"></span></div>'
                 f'<div style="font-size:4.6cqw;color:#fff;font-style:italic;text-shadow:0 0 2cqw {g};">{k["title"]}</div><div style="font-size:2.6cqw;color:#b9a9c4;">{k["composer"]} &#183; {k["perf"]}</div>'
                 f'<div style="margin-top:2cqw;">{eq()}</div>{aud(n)}</div>')
@@ -72,7 +75,7 @@ def record_player():
         fc = (f'<div style="height:100%;box-sizing:border-box;padding:1cqw;text-align:center;"><span style="display:block;height:60%;border:.4cqw solid #fff;border-radius:1.4cqw;background:{paper};box-shadow:0 0 0 .4cqw {g},0 0 3cqw {g};"></span>'
               f'<b style="display:block;margin-top:1.4cqw;font-size:2.5cqw;color:#fff;">{k["short"]}</b><span style="font-size:2cqw;color:{g};">{k["composer"]}</span></div>')
         body = (f'<div style="padding:4cqw;border-radius:3cqw;background:#1a0f08;background:repeating-linear-gradient(90deg,#3b2414 0 1cqw,#2d1b0f 1cqw 2cqw);border:.6cqw solid #6b4c36;box-shadow:inset 0 0 4cqw #000,0 2cqw 5cqw #000;">'
-                f'<div style="display:grid;grid-template-columns:minmax(0,1fr) 20cqw;gap:3cqw;align-items:center;"><div style="padding:2cqw;border-radius:50%;background:#000;">{vinyl(48, U([9, 10][i % 2]), True)}</div>'
+                f'<div style="display:grid;grid-template-columns:minmax(0,1fr) 20cqw;gap:3cqw;align-items:center;"><div style="padding:2cqw;border-radius:50%;background:#000;">{vinyl(48, [JACK, SALLY][i % 2], True)}</div>'
                 f'<div style="text-align:center;"><span style="display:block;width:6cqw;height:6cqw;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#eee,#777);"></span><span style="display:block;width:1.6cqw;height:22cqw;margin:0 auto;background:linear-gradient(180deg,#ccc,#666);"></span>'
                 f'<span style="display:block;margin-top:2cqw;font-size:2.2cqw;color:{YL};letter-spacing:.2em;">33&#8531; RPM</span></div></div>'
                 f'<div style="text-align:center;margin-top:3cqw;font-size:4.4cqw;color:#fff;font-style:italic;">{k["title"]}</div><div style="text-align:center;font-size:2.5cqw;color:#d8c6a8;">{k["perf"]}</div>{aud(n)}</div>')
@@ -97,9 +100,9 @@ def example_players():
 
 def presents():
     GH = "https://github.com/StygianStyx/janitorai-widget-library/tree/main/"
-    P = [("Profile Template", "a whole profile page", 5, "profiles/nightmare-before-christmas", "Unwrap the Profile"),
-         ("Card Widgets", "jukebox, record player, doors", 3, "nightmare-before-christmas", "Unwrap the Widgets"),
-         ("Helper Bubble", "a blinking corner friend", 11, "widgets/11-helper-bubble-card", "Unwrap the Helper")]
+    P = [("Profile Template", "a whole profile page", SALLY, "profiles/nightmare-before-christmas", "Unwrap the Profile"),
+         ("Card Widgets", "jukebox, record player, doors", JACK, "nightmare-before-christmas", "Unwrap the Widgets"),
+         ("Helper Bubble", "a blinking corner friend", SALLY_BLINK, "widgets/11-helper-bubble-card", "Unwrap the Helper")]
     items = []
     for i, (t, s, img, path, btn) in enumerate(P):
         g = GLOWS[i]
@@ -107,7 +110,7 @@ def presents():
               f'<span style="display:block;height:24cqw;border:.5cqw solid #fff;border-radius:1.4cqw;background:{PAPERS[i]};box-shadow:0 0 0 .5cqw {g},0 0 4cqw {g};"></span>'
               f'<b style="display:block;margin-top:1.6cqw;font-size:3cqw;color:#fff;">{t}</b><span style="font-size:2.3cqw;color:#b9a9c4;">{s}</span></div>')
         body = (f'<div style="padding:4cqw;border-radius:3cqw;background:{PAPERS[i]};box-shadow:0 0 0 .5cqw #fff,0 0 5cqw {g};"><div style="padding:4cqw;border-radius:2cqw;background:{BK};border:.4cqw solid #fff;text-align:center;">'
-                f'<img src="{U(img)}" alt="" style="display:block;width:60%;height:auto;margin:0 auto 3cqw;border-radius:2cqw;">'
+                f'<img src="{img}" alt="Nightmare Before Christmas fan art" style="display:block;width:auto;max-width:60%;height:auto;max-height:60cqw;margin:0 auto 3cqw;border-radius:2cqw;">'
                 f'<div style="font-size:5cqw;color:#fff;">{t}</div><p style="margin:2cqw 0;font-size:3.2cqw;color:{PA};">Free to copy and make your own. No credit needed.</p>'
                 f'<a href="{GH}{path}" target="_blank" rel="noopener noreferrer" style="display:block;margin:3cqw auto 0;padding:3cqw;border-radius:999px;background:linear-gradient(90deg,{RD},{OR});color:#fff;font-weight:700;text-decoration:none;border:.4cqw solid #fff;pointer-events:auto;">{btn} &#8594;</a></div></div>')
         items.append((fc, body))

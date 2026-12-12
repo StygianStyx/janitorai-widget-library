@@ -2,7 +2,7 @@
 
 <p align="center"><b>Gothic-holiday card widgets</b> &#183; candy-cane bars &#183; peppermint discs &#183; pulsing bulbs &#183; wrapped presents</p>
 
-Halloween Town meets Christmas Town. Every file in [`card-widgets/`](card-widgets) is a standalone **character-card** widget: zero banned CSS, `pointer-events:auto` on every player, live JanitorAI Media Library example images and real public-domain / CC example audio (credits in the root README). Swap in your own.
+Halloween Town meets Christmas Town. Every file in [`card-widgets/`](card-widgets) is a standalone **character-card** widget: zero banned CSS, `pointer-events:auto` on every player, our own live Nightmare Before Christmas fan-art images and real public-domain / CC example audio (credits in the root README). Swap in your own.
 
 | Widget | File | What it does |
 |---|---|---|
@@ -18,3 +18,5 @@ Halloween Town meets Christmas Town. Every file in [`card-widgets/`](card-widget
 Animations use Janitor's built-in keyframe names (`loading` spins the discs, `dot` pulses bulbs and equalizers). A local previewer may not animate them; they move on Janitor.
 
 CC0: use, edit, remix and paste without credit.
+
+**Images:** our own Nightmare Before Christmas fan art, live on the JanitorAI Media Library (all HTTP 200): Sally helper https://ella.janitorai.com/media-approved/t9dJQPZa1Z50e1n53NRqM.webp, Jack helper https://ella.janitorai.com/media-approved/lLvOTD1XIBsy37oOTyO_R.webp, Sally blink https://ella.janitorai.com/media-approved/PCbYO1WLWEGz_TIBUe7Xm.webp, Jack blink https://ella.janitorai.com/media-approved/q6oxaP5L7HEKiBhZRsQIP.webp. Swap in your own art any time.
