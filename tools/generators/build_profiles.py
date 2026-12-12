@@ -30,7 +30,7 @@ STYLE = """<style>
 .uw-letter b{color:var(--crim)}
 .uw-rib{display:flex;align-items:center;gap:14px;margin:10px 0;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--crim),#4a1022);border:1px solid #d4af3766}
 .uw-rib:nth-child(even){background:linear-gradient(90deg,var(--em),#163a2b)}
-.uw-rib img{width:54px;border-radius:6px}.uw-rib audio{flex:1;min-width:160px}
+.uw-rib img{width:54px;border-radius:6px}.uw-rib .uw-play{margin-left:auto;padding:4px 12px;border:1px solid #d4af37;border-radius:999px;color:#d4af37;text-decoration:none}
 .uw-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .uw-doors details summary{list-style:none;cursor:pointer;height:120px;border-radius:60px 60px 8px 8px;border:2px solid var(--gold);background:linear-gradient(180deg,#2a2210,#120e06);
   display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);transition:.3s}
@@ -64,8 +64,8 @@ SECTIONS = [
  ("04-sovereign-letter", "SOVEREIGN LETTER", '''<h2>&#10022; A Letter &#10022;</h2><div class="uw-letter">
 <p>Dear reader,</p><p>Write a welcome note here. <b>Nothing is taken that is not freely yielded</b>: say what your bots are about, what you take requests for, and how to reach you.</p><p>&#8212; Your Name</p></div>'''),
  ("05-music-ribbons", "MUSIC RIBBONS", f'''<h2>&#10022; Music &#10022;</h2>
-<div class="uw-rib"><img src="{U(9)}" alt=""><b>Toccata and Fugue in D minor &#183; Bach</b><!-- real public-domain example; replace with your own mp3 --><audio controls preload="none" src="https://files.catbox.moe/18oxaz.mp3"></audio></div>
-<div class="uw-rib"><img src="{U(10)}" alt=""><b>Clair de Lune &#183; Debussy (Goedhart, CC BY)</b><audio controls preload="none" src="https://files.catbox.moe/di3lqr.mp3"></audio></div>'''),
+<div class="uw-rib"><img src="{U(9)}" alt=""><b>Toccata and Fugue in D minor &#183; Bach</b><!-- profile pages do not play audio players: this is a plain link to a real public-domain mp3; replace with your own --><a class="uw-play" href="https://files.catbox.moe/18oxaz.mp3" target="_blank" rel="noopener">&#9654; Listen</a></div>
+<div class="uw-rib"><img src="{U(10)}" alt=""><b>Clair de Lune &#183; Debussy (Goedhart, CC BY)</b><a class="uw-play" href="https://files.catbox.moe/di3lqr.mp3" target="_blank" rel="noopener">&#9654; Listen</a></div>'''),
  ("06-vault-doors", "VAULT DOORS", f'''<h2>&#10022; Vault Doors &#10022;</h2><div class="uw-doors">
 ''' + "\n".join(f'<details><summary>{r}</summary><div>Secret {i+1}: a bonus, a link or a sneak peek.</div></details>' for i, r in enumerate(["I","II","III","IV","V","VI"])) + '</div>'),
  ("07-banner", "BANNER", f'''<h2>&#10022; Banner &#10022;</h2><div class="uw-banner"><!-- animated GIF banner EXAMPLE 13 (or the still EXAMPLE 3 / 4) --><img src="{U(13)}" alt="banner"></div>'''),
