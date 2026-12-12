@@ -1,6 +1,6 @@
 # Persephone's Phone, Modular (stretching)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="220"></p>
+![Preview](./preview.png)
 
 A phone that grows taller when an app opens, so long chats, playlists and notes never scroll. 8 apps (Messages with Styx remembering the Meadow of Enna, Photos, Notes, Music, Calendar with *Fri: Ambrosia in bed with Hades*, Maps of the five rivers, Garden, Settings). Tap the home bar to close.
 

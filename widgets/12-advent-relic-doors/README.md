@@ -1,6 +1,6 @@
 # Vault of Plouton: Relic Doors
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="360" alt="Vault Relic Doors example art"></p>
+![Preview](./preview.png)
 
 Six arched vault doors. Open one to reveal its relic in the panel below (one open at a time).
 

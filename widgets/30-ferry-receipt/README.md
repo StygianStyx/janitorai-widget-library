@@ -1,6 +1,6 @@
 # Charon Ferry Receipt
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="220"></p>
+![Preview](./preview.png)
 
 A paper receipt that unrolls when tapped, barcode included.
 

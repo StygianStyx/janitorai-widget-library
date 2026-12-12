@@ -1,6 +1,6 @@
 # Moirai Fate Pull-Card Deck
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="220"></p>
+![Preview](./preview.png)
 
 Six face-down cards. Pull one and the Fates reveal it: The Pomegranate, The Bident, The Saffron Veil, The Ivy Crown, The Golden Sickle, The Silver Obol.
 

@@ -1,6 +1,6 @@
 # Ledger of Souls Gauges
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="220"></p>
+![Preview](./preview.png)
 
 Four shimmering gauges (Asphodel, Elysium, the Wandering, the Lethe queue) that open into notes.
 

@@ -1,6 +1,6 @@
 # Chthonic Resonance Mood Ring
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="220"></p>
+![Preview](./preview.png)
 
 An animated swirling ring plus six glowing stones. Each stone tells you what the color means for the household tonight.
 

@@ -1,6 +1,6 @@
 # Asphodel Notice Board
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="220"></p>
+![Preview](./preview.png)
 
 A corkboard of tear-off flyers. Tap one to read the back.
 

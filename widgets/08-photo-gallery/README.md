@@ -1,6 +1,6 @@
 # Persephone's Gallery + Household Cards
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="360" alt="Photo Gallery + Cast Cards example art"></p>
+![Preview](./preview.png)
 
 Three 3:4 portrait thumbnails that open into a full-width viewer, plus expandable cast cards with round avatars.
 

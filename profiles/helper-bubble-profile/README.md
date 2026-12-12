@@ -1,6 +1,6 @@
 # Blinking Corner Helper (PROFILE-PAGE ONLY)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="140"></p>
+![Preview](./preview.png)
 
 > ⚠️ Profile pages only (`<style>`, `position:fixed` and keyframes). For a character card use [`widgets/11-helper-bubble-card`](../../widgets/11-helper-bubble-card).
 

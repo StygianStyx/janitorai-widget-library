@@ -1,6 +1,6 @@
 # Nightmare Before Christmas Profile (PROFILE-PAGE ONLY)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/t9dJQPZa1Z50e1n53NRqM.webp" width="380"></p>
+![Preview](./preview.png)
 
 > ⚠️ For your JanitorAI **profile page** only. It uses a `<style>` block, classes and CSS animations, which profile pages allow and character cards strip.
 

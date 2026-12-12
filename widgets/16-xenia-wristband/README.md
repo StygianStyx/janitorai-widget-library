@@ -1,6 +1,6 @@
 # Xenia Guest-Right Wristband
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="220"></p>
+![Preview](./preview.png)
 
 A shimmering access wristband. Tap it for the law of xenia (enter with invitation, leave with permission, respect the house's boundaries) and three access tiers.
 

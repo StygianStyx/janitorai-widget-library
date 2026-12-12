@@ -1,6 +1,6 @@
 # Persephone's Phone (standalone)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="360" alt="Persephone's Phone example art"></p>
+![Preview](./preview.png)
 
 Persephone's Phone: a 12-app phone locked to one size (194cqw glass), themed for the Dread Queen and Spring. Tapping an app opens it full screen over the home grid; the home bar or the icon closes it. In Photos, tapping a picture opens it full screen inside the phone glass; tap it again to close. **The phone is completely standalone:** there is no photo frame attached, nothing is cast anywhere, and nothing sits below or bleeds past the bezel. If you want a frame, use the separate [Aura Photo Frame](../02-aura-photo-frame/). Example Messages threads: Hades, Styx (still joking about the Meadow of Enna), Melinoe, Dionysus and Hecate. The Music app plays real public-domain / CC example tracks and scrolls inside the glass.
 

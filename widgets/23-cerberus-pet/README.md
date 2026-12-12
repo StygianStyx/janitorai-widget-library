@@ -1,6 +1,6 @@
 # Cerberus, Pet Widget
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="220"></p>
+![Preview](./preview.png)
 
 Three bouncing heads and four interactions (Pet, Treat, Belly Rub, Say Sit), each with its own reaction.
 

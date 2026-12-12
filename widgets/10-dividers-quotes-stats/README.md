@@ -1,6 +1,6 @@
 # Hades & Persephone Blocks: Dividers, Quote Plaque, Stat Bars & Ribbons
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="360" alt="Dividers, Quote Plaques, Stat Bars & Relic Ribbons example art"></p>
+![Preview](./preview.png)
 
 Mix-and-match blocks: CSS dividers, an animated GIF divider, an animated GIF banner, a quote plaque, glowing stat bars and ribbon tags.
 

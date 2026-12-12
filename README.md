@@ -33,76 +33,76 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 
 ## ⚡ Quick start
 
-1. Pick a widget below and open its `html` file. Click **Raw** and copy everything.
+1. Pick a widget below (every folder has a `preview.png` screenshot, shown in the tables) and open its `html` file. Click **Raw** and copy everything.
 2. Paste it into your character's **Description** on JanitorAI.
 3. Upload the images you want to the **Janitor Media Library**, then swap the example `https://ella.janitorai.com/media-approved/...` URLs for your approved ones. The examples are already live on Janitor, so every file works the moment you paste it.
 4. Every audio player already plays a real, working public-domain / CC example track (see **Music credits** below). Swap in your own mp3 links (Catbox, or File Garden as a backup) when you publish.
 
 ## 🧩 Card widgets (character Description field)
 
-| # | Widget | Copy this file | Example art |
+| # | Widget | Copy this file | Preview |
 |---|---|---|---|
-| 01 | **Persephone's Phone** (standalone locked phone, fixed size, no frame attached) | [`phone.html`](widgets/01-locked-phone/phone.html) | <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"> |
-| 02 | **Underworld & Spring Digital Photo Frame** (standalone Aura-style frame) | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="150"> |
-| 03 | **Hades's PC** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
-| 04 | **Hades & Persephone's Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
-| 05 | **Persephone's Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 06 | **Hades & Persephone Music Player** (Spotify-style) | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
-| 07 | **Top Theme-Song Header** | [`song-header.html`](widgets/07-top-song-header/song-header.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 08 | **Persephone's Gallery + Household Cards** | [`gallery.html`](widgets/08-photo-gallery/gallery.html) | <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"> |
-| 09 | **Persephone's Dossier** (tabbed) | [`dossier-tabs.html`](widgets/09-profile-tabs-dossier/dossier-tabs.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
-| 10 | **Hades & Persephone Blocks** (dividers, quote plaque, stat bars, ribbons) | [`blocks.html`](widgets/10-dividers-quotes-stats/blocks.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
-| 11 | **Hecate's Helper Bubble** (card-safe) | [`helper-bubble-card.html`](widgets/11-helper-bubble-card/helper-bubble-card.html) | <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"> |
-| 12 | **Vault of Plouton: Relic Doors** | [`relic-doors.html`](widgets/12-advent-relic-doors/relic-doors.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
-| 13 | **Persephone's Phone, Modular (stretching)** | [`modular-phone.html`](widgets/13-modular-phone/modular-phone.html) | <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"> |
-| 14 | **Persephone's Phone + Casting Aura Frame (linked combo)** | [`phone-casting-frame.html`](widgets/14-phone-plus-casting-frame/phone-casting-frame.html) | <img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" width="150"> |
-| 15 | **Styx & Acheron Ferry Departures Board** | [`ferry-board.html`](widgets/15-ferry-departures-board/ferry-board.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
-| 16 | **Xenia Guest-Right Wristband** | [`wristband.html`](widgets/16-xenia-wristband/wristband.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
-| 17 | **Moirai Fate Pull-Card Deck** | [`pull-cards.html`](widgets/17-moirai-pull-card/pull-cards.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 18 | **Plouton's Silver Obol Scratch Ticket** | [`scratch-ticket.html`](widgets/18-obol-scratch-ticket/scratch-ticket.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
-| 19 | **Five-Rivers Stamp Board** | [`stamp-board.html`](widgets/19-underworld-stamp-board/stamp-board.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
-| 20 | **Chthonic Resonance Mood Ring** | [`mood-ring.html`](widgets/20-chthonic-mood-ring/mood-ring.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
-| 21 | **Plouton's Treasury Vault Lock** | [`vault-lock.html`](widgets/21-treasury-vault-lock/vault-lock.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
-| 22 | **Radio Asphodel News Ticker** | [`ticker.html`](widgets/22-radio-ticker/ticker.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
-| 23 | **Cerberus, Pet Widget** | [`cerberus.html`](widgets/23-cerberus-pet/cerberus.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
-| 24 | **Asphodel Notice Board** | [`notice-board.html`](widgets/24-asphodel-notice-board/notice-board.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
-| 25 | **Hecate's Crossroads Corkboard & Rumor Mill** | [`crossroads.html`](widgets/25-crossroads-corkboard/crossroads.html) | <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"> |
-| 26 | **Ledger of Souls Gauges** | [`gauges.html`](widgets/26-ledger-gauges/gauges.html) | <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"> |
-| 27 | **The Five Rivers Map** | [`rivers-map.html`](widgets/27-five-rivers-map/rivers-map.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
-| 28 | **Symposium Menu** | [`menu.html`](widgets/28-symposium-menu/menu.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
-| 29 | **Household Group Chat** | [`group-chat.html`](widgets/29-household-group-chat/group-chat.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
-| 30 | **Charon Ferry Receipt** | [`receipt.html`](widgets/30-ferry-receipt/receipt.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
+| 01 | **Persephone's Phone** (standalone locked phone, fixed size, no frame attached) | [`phone.html`](widgets/01-locked-phone/phone.html) | <a href="widgets/01-locked-phone"><img src="widgets/01-locked-phone/preview.png" width="160"></a> |
+| 02 | **Underworld & Spring Digital Photo Frame** (standalone Aura-style frame) | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <a href="widgets/02-aura-photo-frame"><img src="widgets/02-aura-photo-frame/preview.png" width="160"></a> |
+| 03 | **Hades's PC** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <a href="widgets/03-desktop-computer"><img src="widgets/03-desktop-computer/preview.png" width="160"></a> |
+| 04 | **Hades & Persephone's Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <a href="widgets/04-animated-jukebox"><img src="widgets/04-animated-jukebox/preview.png" width="160"></a> |
+| 05 | **Persephone's Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <a href="widgets/05-record-player"><img src="widgets/05-record-player/preview.png" width="160"></a> |
+| 06 | **Hades & Persephone Music Player** (Spotify-style) | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <a href="widgets/06-spotify-music-player"><img src="widgets/06-spotify-music-player/preview.png" width="160"></a> |
+| 07 | **Top Theme-Song Header** | [`song-header.html`](widgets/07-top-song-header/song-header.html) | <a href="widgets/07-top-song-header"><img src="widgets/07-top-song-header/preview.png" width="160"></a> |
+| 08 | **Persephone's Gallery + Household Cards** | [`gallery.html`](widgets/08-photo-gallery/gallery.html) | <a href="widgets/08-photo-gallery"><img src="widgets/08-photo-gallery/preview.png" width="160"></a> |
+| 09 | **Persephone's Dossier** (tabbed) | [`dossier-tabs.html`](widgets/09-profile-tabs-dossier/dossier-tabs.html) | <a href="widgets/09-profile-tabs-dossier"><img src="widgets/09-profile-tabs-dossier/preview.png" width="160"></a> |
+| 10 | **Hades & Persephone Blocks** (dividers, quote plaque, stat bars, ribbons) | [`blocks.html`](widgets/10-dividers-quotes-stats/blocks.html) | <a href="widgets/10-dividers-quotes-stats"><img src="widgets/10-dividers-quotes-stats/preview.png" width="160"></a> |
+| 11 | **Hecate's Helper Bubble** (card-safe) | [`helper-bubble-card.html`](widgets/11-helper-bubble-card/helper-bubble-card.html) | <a href="widgets/11-helper-bubble-card"><img src="widgets/11-helper-bubble-card/preview.png" width="160"></a> |
+| 12 | **Vault of Plouton: Relic Doors** | [`relic-doors.html`](widgets/12-advent-relic-doors/relic-doors.html) | <a href="widgets/12-advent-relic-doors"><img src="widgets/12-advent-relic-doors/preview.png" width="160"></a> |
+| 13 | **Persephone's Phone, Modular (stretching)** | [`modular-phone.html`](widgets/13-modular-phone/modular-phone.html) | <a href="widgets/13-modular-phone"><img src="widgets/13-modular-phone/preview.png" width="160"></a> |
+| 14 | **Persephone's Phone + Casting Aura Frame (linked combo)** | [`phone-casting-frame.html`](widgets/14-phone-plus-casting-frame/phone-casting-frame.html) | <a href="widgets/14-phone-plus-casting-frame"><img src="widgets/14-phone-plus-casting-frame/preview.png" width="160"></a> |
+| 15 | **Styx & Acheron Ferry Departures Board** | [`ferry-board.html`](widgets/15-ferry-departures-board/ferry-board.html) | <a href="widgets/15-ferry-departures-board"><img src="widgets/15-ferry-departures-board/preview.png" width="160"></a> |
+| 16 | **Xenia Guest-Right Wristband** | [`wristband.html`](widgets/16-xenia-wristband/wristband.html) | <a href="widgets/16-xenia-wristband"><img src="widgets/16-xenia-wristband/preview.png" width="160"></a> |
+| 17 | **Moirai Fate Pull-Card Deck** | [`pull-cards.html`](widgets/17-moirai-pull-card/pull-cards.html) | <a href="widgets/17-moirai-pull-card"><img src="widgets/17-moirai-pull-card/preview.png" width="160"></a> |
+| 18 | **Plouton's Silver Obol Scratch Ticket** | [`scratch-ticket.html`](widgets/18-obol-scratch-ticket/scratch-ticket.html) | <a href="widgets/18-obol-scratch-ticket"><img src="widgets/18-obol-scratch-ticket/preview.png" width="160"></a> |
+| 19 | **Five-Rivers Stamp Board** | [`stamp-board.html`](widgets/19-underworld-stamp-board/stamp-board.html) | <a href="widgets/19-underworld-stamp-board"><img src="widgets/19-underworld-stamp-board/preview.png" width="160"></a> |
+| 20 | **Chthonic Resonance Mood Ring** | [`mood-ring.html`](widgets/20-chthonic-mood-ring/mood-ring.html) | <a href="widgets/20-chthonic-mood-ring"><img src="widgets/20-chthonic-mood-ring/preview.png" width="160"></a> |
+| 21 | **Plouton's Treasury Vault Lock** | [`vault-lock.html`](widgets/21-treasury-vault-lock/vault-lock.html) | <a href="widgets/21-treasury-vault-lock"><img src="widgets/21-treasury-vault-lock/preview.png" width="160"></a> |
+| 22 | **Radio Asphodel News Ticker** | [`ticker.html`](widgets/22-radio-ticker/ticker.html) | <a href="widgets/22-radio-ticker"><img src="widgets/22-radio-ticker/preview.png" width="160"></a> |
+| 23 | **Cerberus, Pet Widget** | [`cerberus.html`](widgets/23-cerberus-pet/cerberus.html) | <a href="widgets/23-cerberus-pet"><img src="widgets/23-cerberus-pet/preview.png" width="160"></a> |
+| 24 | **Asphodel Notice Board** | [`notice-board.html`](widgets/24-asphodel-notice-board/notice-board.html) | <a href="widgets/24-asphodel-notice-board"><img src="widgets/24-asphodel-notice-board/preview.png" width="160"></a> |
+| 25 | **Hecate's Crossroads Corkboard & Rumor Mill** | [`crossroads.html`](widgets/25-crossroads-corkboard/crossroads.html) | <a href="widgets/25-crossroads-corkboard"><img src="widgets/25-crossroads-corkboard/preview.png" width="160"></a> |
+| 26 | **Ledger of Souls Gauges** | [`gauges.html`](widgets/26-ledger-gauges/gauges.html) | <a href="widgets/26-ledger-gauges"><img src="widgets/26-ledger-gauges/preview.png" width="160"></a> |
+| 27 | **The Five Rivers Map** | [`rivers-map.html`](widgets/27-five-rivers-map/rivers-map.html) | <a href="widgets/27-five-rivers-map"><img src="widgets/27-five-rivers-map/preview.png" width="160"></a> |
+| 28 | **Symposium Menu** | [`menu.html`](widgets/28-symposium-menu/menu.html) | <a href="widgets/28-symposium-menu"><img src="widgets/28-symposium-menu/preview.png" width="160"></a> |
+| 29 | **Household Group Chat** | [`group-chat.html`](widgets/29-household-group-chat/group-chat.html) | <a href="widgets/29-household-group-chat"><img src="widgets/29-household-group-chat/preview.png" width="160"></a> |
+| 30 | **Charon Ferry Receipt** | [`receipt.html`](widgets/30-ferry-receipt/receipt.html) | <a href="widgets/30-ferry-receipt"><img src="widgets/30-ferry-receipt/preview.png" width="160"></a> |
 
 ## 🎃 Nightmare Before Christmas collection
 
 Its own folder inside cards: [`cards/nightmare-before-christmas/`](cards/nightmare-before-christmas). Gothic-holiday card widgets (zero banned CSS, real audio):
 
-| Widget | Copy this file |
-|---|---|
-| **Animated Jukebox** | [`nbc-animated-jukebox.html`](cards/nightmare-before-christmas/card-widgets/nbc-animated-jukebox.html) |
-| **Gothic Record Player** | [`nbc-record-player.html`](cards/nightmare-before-christmas/card-widgets/nbc-record-player.html) |
-| **Example Players** | [`nbc-example-players.html`](cards/nightmare-before-christmas/card-widgets/nbc-example-players.html) |
-| **Present Buttons** | [`nbc-present-buttons.html`](cards/nightmare-before-christmas/card-widgets/nbc-present-buttons.html) |
-| **Carol Ribbons** | [`nbc-carol-ribbons.html`](cards/nightmare-before-christmas/card-widgets/nbc-carol-ribbons.html) |
-| **Advent Doors** | [`nbc-advent-doors.html`](cards/nightmare-before-christmas/card-widgets/nbc-advent-doors.html) |
+| Preview | Widget | Copy this file |
+|---|---|---|
+| <a href="cards/nightmare-before-christmas/01-nbc-animated-jukebox"><img src="cards/nightmare-before-christmas/01-nbc-animated-jukebox/preview.png" width="160"></a> | **Animated Jukebox** | [`nbc-animated-jukebox.html`](cards/nightmare-before-christmas/01-nbc-animated-jukebox/nbc-animated-jukebox.html) |
+| <a href="cards/nightmare-before-christmas/02-nbc-record-player"><img src="cards/nightmare-before-christmas/02-nbc-record-player/preview.png" width="160"></a> | **Gothic Record Player** | [`nbc-record-player.html`](cards/nightmare-before-christmas/02-nbc-record-player/nbc-record-player.html) |
+| <a href="cards/nightmare-before-christmas/03-nbc-example-players"><img src="cards/nightmare-before-christmas/03-nbc-example-players/preview.png" width="160"></a> | **Example Players** | [`nbc-example-players.html`](cards/nightmare-before-christmas/03-nbc-example-players/nbc-example-players.html) |
+| <a href="cards/nightmare-before-christmas/04-nbc-present-buttons"><img src="cards/nightmare-before-christmas/04-nbc-present-buttons/preview.png" width="160"></a> | **Present Buttons** | [`nbc-present-buttons.html`](cards/nightmare-before-christmas/04-nbc-present-buttons/nbc-present-buttons.html) |
+| <a href="cards/nightmare-before-christmas/05-nbc-carol-ribbons"><img src="cards/nightmare-before-christmas/05-nbc-carol-ribbons/preview.png" width="160"></a> | **Carol Ribbons** | [`nbc-carol-ribbons.html`](cards/nightmare-before-christmas/05-nbc-carol-ribbons/nbc-carol-ribbons.html) |
+| <a href="cards/nightmare-before-christmas/06-nbc-advent-doors"><img src="cards/nightmare-before-christmas/06-nbc-advent-doors/preview.png" width="160"></a> | **Advent Doors** | [`nbc-advent-doors.html`](cards/nightmare-before-christmas/06-nbc-advent-doors/nbc-advent-doors.html) |
 
 The matching **profile page** template is in [`profiles/nightmare-before-christmas/`](profiles/nightmare-before-christmas).
 
 ## 🃏 Full card template
 
-| Template | File | What's in it |
-|---|---|---|
-| **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Persephone's Phone, the separate Aura photo frame, Jukebox, GIF dividers, dossier tabs |
+| Preview | Template | File | What's in it |
+|---|---|---|---|
+| <a href="cards/underworld-showcase-card"><img src="cards/underworld-showcase-card/preview.png" width="120"></a> | **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Persephone's Phone, the separate Aura photo frame, Jukebox, GIF dividers, dossier tabs |
 
 ## 🌸 Profile-page templates (profile page only)
 
 > These use `<style>`, classes and CSS animations, which JanitorAI **profile pages** allow and **character cards strip**. Don't paste them into a card.
 
-| Template | File | Sections |
-|---|---|---|
-| **Underworld & Spring Profile** | [`profile.html`](profiles/underworld-spring-profile/profile.html) or one piece at a time from [`sections/`](profiles/underworld-spring-profile/sections) | Drifting gold dust, header, relic shelf, vine links, sovereign letter, music ribbons, vault doors, banner, blinking helper, footer |
-| **Blinking Corner Helper** | [`helper-bubble.html`](profiles/helper-bubble-profile/helper-bubble.html) | Fixed corner sprite with a blink and a hover speech bubble |
-| **Nightmare Before Christmas Profile** | [`profile.html`](profiles/nightmare-before-christmas/profile.html) | Snow &amp; sleigh decor, header, gift shelf, ornament links, letter, carol ribbons, advent doors, banner, blinking helpers, footer |
+| Preview | Template | File | Sections |
+|---|---|---|---|
+| <a href="profiles/underworld-spring-profile"><img src="profiles/underworld-spring-profile/preview.png" width="120"></a> | **Underworld & Spring Profile** | [`profile.html`](profiles/underworld-spring-profile/profile.html) or one piece at a time from [`sections/`](profiles/underworld-spring-profile/sections) | Drifting gold dust, header, relic shelf, vine links, sovereign letter, music ribbons, vault doors, banner, blinking helper, footer |
+| <a href="profiles/helper-bubble-profile"><img src="profiles/helper-bubble-profile/preview.png" width="120"></a> | **Blinking Corner Helper** | [`helper-bubble.html`](profiles/helper-bubble-profile/helper-bubble.html) | Fixed corner sprite with a blink and a hover speech bubble |
+| <a href="profiles/nightmare-before-christmas"><img src="profiles/nightmare-before-christmas/preview.png" width="120"></a> | **Nightmare Before Christmas Profile** | [`profile.html`](profiles/nightmare-before-christmas/profile.html) | Snow &amp; sleigh decor, header, gift shelf, ornament links, letter, carol ribbons, advent doors, banner, blinking helpers, footer |
 
 ### Profiles vs. Character Cards: what JanitorAI allows & strips
 
@@ -111,7 +111,7 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 | **Allowed** | `<style>` blocks, CSS classes, `@keyframes` animations, `position: fixed/absolute/relative`, `z-index`, `transform`, page-wide CSS theming | playable `<audio>` tags (direct mp3 links), exclusive `<details name="...">` tabs, inline CSS with `display:grid` + `grid-area:1/1` layering, Janitor's built-in keyframe names (`loading`, `dot`, `custom-flicker`...) |
 | **Stripped / blocked** | playable `<audio>` players (music won't play inline on a profile: use plain links there and put real players on your cards), `<script>` | `<style>` blocks, `class=`, `@keyframes`, `position: absolute/relative/fixed/sticky`, `z-index`, `top/left/right/bottom`, `transform`, `clip-path`, `<svg>`, `conic-gradient`, `object-fit`, `overflow:visible`, `<script>` |
 
-**Rule of thumb:** profile templates (`profiles/`) are for looks; card widgets (`widgets/` and `cards/` (including `cards/nightmare-before-christmas/card-widgets/`)) are for music and interactive pieces. None of the profile templates here contain `<audio>` tags; where a profile shows music, it uses plain links.
+**Rule of thumb:** profile templates (`profiles/`) are for looks; card widgets (`widgets/` and `cards/` (including `cards/nightmare-before-christmas/01-06/`)) are for music and interactive pieces. None of the profile templates here contain `<audio>` tags; where a profile shows music, it uses plain links.
 
 ## 📖 AniGrok's Guide
 
@@ -179,7 +179,7 @@ CC BY credit: *Clair de Lune* performed by Laurens Goedhart; *Prelude Op. 28 No.
 
 ## 🛡️ Card-safe rules
 
-Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christmas/card-widgets/`) is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
+Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christmas/01-06/`) is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
 
 ## 🗺️ Folder map
 
@@ -189,6 +189,7 @@ janitorai-widget-library/
 ├── widgets/               30 standalone card widgets (01-30), one folder each
 ├── cards/                 themed full cards, one subfolder each:
 │                          underworld-showcase-card/, nightmare-before-christmas/ (6 gothic-holiday card widgets)
+├── profiles/              profile-page templates (<style> allowed, no audio):
 └── profiles/              profile-page templates (<style> allowed, no audio):
                            underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
 ```

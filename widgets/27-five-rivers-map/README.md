@@ -1,6 +1,6 @@
 # The Five Rivers Map
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="220"></p>
+![Preview](./preview.png)
 
 A pinned route along the banks (Acheron, Styx, Cocytus, Phlegethon, Lethe, Isles of the Blessed). Each stop opens with lore and a playable track.
 

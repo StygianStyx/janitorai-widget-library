@@ -1,6 +1,6 @@
 # Persephone's Phone + Casting Aura Frame (linked combo)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" width="220"></p>
+![Preview](./preview.png)
 
 The phone and an Aura-style digital photo frame in one widget. Tap a photo in the phone's Photos app: it opens full screen inside the phone **and** casts to the frame below at the same time (fixed 28.1cqw photo tracks, no bezel bleed). Includes Messages, Notes, Music with 12 public-domain/CC tracks, Calendar, Oracle feed, Treasury, Seasons, Settings, Profile, Openers and Bot Info.
 

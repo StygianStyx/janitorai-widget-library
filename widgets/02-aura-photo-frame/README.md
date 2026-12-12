@@ -1,6 +1,6 @@
 # Underworld & Spring Digital Photo Frame (Aura-style)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="360" alt="Underworld & Spring Digital Photo Frame example art"></p>
+![Preview](./preview.png)
 
 A **standalone** 3:4 portrait digital frame (charcoal bezel, ivory mat, neck and stand) with its own four-thumbnail photo switcher, using the live Hades & Persephone example portraits (queen, descent, recognition, sovereignty). Tap a thumbnail to show it on the frame; tap it again to return to the idle clock. It has no dependency on the phone widget or any other widget, so you can drop it into any card.
 

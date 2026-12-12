@@ -1,6 +1,6 @@
 # Hades & Persephone Music Player (Spotify-style)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="360" alt="Spotify-style Music Player example art"></p>
+![Preview](./preview.png)
 
 Playlist header with album art, play button and rows. Each row opens a Now Playing card with its own player (exclusive: one open at a time).
 

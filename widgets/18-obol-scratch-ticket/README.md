@@ -1,6 +1,6 @@
 # Plouton's Silver Obol Scratch Ticket
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="220"></p>
+![Preview](./preview.png)
 
 A gold-framed ticket with six shimmering silver scratch spots. Each reveals a prize (a fountain of obols, a free crossing, a triple belly rub from Cerberus...).
 

@@ -1,6 +1,6 @@
 # Hades's PC
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="360" alt="Desktop Computer example art"></p>
+![Preview](./preview.png)
 
 A monitor with a desktop wallpaper, six app icons (Discord, OBS, Notepad, Whiteboard, Folders, Spotify) and a Start menu on the taskbar. Each app opens as a window to the right of the icons.
 

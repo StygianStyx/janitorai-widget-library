@@ -1,6 +1,6 @@
 # Hades & Persephone's Jukebox
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="360" alt="Animated Jukebox example art"></p>
+![Preview](./preview.png)
 
 Gold-and-obsidian cabinet whose lights blink on Janitor's built-in custom-light-off animation. Six records sit still in their slots; tapping one drops it on the turntable at the bottom, spinning, with its player.
 

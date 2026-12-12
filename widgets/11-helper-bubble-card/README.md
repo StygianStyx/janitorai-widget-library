@@ -1,6 +1,6 @@
 # Hecate's Helper Bubble (card-safe)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="360" alt="Helper Bubble (card-safe) example art"></p>
+![Preview](./preview.png)
 
 A corner-style helper sprite with a speech-bubble hint; tap it to open the full speech panel. Default sprite is the blinking GIF; Option B blinks two stills on a timer.
 

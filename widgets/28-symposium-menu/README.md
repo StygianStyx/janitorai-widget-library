@@ -1,6 +1,6 @@
 # Symposium Menu
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="220"></p>
+![Preview](./preview.png)
 
 A chalkboard drinks menu: Nectar of Olympus, The Six Seeds, Lethe Spritz, Dionysus Reborn, Saffron Veil, Ambrosia (Friday only).
 

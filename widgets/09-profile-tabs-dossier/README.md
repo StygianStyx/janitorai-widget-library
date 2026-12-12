@@ -1,6 +1,6 @@
 # Persephone's Dossier (tabbed)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="360" alt="Tabbed Character Dossier example art"></p>
+![Preview](./preview.png)
 
 Five tabs (About, Look, Voice, Openers, Bot Info) built from exclusive details in stacked grid layers, with accordions inside Bot Info and a ten-opener board.
 

@@ -1,6 +1,6 @@
 # Underworld Showcase Card
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="380"></p>
+![Preview](./preview.png)
 
 A complete, card-safe description combining the listing hook, an animated GIF banner (EXAMPLE 13), the theme-song header, Persephone's Phone, the separate Underworld & Spring Digital Photo Frame, the Hades & Persephone Jukebox, GIF dividers (EXAMPLE 15) and the tabbed dossier.
 

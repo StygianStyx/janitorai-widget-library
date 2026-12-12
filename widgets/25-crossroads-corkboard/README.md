@@ -1,6 +1,6 @@
 # Hecate's Crossroads Corkboard & Rumor Mill
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="220"></p>
+![Preview](./preview.png)
 
 Red-string pairs (what the myths got wrong: Zeus's smear, Demeter & Persephone, Zagreus & Dionysus) plus a four-card rumor mill.
 

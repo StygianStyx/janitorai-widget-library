@@ -1,6 +1,6 @@
 # Styx & Acheron Ferry Departures Board
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="220"></p>
+![Preview](./preview.png)
 
 A split-flap departures board. Each row is a crossing (Asphodel, Elysium, Isles of the Blessed, Hall of Hades, the Crossroads, Phlegethon) that opens a boarding pass with lore and a playable track.
 

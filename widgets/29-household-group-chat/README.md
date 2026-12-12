@@ -1,6 +1,6 @@
 # Household Group Chat
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="220"></p>
+![Preview](./preview.png)
 
 A static group-chat mockup of the Underworld family planning Friday.
 

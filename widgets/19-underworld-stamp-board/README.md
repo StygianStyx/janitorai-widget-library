@@ -1,6 +1,6 @@
 # Five-Rivers Stamp Board
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="220"></p>
+![Preview](./preview.png)
 
 A passport board with ten round stamps (Styx, Acheron, Cocytus, Phlegethon, Lethe, Asphodel, Elysium, Cerberus, Xenia, Throne). Honor system: if it happened in your chat, claim it.
 

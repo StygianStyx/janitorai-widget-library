@@ -1,6 +1,6 @@
 # Radio Asphodel News Ticker
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="220"></p>
+![Preview](./preview.png)
 
 A scrolling ON AIR news ticker with a blinking live light.
 

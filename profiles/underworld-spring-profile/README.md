@@ -1,6 +1,6 @@
 # Underworld & Spring Profile (PROFILE-PAGE ONLY)
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="380"></p>
+![Preview](./preview.png)
 
 > ⚠️ For your JanitorAI **profile page** only. It uses a `<style>` block, classes, CSS animations and a fixed corner helper, which profile pages allow and character cards strip.
 

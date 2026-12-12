@@ -1,6 +1,6 @@
 # Persephone's Record Player
 
-<p align="center"><img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="360" alt="Record Player example art"></p>
+![Preview](./preview.png)
 
 A walnut turntable deck with a track list underneath. Tapping a track opens a spinning mini-platter with its player.
 
