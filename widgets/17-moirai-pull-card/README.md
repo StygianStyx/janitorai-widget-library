@@ -8,7 +8,7 @@ Six face-down cards. Pull one and the Fates reveal it: The Pomegranate, The Bide
 
 > Use for fortunes, random prompts or "who's into you tonight" draws.
 
-Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag. Checked by `tools/validate_card_html.py` (0 errors).
+Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 
 Images are live JanitorAI Media Library examples; audio is public-domain / CC example music (credits in the root README). Swap both for your own.
 

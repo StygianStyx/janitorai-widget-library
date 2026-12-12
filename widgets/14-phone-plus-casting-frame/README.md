@@ -8,7 +8,7 @@ The phone and an Aura-style digital photo frame in one widget. Tap a photo in th
 
 > Want them separate? **01-locked-phone** is the phone on its own and **02-aura-photo-frame** is the frame on its own, for independent use. **14** is the linked casting combo.
 
-Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag. Checked by `tools/validate_card_html.py` (0 errors).
+Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 
 Images are live JanitorAI Media Library examples; audio is public-domain / CC example music (credits in the root README). Swap both for your own.
 

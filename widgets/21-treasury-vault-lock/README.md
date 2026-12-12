@@ -8,7 +8,7 @@ A vault door and four combination codes. Only one opens the treasury (hint: coun
 
 > Hide a secret, an NSFW toggle note or bonus lore behind the right code.
 
-Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag. Checked by `tools/validate_card_html.py` (0 errors).
+Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 
 Images are live JanitorAI Media Library examples; audio is public-domain / CC example music (credits in the root README). Swap both for your own.
 

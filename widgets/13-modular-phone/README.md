@@ -8,7 +8,7 @@ A phone that grows taller when an app opens, so long chats, playlists and notes 
 
 > Use **01-locked-phone** if you want one fixed size and aspect in every state; use this one if you want it to stretch.
 
-Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag. Checked by `tools/validate_card_html.py` (0 errors).
+Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 
 Images are live JanitorAI Media Library examples; audio is public-domain / CC example music (credits in the root README). Swap both for your own.
 
