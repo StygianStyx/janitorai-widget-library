@@ -6,14 +6,14 @@
 <p align="center"><b>Hades &amp; Persephone edition</b> &#183; obsidian &#183; burnished gold &#183; pomegranate &#183; spring</p>
 <p align="center">
   <img src="https://img.shields.io/badge/license-CC0_1.0-d4af37?style=flat-square&labelColor=0b0a0f">
-  <img src="https://img.shields.io/badge/widgets-30_%2B_6_NBC-8b1e3f?style=flat-square&labelColor=0b0a0f">
+  <img src="https://img.shields.io/badge/widgets-31_%2B_6_NBC-8b1e3f?style=flat-square&labelColor=0b0a0f">
   <img src="https://img.shields.io/badge/banned_CSS-0-2e6f52?style=flat-square&labelColor=0b0a0f">
   <img src="https://img.shields.io/badge/JanitorAI-card_safe-c9ccd6?style=flat-square&labelColor=0b0a0f">
 </p>
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="80%"></p>
 
-Copy-paste widgets (30 Underworld card widgets plus a 6-piece Nightmare Before Christmas collection), profile templates and a full showcase card for **JanitorAI** character descriptions and profile pages, plus **AniGrok's Guide**, the handbook behind them. Every file is standalone: open it, copy it, paste it. Every image is a labeled example (**EXAMPLE 1** to **EXAMPLE 15**) so you can see exactly which slot to swap.
+Copy-paste widgets (31 Underworld card widgets plus a 6-piece Nightmare Before Christmas collection), profile templates and a full showcase card for **JanitorAI** character descriptions and profile pages, plus **AniGrok's Guide**, the handbook behind them. Every file is standalone: open it, copy it, paste it. Every image is a labeled example (**EXAMPLE 1** to **EXAMPLE 15**) so you can see exactly which slot to swap.
 
 Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want the phone and frame linked? Use **14**. Want them separate? Use **01** and **02**.
 
@@ -44,7 +44,7 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 |---|---|---|---|
 | 01 | **Persephone's Phone** (standalone locked phone, fixed size, no frame attached) | [`phone.html`](widgets/01-locked-phone/phone.html) | <a href="widgets/01-locked-phone"><img src="widgets/01-locked-phone/preview.png" width="160"></a> |
 | 02 | **Underworld & Spring Digital Photo Frame** (standalone Aura-style frame) | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <a href="widgets/02-aura-photo-frame"><img src="widgets/02-aura-photo-frame/preview.png" width="160"></a> |
-| 03 | **Hades's PC** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <a href="widgets/03-desktop-computer"><img src="widgets/03-desktop-computer/preview.png" width="160"></a> |
+| 03 | **Hades's Touchscreen Laptop** (modern touch laptop, app tiles) | [`computer.html`](widgets/03-desktop-computer/computer.html) | <a href="widgets/03-desktop-computer"><img src="widgets/03-desktop-computer/preview.png" width="160"></a> |
 | 04 | **Hades & Persephone's Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <a href="widgets/04-animated-jukebox"><img src="widgets/04-animated-jukebox/preview.png" width="160"></a> |
 | 05 | **Persephone's Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <a href="widgets/05-record-player"><img src="widgets/05-record-player/preview.png" width="160"></a> |
 | 06 | **Hades & Persephone Music Player** (Spotify-style) | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <a href="widgets/06-spotify-music-player"><img src="widgets/06-spotify-music-player/preview.png" width="160"></a> |
@@ -72,6 +72,7 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 | 28 | **Symposium Menu** | [`menu.html`](widgets/28-symposium-menu/menu.html) | <a href="widgets/28-symposium-menu"><img src="widgets/28-symposium-menu/preview.png" width="160"></a> |
 | 29 | **Household Group Chat** | [`group-chat.html`](widgets/29-household-group-chat/group-chat.html) | <a href="widgets/29-household-group-chat"><img src="widgets/29-household-group-chat/preview.png" width="160"></a> |
 | 30 | **Charon Ferry Receipt** | [`receipt.html`](widgets/30-ferry-receipt/receipt.html) | <a href="widgets/30-ferry-receipt"><img src="widgets/30-ferry-receipt/preview.png" width="160"></a> |
+| 31 | **Hades & Persephone's Shared Desktop PC** (classic desktop: icons, Start, taskbar, windows) | [`desktop-pc.html`](widgets/31-shared-desktop-pc/desktop-pc.html) | <a href="widgets/31-shared-desktop-pc"><img src="widgets/31-shared-desktop-pc/preview.png" width="160"></a> |
 
 ## 🎃 Nightmare Before Christmas collection
 

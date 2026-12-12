@@ -1,16 +1,16 @@
-# Hades's PC
+# Hades's Touchscreen Laptop
 
 ![Preview](./preview.png)
 
-A monitor with a desktop wallpaper, six app icons (Discord, OBS, Notepad, Whiteboard, Folders, Spotify) and a Start menu on the taskbar. Each app opens as a window to the right of the icons.
+A modern touchscreen laptop (slim bezel, webcam dot, hinge and a metal base with a touchpad notch) running **Underworld Touch OS**: six tap-to-open app tiles (Discord, OBS, Notepad, Whiteboard, Folders, Spotify) and a Start menu on the touch dock. Each app opens as a panel to the right of the tiles. The folder keeps its name (`03-desktop-computer`) so existing links still work.
 
-**Theme:** Hades's Underworld OS desktop in obsidian and gold, and he is utterly devoted to Persephone: his Discord, Notepad, Whiteboard (including his weekly schedule), Folders and a Spotify playlist of songs for her all say so.
+**Theme:** Hades (*Aïdoneus*, *Plouton*, *Polydegmon*, *Klymenos*) on his own laptop, in obsidian and gold. His Discord (with Styx and Hermes Psychopompos), Notepad, Whiteboard, Folders and a Spotify playlist all carry the Underworld Anthology canon: Persephone is *Potnia*, *Despoina*, *Preswa* and *Kore*, her word is law, "Hades defers to Persephone's judgment. Roots. Crack. Stone.", Zeus is Exoteric Law while the eternal Oikos is Esoteric Reality. For the classic desktop that both of them share, see [`31-shared-desktop-pc`](../31-shared-desktop-pc/).
 
 **File to copy:** [`computer.html`](computer.html)
 
 ## What to customize
 
-Edit each window's body; tracks in Spotify each hold an audio player.
+Edit each panel's body; every track in Spotify holds an audio player.
 
 ## Image slots used
 
