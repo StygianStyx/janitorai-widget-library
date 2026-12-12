@@ -75,16 +75,16 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 
 ## 🎃 Nightmare Before Christmas collection
 
-Its own folder: [`nightmare-before-christmas/`](nightmare-before-christmas). Gothic-holiday card widgets (zero banned CSS, real audio):
+Its own folder inside cards: [`cards/nightmare-before-christmas/`](cards/nightmare-before-christmas). Gothic-holiday card widgets (zero banned CSS, real audio):
 
 | Widget | Copy this file |
 |---|---|
-| **Animated Jukebox** | [`nbc-animated-jukebox.html`](nightmare-before-christmas/card-widgets/nbc-animated-jukebox.html) |
-| **Gothic Record Player** | [`nbc-record-player.html`](nightmare-before-christmas/card-widgets/nbc-record-player.html) |
-| **Example Players** | [`nbc-example-players.html`](nightmare-before-christmas/card-widgets/nbc-example-players.html) |
-| **Present Buttons** | [`nbc-present-buttons.html`](nightmare-before-christmas/card-widgets/nbc-present-buttons.html) |
-| **Carol Ribbons** | [`nbc-carol-ribbons.html`](nightmare-before-christmas/card-widgets/nbc-carol-ribbons.html) |
-| **Advent Doors** | [`nbc-advent-doors.html`](nightmare-before-christmas/card-widgets/nbc-advent-doors.html) |
+| **Animated Jukebox** | [`nbc-animated-jukebox.html`](cards/nightmare-before-christmas/card-widgets/nbc-animated-jukebox.html) |
+| **Gothic Record Player** | [`nbc-record-player.html`](cards/nightmare-before-christmas/card-widgets/nbc-record-player.html) |
+| **Example Players** | [`nbc-example-players.html`](cards/nightmare-before-christmas/card-widgets/nbc-example-players.html) |
+| **Present Buttons** | [`nbc-present-buttons.html`](cards/nightmare-before-christmas/card-widgets/nbc-present-buttons.html) |
+| **Carol Ribbons** | [`nbc-carol-ribbons.html`](cards/nightmare-before-christmas/card-widgets/nbc-carol-ribbons.html) |
+| **Advent Doors** | [`nbc-advent-doors.html`](cards/nightmare-before-christmas/card-widgets/nbc-advent-doors.html) |
 
 The matching **profile page** template is in [`profiles/nightmare-before-christmas/`](profiles/nightmare-before-christmas).
 
@@ -111,7 +111,7 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 | **Allowed** | `<style>` blocks, CSS classes, `@keyframes` animations, `position: fixed/absolute/relative`, `z-index`, `transform`, page-wide CSS theming | playable `<audio>` tags (direct mp3 links), exclusive `<details name="...">` tabs, inline CSS with `display:grid` + `grid-area:1/1` layering, Janitor's built-in keyframe names (`loading`, `dot`, `custom-flicker`...) |
 | **Stripped / blocked** | playable `<audio>` players (music won't play inline on a profile: use plain links there and put real players on your cards), `<script>` | `<style>` blocks, `class=`, `@keyframes`, `position: absolute/relative/fixed/sticky`, `z-index`, `top/left/right/bottom`, `transform`, `clip-path`, `<svg>`, `conic-gradient`, `object-fit`, `overflow:visible`, `<script>` |
 
-**Rule of thumb:** profile templates (`profiles/`) are for looks; card widgets (`widgets/`, `cards/`, `nightmare-before-christmas/card-widgets/`) are for music and interactive pieces. None of the profile templates here contain `<audio>` tags; where a profile shows music, it uses plain links.
+**Rule of thumb:** profile templates (`profiles/`) are for looks; card widgets (`widgets/` and `cards/` (including `cards/nightmare-before-christmas/card-widgets/`)) are for music and interactive pieces. None of the profile templates here contain `<audio>` tags; where a profile shows music, it uses plain links.
 
 ## 📖 AniGrok's Guide
 
@@ -184,7 +184,7 @@ CC BY credit: *Clair de Lune* performed by Laurens Goedhart; *Prelude Op. 28 No.
 
 ## 🛡️ Card-safe rules (checked automatically)
 
-Every file in `widgets/`, `cards/` and `nightmare-before-christmas/card-widgets/` is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
+Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christmas/card-widgets/`) is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
 
 ```bash
 python3 tools/validate_card_html.py
@@ -196,8 +196,8 @@ python3 tools/validate_card_html.py
 janitorai-widget-library/
 ├── anigroks-guide/        AniGrok's Guide (27 chapters) + table of contents
 ├── widgets/               30 standalone card widgets (01-30), one folder each
-├── nightmare-before-christmas/  6 gothic-holiday card widgets (card-widgets/) + README
-├── cards/                 full showcase card (description.html)
+├── cards/                 themed full cards, one subfolder each:
+│                          underworld-showcase-card/, nightmare-before-christmas/ (6 gothic-holiday card widgets)
 ├── profiles/              profile-page templates (<style> allowed, no audio):
 │                          underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
 └── tools/                 validate_card_html.py, swap_urls.py, image_urls.json, generators/

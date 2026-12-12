@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Janitor CARD html (widgets/, cards/ and nightmare-before-christmas/card-widgets/) for banned CSS, missing pointer-events, and leaked names.
+"""Validate Janitor CARD html (widgets/ and cards/, recursively, including cards/nightmare-before-christmas/card-widgets/) for banned CSS, missing pointer-events, and leaked names.
 
 Usage:  python3 tools/validate_card_html.py            (from the repo root)
 Exit code 0 = clean. Profile-page templates in profiles/ are NOT scanned (they may use <style>).
@@ -45,8 +45,7 @@ def check(p):
     if s.count("<div") != s.count("</div>"): errs.append(f"unbalanced <div> ({s.count('<div')} vs {s.count('</div>')})")
     return errs
 def main():
-    files = sorted(list((ROOT / "widgets").rglob("*.html")) + list((ROOT / "cards").rglob("*.html"))
-                   + list((ROOT / "nightmare-before-christmas" / "card-widgets").glob("*.html")))
+    files = sorted(list((ROOT / "widgets").rglob("*.html")) + list((ROOT / "cards").rglob("*.html")))
     total = 0
     for p in files:
         e = check(p); total += len(e)

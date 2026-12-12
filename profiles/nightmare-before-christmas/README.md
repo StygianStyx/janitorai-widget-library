@@ -10,7 +10,7 @@ A gothic-holiday Halloween Town Christmas profile: snow and sleigh decor, header
 
 
 
-Want the matching card widgets (jukebox, record player, players, presents, carol ribbons, advent doors with real audio)? See [`nightmare-before-christmas/`](../../nightmare-before-christmas).
+Want the matching card widgets (jukebox, record player, players, presents, carol ribbons, advent doors with real audio)? See [`../../cards/nightmare-before-christmas/`](../../cards/nightmare-before-christmas).
 
 > 📌 **Profile vs. card reminder:** profile pages allow `<style>`, classes, keyframes, `position`, `z-index` and `transform`, but they **do not play `<audio>`** (use plain links). Character cards play audio but strip all of that CSS. Full table: [`profiles/README.md`](../README.md).
 

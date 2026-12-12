@@ -101,7 +101,7 @@ def example_players():
 def presents():
     GH = "https://github.com/StygianStyx/janitorai-widget-library/tree/main/"
     P = [("Profile Template", "a whole profile page", SALLY, "profiles/nightmare-before-christmas", "Unwrap the Profile"),
-         ("Card Widgets", "jukebox, record player, doors", JACK, "nightmare-before-christmas", "Unwrap the Widgets"),
+         ("Card Widgets", "jukebox, record player, doors", JACK, "cards/nightmare-before-christmas", "Unwrap the Widgets"),
          ("Helper Bubble", "a blinking corner friend", SALLY_BLINK, "widgets/11-helper-bubble-card", "Unwrap the Helper")]
     items = []
     for i, (t, s, img, path, btn) in enumerate(P):
@@ -143,7 +143,7 @@ def advent_doors():
 FILES = {"nbc-animated-jukebox.html": jukebox, "nbc-record-player.html": record_player, "nbc-example-players.html": example_players,
          "nbc-present-buttons.html": presents, "nbc-carol-ribbons.html": carol_ribbons, "nbc-advent-doors.html": advent_doors}
 def main():
-    out = ROOT / "nightmare-before-christmas" / "card-widgets"; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / "cards" / "nightmare-before-christmas" / "card-widgets"; out.mkdir(parents=True, exist_ok=True)
     for f, fn in FILES.items():
         h = fn(); (out / f).write_text(h, encoding="utf-8"); print(f, len(h))
 if __name__ == "__main__":

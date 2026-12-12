@@ -4,7 +4,7 @@
 
 The full handbook for building JanitorAI character cards and profile pages, from the first plan to a published card. Written with **AniGrok** and **Grok Bot** as your guides. Part I is the general handbook; Part II is the working rulebook.
 
-➡️ **Read it: [AniGroks_Guide.md](AniGroks_Guide.md)**
+➡️ **Read it: [AniGroks_Guide.md](AniGroks_Guide.md)** &#183; 📄 **Download the PDF: [AniGroks_Guide.pdf](AniGroks_Guide.pdf)**
 
 ## Table of contents
 

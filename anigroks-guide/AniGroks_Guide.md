@@ -1,5 +1,7 @@
 # AniGrok's Guide to JanitorAI Cards & Profiles
 
+> 📄 **Download the PDF version: [AniGroks_Guide.pdf](AniGroks_Guide.pdf)**
+
 > **Part of the [JanitorAI Widget Library](../README.md)** (Hades & Persephone edition, CC0).  
 > Image links in this guide point at the library's live example images on the JanitorAI Media Library, labeled **EXAMPLE 1** to **EXAMPLE 15** (see the asset table in the [main README](../README.md)). Animated GIF slots: **EXAMPLE 13** (banner), **EXAMPLE 14** (blinking helper), **EXAMPLE 15** (divider).
 
@@ -3188,3 +3190,7 @@ Made by Stygian Styx & Grok Bot.
 | Divider | `example-15-gif-divider.gif` -> `https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp` | Section breaks between dropdowns, above the footer. |
 
 GIF tips: keep each file under about 2 MB, use a short seamless loop (12-24 frames) with 64-128 colours, and upload it to the Janitor Media Library like any image. A plain `<img>` tag animates on cards with no CSS at all.
+
+---
+
+📄 **Download this guide as a PDF: [AniGroks_Guide.pdf](AniGroks_Guide.pdf)**
