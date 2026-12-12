@@ -1,2 +1,145 @@
-# janitorai-widget-library
-Hades &amp; Persephone themed copy-paste widgets, profile templates &amp; AniGrok's Guide for JanitorAI (CC0)
+<p align="center">
+  <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="100%" alt="Animated Underworld banner">
+</p>
+
+<h1 align="center">🏛️ JanitorAI Widget Library</h1>
+<p align="center"><b>Hades &amp; Persephone edition</b> &#183; obsidian &#183; burnished gold &#183; pomegranate &#183; spring</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/license-CC0_1.0-d4af37?style=flat-square&labelColor=0b0a0f">
+  <img src="https://img.shields.io/badge/widgets-12-8b1e3f?style=flat-square&labelColor=0b0a0f">
+  <img src="https://img.shields.io/badge/banned_CSS-0-2e6f52?style=flat-square&labelColor=0b0a0f">
+  <img src="https://img.shields.io/badge/JanitorAI-card_safe-c9ccd6?style=flat-square&labelColor=0b0a0f">
+</p>
+
+<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="80%"></p>
+
+Copy-paste widgets, profile templates and a full showcase card for **JanitorAI** character descriptions and profile pages, plus **AniGrok's Guide**, the handbook behind them. Every file is standalone: open it, copy it, paste it. Every image is a labeled example (**EXAMPLE 1** to **EXAMPLE 15**) so you can see exactly which slot to swap.
+
+Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)).
+
+## ✨ Showcase
+
+<p align="center">
+  <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="200">
+  <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="200">
+  <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="200">
+</p>
+<p align="center">
+  <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="200">
+  <img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" width="200">
+  <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="200">
+</p>
+<p align="center"><sub>Fresh Hades &amp; Persephone example art, hosted live on the JanitorAI Media Library. Every widget below already points at these images.</sub></p>
+
+## ⚡ Quick start
+
+1. Pick a widget below and open its `html` file. Click **Raw** and copy everything.
+2. Paste it into your character's **Description** on JanitorAI.
+3. Upload the images you want to the **Janitor Media Library**, then swap the example `https://ella.janitorai.com/media-approved/...` URLs for your approved ones. The examples are already live on Janitor, so every file works the moment you paste it.
+4. Replace `https://example.com/your-audio.mp3` with your own mp3 links (Catbox, or File Garden as a backup).
+
+## 🧩 Card widgets (character Description field)
+
+| # | Widget | Copy this file | Example art |
+|---|---|---|---|
+| 01 | **Locked Phone + Aura cast frame** | [`phone.html`](widgets/01-locked-phone/phone.html) | <img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"> |
+| 02 | **Aura Photo Frame** | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="150"> |
+| 03 | **Desktop Computer** | [`computer.html`](widgets/03-desktop-computer/computer.html) | <img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"> |
+| 04 | **Animated Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
+| 05 | **Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
+| 06 | **Spotify-style Music Player** | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"> |
+| 07 | **Top Theme-Song Header** | [`song-header.html`](widgets/07-top-song-header/song-header.html) | <img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"> |
+| 08 | **Photo Gallery + Cast Cards** | [`gallery.html`](widgets/08-photo-gallery/gallery.html) | <img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"> |
+| 09 | **Tabbed Character Dossier** | [`dossier-tabs.html`](widgets/09-profile-tabs-dossier/dossier-tabs.html) | <img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"> |
+| 10 | **Dividers, Quote Plaques, Stat Bars & Relic Ribbons** | [`blocks.html`](widgets/10-dividers-quotes-stats/blocks.html) | <img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"> |
+| 11 | **Helper Bubble (card-safe)** | [`helper-bubble-card.html`](widgets/11-helper-bubble-card/helper-bubble-card.html) | <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"> |
+| 12 | **Vault Relic Doors** | [`relic-doors.html`](widgets/12-advent-relic-doors/relic-doors.html) | <img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"> |
+
+## 🃏 Full card template
+
+| Template | File | What's in it |
+|---|---|---|
+| **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Locked Phone + Aura frame, Jukebox, GIF dividers, dossier tabs |
+
+## 🌸 Profile-page templates (profile page only)
+
+> These use `<style>`, classes and CSS animations, which JanitorAI **profile pages** allow and **character cards strip**. Don't paste them into a card.
+
+| Template | File | Sections |
+|---|---|---|
+| **Underworld & Spring Profile** | [`profile.html`](profiles/underworld-spring-profile/profile.html) or one piece at a time from [`sections/`](profiles/underworld-spring-profile/sections) | Drifting gold dust, header, relic shelf, vine links, sovereign letter, music ribbons, vault doors, banner, blinking helper, footer |
+| **Blinking Corner Helper** | [`helper-bubble.html`](profiles/helper-bubble-profile/helper-bubble.html) | Fixed corner sprite with a blink and a hover speech bubble |
+
+## 📖 AniGrok's Guide
+
+<img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="110" align="right">
+
+The full handbook: what JanitorAI strips, what survives, the cookbook for every widget here, animated profiles, writing the bot, lorebooks and scripts, import files, art and GIFs, and a pre-delivery checklist. 27 chapters with AniGrok and Grok Bot as your guides.
+
+➡️ [`anigroks-guide/`](anigroks-guide) &#183; [Table of contents](anigroks-guide/README.md)
+
+## 🖼️ Example assets
+
+<table>
+<tr><td align="center"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" width="150"><br><sub>`example-01-avatar-hades.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp" width="150"><br><sub>`example-02-avatar-persephone.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"><br><sub>`example-03-banner-underworld.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"><br><sub>`example-04-banner-spring.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" width="150"><br><sub>`example-05-portrait-1.png`</sub></td></tr>
+<tr><td align="center"><img src="https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp" width="150"><br><sub>`example-06-portrait-2.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp" width="150"><br><sub>`example-07-portrait-3.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp" width="150"><br><sub>`example-08-phone-wallpaper.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" width="150"><br><sub>`example-09-album-1.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp" width="150"><br><sub>`example-10-album-2.png`</sub></td></tr>
+<tr><td align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"><br><sub>`example-11-helper-open.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp" width="150"><br><sub>`example-12-helper-blink.png`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" width="150"><br><sub>`example-13-gif-banner.gif`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="150"><br><sub>`example-14-gif-helper-blink.gif`</sub></td><td align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="150"><br><sub>`example-15-gif-divider.gif`</sub></td></tr>
+</table>
+
+> ⏳ The 3 animated GIFs (`example-13` to `example-15`) currently use static fallbacks while they clear Janitor's GIF moderation queue; they will be swapped in once approved.
+
+| Live Janitor URL | Example | Shape | Typical slot |
+|---|---|---|---|
+| `https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp` | `example-01-avatar-hades.png` | 1:1 | Avatar / crest |
+| `https://ella.janitorai.com/media-approved/_rDZ77sSD5XDWUEeKzKSg.webp` | `example-02-avatar-persephone.png` | 1:1 | Avatar / cast |
+| `https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp` | `example-03-banner-underworld.png` | 16:9 | Banner, desktop wallpaper |
+| `https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp` | `example-04-banner-spring.png` | 16:9 | Banner (spring) |
+| `https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp` | `example-05-portrait-1.png` | 3:4 | Portrait, gallery, frame |
+| `https://ella.janitorai.com/media-approved/4xDSX43L06_rX0QhaKyOm.webp` | `example-06-portrait-2.png` | 3:4 | Portrait |
+| `https://ella.janitorai.com/media-approved/NGAi0EvXGxM7nONm4dd_K.webp` | `example-07-portrait-3.png` | 3:4 | Portrait |
+| `https://ella.janitorai.com/media-approved/wN0WGnnw-RfoKJH9RI69d.webp` | `example-08-phone-wallpaper.png` | 9:16 | Phone wallpaper |
+| `https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp` | `example-09-album-1.png` | 1:1 | Album art, record label |
+| `https://ella.janitorai.com/media-approved/7aeXiTlMBrC9qTScEwurX.webp` | `example-10-album-2.png` | 1:1 | Album art |
+| `https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp` | `example-11-helper-open.png` | 1:1 | Helper open eyes |
+| `https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp` | `example-12-helper-blink.png` | 1:1 | Helper blink |
+| `https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp` | `example-13-gif-banner.gif` | 16:9 GIF | Animated banner |
+| `https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp` | `example-14-gif-helper-blink.gif` | 1:1 GIF | Animated blinking helper |
+| `https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp` | `example-15-gif-divider.gif` | 7.5:1 GIF | Animated divider |
+
+## 🔁 How to swap images & audio
+
+**Images.** JanitorAI only shows images from its own Media Library. Upload each file, copy the approved `https://ella.janitorai.com/media-approved/...` URL, then either find-and-replace the token by hand or fill in [`tools/image_urls.json`](tools/image_urls.json) and run:
+
+```bash
+python3 tools/swap_urls.py --dry-run   # see what would change
+python3 tools/swap_urls.py             # write it
+```
+
+**Audio.** Search each file for `your-audio` and paste your own mp3 URL into the `src` of that `<audio>` tag. Keep the `pointer-events:auto` that is already on it, or the player can't be clicked inside stacked layouts.
+
+**GIFs.** Any `<img>` can point to a GIF. Keep GIFs under about 2 MB and around 800 px wide for a clean upload.
+
+## 🛡️ Card-safe rules (checked automatically)
+
+Every file in `widgets/` and `cards/` is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
+
+```bash
+python3 tools/validate_card_html.py
+```
+
+## 🗺️ Folder map
+
+```
+janitorai-widget-library/
+├── anigroks-guide/        AniGrok's Guide (27 chapters) + table of contents
+├── widgets/               12 standalone card widgets, one folder each
+├── cards/                 full showcase card (description.html)
+├── profiles/              profile-page templates (<style> allowed)
+└── tools/                 validate_card_html.py, swap_urls.py, image_urls.json, generators/
+```
+
+The `tools/generators/` scripts rebuild every widget from source if you want to restyle the whole set at once (change the palette constants at the top).
+
+<p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="70%"></p>
+<p align="center"><sub>Example images are hosted on the JanitorAI Media Library (links above), so the repo itself stays light.</sub></p>
+<p align="center"><sub>Made in the Underworld by Stygian Styx, AniGrok &amp; Grok Bot &#183; CC0 &#183; copy freely</sub></p>
