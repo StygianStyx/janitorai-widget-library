@@ -1,0 +1,747 @@
+<!-- PROFILE-PAGE ONLY. Paste into your JanitorAI profile editor. Profile pages allow <style>, classes and keyframes; character cards strip them. Profile pages do not play audio players, so this template has none (use the card widgets in nightmare-before-christmas/card-widgets/ for music). CC0, no credit needed. -->
+<!--
+=====================================================================
+  FREE TEMPLATE: HALLOWEEN TOWN CHRISTMAS (Nightmare-style) PROFILE
+=====================================================================
+HOW TO USE (takes about 5 minutes)
+ 1. Open your Janitor profile editor and paste this WHOLE file (the <style> part AND the HTML part).
+ 2. IMAGES: use Find & Replace on https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp .. https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp and swap each for the URL of your own image.
+      Each spot is also marked in the HTML as  EXAMPLE IMAGE SLOT N  (the pictured file is just an example).
+      https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp = arch portrait, 3:4 (e.g. 720x960)       example: example_3x4_a_jack_portrait.jpg
+      https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp = wide banner, 16:9 (e.g. 1280x720)        example: example_16x9_cover.jpg
+      https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp = helper character #1, transparent PNG, tall, OPEN eyes   example: helper_sally.png
+      https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp = helper character #2, transparent PNG, tall, OPEN eyes   example: helper_jack.png
+      https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp = helper #1 CLOSED eyes, same size and pose as #3         example: helper_sally_blink.png
+      https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp = helper #2 CLOSED eyes, same size and pose as #4         example: helper_jack_blink.png
+      The two closed-eye images make the helpers blink. If you delete https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp / https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp (or those <img> tags), the helpers stay, they just will not blink.
+    (the example images are already live Janitor Media Library URLs from this repo; swap in your own art.)
+ 3. LINKS: Find & Replace LINK_PLACEHOLDER_1 .. LINK_PLACEHOLDER_15 with your own links.
+    Each is also marked as  EXAMPLE LINK SLOT N  (the shown label is just an example).
+    To REMOVE a button, delete its whole  <a class="nb-gate" ...> ... </a>  block. To ADD one, copy a block and use a new number.
+ 4. YOUR NAME: search for  YOUR NAME  and  Your tagline here  (top of the page) and type your own.
+ 5. TEXT: every gift / carol / door has plain text inside it. Edit the words, keep the tags around them.
+ 6. HELPER CHAT BUBBLE: the two helper characters talk in a cycling bubble. Search  class="b-i b-i1"  and edit ONLY the words
+    of each line (there are 82 lines). Please do not add or delete lines (the timing is built for 82).
+    Tap a character for a hop or wiggle and a short reaction line (search  class="b-tap-s"  and  class="b-tap-j"  to edit those).
+    The four buttons under them (Who are you / Whose town / Any advice / Pat Zero) each have their own answer; search  class="b-q1"  etc. to edit.
+ 7. CUT OUT A PIECE: every major section sits between comment lines like
+      <!-- ===== START: HEADER (delete from here to END to remove) ===== -->
+      ...
+      <!-- ===== END: HEADER ===== -->
+    Delete everything from a START line through its END line to remove that piece. Or copy just that piece into your own profile. The marked segments are:
+      SNOW AND SLEIGH DECOR  — falling snow, motes, the coffin sleigh, string lights
+      HEADER                 — portrait, your name, tagline, and the short intro notes
+      GIFT SHELF             — the four present buttons and the panels they open
+      ORNAMENT TREE LINKS    — the round ornament link buttons and the help-desk line
+      LETTER                 — the long open-able bio / story
+      CAROL RIBBONS          — the three carol ribbons and their verses
+      ADVENT DOORS           — the three info doors (records, guidelines, naughty list)
+      BANNER                 — the wide banner image and the Merry Halloween signs
+      HELPER BUBBLE          — the two talking helpers, their blink, and the reply buttons
+      FOOTER                 — the closing symbols and the optional template-credit line
+ 8. CREDIT: the little "Template by" line at the very bottom is optional. Delete that one <p class="nb-credit"> line if you like.
+ 9. Colours: red #ff3347, green #2dd36f, gold #ffd54a, ice blue #6fe3ff, orange #ff8a1f, purple #9b5de5. Find & Replace them to recolor.
+ Janitor profiles allow this CSS; Janitor BOT DESCRIPTIONS do not (use the card template for those).
+=====================================================================
+-->
+<style>
+html, body { background-color: #000000 !important; color: #e8e8e8 !important; }
+::selection { background: #ff3347; color: #000; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #07040f; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#9c1428, #ff3347, #2dd36f); border-radius: 10px; border: 2px solid #07040f; }
+
+@keyframes nb-shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes nb-spin { to { transform: rotate(360deg); } }
+@keyframes nb-spinr { to { transform: rotate(-360deg); } }
+@keyframes nb-breathe { 0%,100% { box-shadow: 0 0 18px #5b2d8c, 0 0 50px rgba(255,51,71,.15); } 50% { box-shadow: 0 0 30px #ff3347, 0 0 90px rgba(255,138,31,.3); } }
+@keyframes nb-shine { 0% { transform: translateX(-160%) skewX(-20deg); } 60%,100% { transform: translateX(260%) skewX(-20deg); } }
+@keyframes nb-river { 0% { background-position: 0 0; } 100% { background-position: 400px 0; } }
+@keyframes nb-motes { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-1200px,0); } }
+@keyframes nb-veins { 0%,100% { opacity: .35; } 50% { opacity: .7; } }
+@keyframes nb-flicker { 0%,19%,21%,63%,65%,100% { opacity: 1; } 20%,64% { opacity: .55; } }
+@keyframes nb-flipin { 0% { transform: perspective(900px) rotateX(-92deg); opacity: 0; } 100% { transform: perspective(900px) rotateX(0); opacity: 1; } }
+@keyframes nb-split { 0% { clip-path: inset(0 50% 0 50%); opacity: .3; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes nb-pop { 0% { transform: scale(.6); filter: blur(10px); opacity: 0; } 70% { transform: scale(1.03); filter: blur(0); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes nb-unroll { 0% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes nb-rise { 0% { transform: translateY(40px); filter: blur(8px) hue-rotate(90deg); opacity: 0; } 100% { transform: none; filter: none; opacity: 1; } }
+@keyframes nb-curl { 0% { transform: translateX(0); } 100% { transform: translateX(-102%); } }
+@keyframes nb-curr { 0% { transform: translateX(0); } 100% { transform: translateX(102%); } }
+@keyframes nb-tabflip { 0% { transform: perspective(700px) rotateY(90deg); } 100% { transform: perspective(700px) rotateY(0); } }
+@keyframes nb-seed { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.25); opacity: 1; } }
+@keyframes nb-pan { 0% { transform: translate3d(-3%,0,0) scale(1.1); } 100% { transform: translate3d(3%,0,0) scale(1.1); } }
+@keyframes nb-bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+@keyframes nb-shadow { 0%,100% { transform: scaleX(1); opacity: .75; } 50% { transform: scaleX(.78); opacity: .45; } }
+@keyframes nb-wiggle { 0%,100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-7deg) translateY(-14px); } 45% { transform: rotate(6deg) translateY(-4px); } 70% { transform: rotate(-3deg) translateY(-8px); } }
+@keyframes nb-hop { 0%,100% { transform: translateY(0) scale(1,1); } 35% { transform: translateY(-16px) scale(.97,1.03); } 60% { transform: translateY(0) scale(1.04,.96); } }
+@keyframes nb-twinkle { 0%,100% { transform: scale(.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(90deg); opacity: 1; } }
+@keyframes nb-hearts { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-60px) scale(1.2); opacity: 0; } }
+@keyframes nb-bpop { 0% { transform: scale(.4) translateY(14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+.pp-top-bar-outer, .pp-top-bar, .profile-top-bar { background: rgba(0,0,0,.92) !important; border-bottom: 1px solid #ff3347 !important; box-shadow: 0 1px 18px rgba(255,51,71,.45) !important; }
+.pp-top-bar-title, .profile-top-bar-title, .char-name { color: #ff3347 !important; }
+.profile-top-box-flex-inner { background: #000000 !important; border: 1px solid #ff3347 !important; }
+.css-1fjbtim { opacity: 0 !important; }
+.css-52az4s, .css-1jf56se { border-radius: 4px !important; }
+.pp-uc-background { position: relative !important; background: transparent !important; border: 1px solid rgba(255,51,71,.55) !important; border-radius: 12px !important; box-shadow: 0 0 22px rgba(255,51,71,.28), inset 0 0 18px rgba(255,51,71,.06) !important; }
+.pp-uc-background::before { content: ""; position: absolute; inset: -1px; border-radius: 12px; padding: 1px; pointer-events: none; z-index: 1; background: repeating-linear-gradient(90deg, #2dd36f 0, #ff3347 100px, #ffb066 140px, #9c1428 200px, #2dd36f 300px, #1ea85a 400px); animation: nb-river 8s linear infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;  }
+div:has(> div > .profile-page-container) { background: #000 !important; }
+.profile-background-box-1, .profile-background-box-2, .profile-background-box-3 { background: transparent !important; background-image: none !important; }
+.profile-info-wrapper-box, .profile-info-stack, .profile-info-hstack, .profile-info-stack-inner { background: transparent !important; }
+.pp-uc-followers-count span:last-child { display: none !important; }
+.pp-uc-followers-count span:first-child::after { content: "Residents"; margin-left: .35em; }
+.pp-uc-avatar, img[src*="avatar"].pp-uc-avatar, .char-avatar, .css-hsi2ui { border: 2px solid #ff3347 !important; animation: nb-breathe 4s ease-in-out infinite !important; }
+.pp-uc-title { font-family: Fraunces, Georgia, serif !important; letter-spacing: .06em !important; text-shadow: 0 0 12px rgba(255,51,71,.8) !important; }
+.pp-uc-followers-count, .pp-uc-member-since { color: #ffb066 !important; font-family: Jura, Georgia, sans-serif !important; letter-spacing: .12em !important; }
+.Btn[data-following], .follow-btn, .pp-uc-follow-button { background: linear-gradient(90deg, #9c1428, #ff3347, #ff8a1f, #ff3347, #9c1428) !important; background-size: 200% 100% !important; animation: nb-shimmer 3s linear infinite !important; color: #000 !important; border: none !important; font-weight: bold !important; border-radius: 999px !important; box-shadow: 0 0 16px rgba(255,51,71,.6) !important; transition: transform .2s, box-shadow .2s !important; }
+.Btn[data-following]:hover, .follow-btn:hover, .pp-uc-follow-button:hover { transform: translateY(-2px) scale(1.04) !important; box-shadow: 0 0 28px #ff8a1f, 0 0 60px rgba(255,51,71,.5) !important; }
+.pp-uc-follow-text { color: #000 !important; font-family: Jura, sans-serif !important; letter-spacing: .3em !important; font-weight: 700 !important; }
+.notifications-dropdown, .dropdown-panel, [class*="notification"], [class*="Notification"], [class*="Notifications"] { background: #000000 !important; border: 1px solid #ff3347 !important; color: #ff3347 !important; box-shadow: none !important; }
+.notifications-dropdown *, [class*="notification"] *, [class*="Notification"] * { background: #000000 !important; color: #e0e0e0 !important; border: none !important; box-shadow: none !important; }
+.notifications-dropdown a, [class*="notification"] a { color: #ff3347 !important; background: transparent !important; }
+.notifications-dropdown h1, .notifications-dropdown h2, .notifications-dropdown h3, .notifications-dropdown .title, [class*="notification"] .title { color: #ff3347 !important; }
+.list-container { background: #000 !important; }
+.pp-tabs-button, .profile-tabs-button { font-family: Jura, sans-serif !important; letter-spacing: .25em !important; color: #ffb066 !important; transition: color .2s, text-shadow .2s !important; }
+.pp-tabs-button:hover, .pp-tabs-button[aria-selected="true"] { color: #ff3347 !important; text-shadow: 0 0 10px #ff3347 !important; }
+.pp-tabs-indicator, .profile-tabs-indicator { background: linear-gradient(90deg, #2dd36f, #ff3347, #ff8a1f) !important; height: 3px !important; box-shadow: 0 0 12px #ff3347 !important; }
+.css-1s5evre { background: #000 !important; border: 2px solid #ff8a1f !important; border-radius: 6px !important; box-shadow: 0 0 8px #ff8a1f !important; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s !important; }
+.pp-cc-wrapper:hover .css-1s5evre { transform: none !important; border-color: #ff3347 !important; box-shadow: 0 10px 30px rgba(255,51,71,.55), 0 0 22px #ff8a1f !important; }
+.pp-cc-gradient-1 { background: linear-gradient(140deg, #ff3347, #000 40%, #2dd36f 80%, #ff8a1f) !important; background-size: 300% 300% !important; animation: nb-shimmer 6s linear infinite !important; }
+.pp-cc-avatar { transition: transform .6s ease, filter .6s ease !important; filter: saturate(.9) contrast(1.05) !important; }
+.pp-cc-wrapper:hover .pp-cc-avatar { transform: scale(1.08) !important; filter: saturate(1.25) contrast(1.1) !important; }
+.css-wexxj8 { background: #9c1428 !important; color: #fff !important; border: none !important; }
+.bot-card-title, ._cardTitle_13n8k_402, .pp-cc-name { color: #ff8a1f !important; }
+.pp-cc-wrapper:hover .pp-cc-name { color: #ff3347 !important; text-shadow: 0 0 8px rgba(255,51,71,.7) !important; }
+.bot-card-preview-text, .char-chat { color: #ffd54a !important; }
+.pp-cc-tags-item { transition: transform .2s, box-shadow .2s !important; }
+.pp-cc-tags-item:hover { transform: translateY(-2px) !important; box-shadow: 0 0 10px #ff8a1f !important; }
+.line-divider { background: #ff3347 !important; }
+.pp-pg-page-button-active { background: #ff3347 !important; color: #000 !important; box-shadow: 0 0 12px #ff3347 !important; }
+a, a:visited { color: #ff3347 !important; }
+a:hover { color: #ffb066 !important; }
+
+.nb-motes { position: fixed; left: 0; top: 0; width: 100%; height: 300vh; will-change: transform; pointer-events: none; z-index: 0; opacity: .35; background-image: radial-gradient(circle, rgba(255,51,71,.9) 0 1.5px, transparent 2.5px), radial-gradient(circle, rgba(45,211,111,.9) 0 1.2px, transparent 2px), radial-gradient(circle, rgba(255,138,31,.8) 0 1px, transparent 2px); background-size: 180px 300px, 260px 200px, 120px 400px; animation: nb-motes 90s linear infinite; }
+.nb-veins { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 15% 110%, rgba(156,20,40,.35), transparent 55%), radial-gradient(ellipse at 90% -10%, rgba(45,211,111,.25), transparent 50%), repeating-linear-gradient(115deg, transparent 0 140px, rgba(255,51,71,.05) 141px, transparent 143px); animation: nb-veins 9s ease-in-out infinite; will-change: opacity; }
+
+
+
+
+
+
+
+
+.nb:has(.t-meta[open]) .p-meta { display: block; animation: nb-flipin .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+.nb:has(.t-crit[open]) .p-crit { display: block; animation: nb-split .8s cubic-bezier(.7,0,.2,1) both; }
+.nb:has(.t-psy[open]) .p-psy { display: block; animation: nb-pop .6s cubic-bezier(.2,.8,.2,1) both; }
+.nb:has(.t-mag[open]) .p-mag { display: block; animation: nb-unroll 1s ease-out both; }
+
+.nb-ct { font-family: Fraunces, Georgia, serif; font-size: 1.25em; font-weight: bold; color: #f6ead6; letter-spacing: .05em; text-shadow: 0 0 10px rgba(255,51,71,.6); }
+
+.nb:has(.k-1[open]) .kp-1, .nb:has(.k-2[open]) .kp-2, .nb:has(.k-3[open]) .kp-3 { display: block; animation: nb-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+
+
+
+
+.nb-bub { position: absolute; z-index: 3; right: calc(100% - 2px); bottom: 68px; width: 320px; min-height: 120px; padding: 12px 15px; background: linear-gradient(160deg, #180a2a, #000); border: 1px solid #ff3347; border-radius: 14px; box-shadow: 0 0 18px rgba(255,51,71,.55), 0 6px 18px rgba(0,0,0,.8); color: #f6e6d0; font-size: 16px; line-height: 1.42; }
+.nb-bub::before { content: ""; position: absolute; left: calc(100% - 3px); top: 8px; width: 64px; height: 46px; background: #ff3347; clip-path: polygon(2.0px 6.0px, 2.0px 6.0px, 6.7px 6.6px, 11.2px 7.5px, 15.4px 8.7px, 19.4px 10.3px, 23.2px 12.2px, 26.8px 14.5px, 30.2px 17.1px, 33.4px 20.1px, 36.3px 23.4px, 39.0px 27.0px, 34.9px 26.7px, 30.8px 26.5px, 26.8px 26.5px, 23.0px 26.7px, 19.2px 27.0px, 15.6px 27.5px, 12.1px 28.1px, 8.6px 28.9px, 5.2px 29.9px, 2.0px 31.0px, 2.0px 31.0px); pointer-events: none; }
+.nb-bub::after { content: ""; position: absolute; left: calc(100% - 3px); top: 8px; width: 64px; height: 46px; background: #0a0614; clip-path: polygon(0.0px 7.8px, 2.0px 7.8px, 6.5px 8.3px, 10.7px 9.1px, 14.7px 10.2px, 18.5px 11.5px, 22.1px 13.2px, 25.4px 15.0px, 28.4px 17.2px, 31.2px 19.6px, 33.8px 22.3px, 36.2px 25.2px, 32.4px 25.0px, 28.7px 24.9px, 25.1px 25.0px, 21.5px 25.2px, 18.1px 25.5px, 14.7px 26.0px, 11.4px 26.6px, 8.2px 27.3px, 5.0px 28.2px, 2.0px 29.2px, 0.0px 29.2px); pointer-events: none; }
+.nb-bub > span { display: none; }
+.nb-bub b { display: block; font-family: Jura, sans-serif; letter-spacing: .2em; font-size: 12px; color: #ff8a1f; text-transform: uppercase; margin-bottom: 2px; }
+.nb-bub b.gb, .nb-bub i.gb { color: #ff3347; }
+.nb-bub i.gb { display: block; margin-top: 4px; font-style: normal; font-weight: bold; }
+.nb-spark { position: absolute; left: 33%; top: 30%; width: 14px; height: 14px; background: #fff3b0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: nb-twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+
+.profile-page-container:has(.pp-cc-wrapper:hover) .nb-bub > span, .profile-page-container:has(.pp-uc-follow-button:hover) .nb-bub > span, .profile-page-container:has(.pp-uc-avatar-container:hover) .nb-bub > span, .nb:has(.nb-tile:hover) .nb-bub > span, .nb:has(.nb-codex[open]) .nb-bub > span, .nb:has(.nb-gate:hover) .nb-bub > span, .nb:has(.nb-hav:hover) .nb-bub > span, .nb:has(.nb-hopts details[open]) .nb-bub > span { display: none; }
+.profile-page-container:has(.pp-cc-wrapper:hover) .nb-bub, .profile-page-container:has(.pp-uc-follow-button:hover) .nb-bub, .profile-page-container:has(.pp-uc-avatar-container:hover) .nb-bub, .nb:has(.nb-tile:hover) .nb-bub, .nb:has(.nb-gate:hover) .nb-bub, .nb:has(.nb-hav:hover) .nb-bub, .nb:has(.nb-hopts details[open]) .nb-bub { animation: nb-bpop .3s cubic-bezier(.2,.8,.2,1) both; }
+.nb:has(.nb-codex[open]) .nb-bub .b-codex { display: block; }
+.nb:has(.nb-grid3 .nb-tile:hover) .nb-bub .b-key { display: block; }
+.nb:has(.nb-grid4 .nb-tile:hover) .nb-bub .b-tile { display: block; }
+.nb:has(.nb-gate:hover) .nb-bub .b-gate { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+1):hover) .nb-bub .b-c0 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+2):hover) .nb-bub .b-c1 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+3):hover) .nb-bub .b-c2 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+4):hover) .nb-bub .b-c3 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+5):hover) .nb-bub .b-c4 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+6):hover) .nb-bub .b-c5 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+7):hover) .nb-bub .b-c6 { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+8):hover) .nb-bub .b-c7 { display: block; }
+.profile-page-container:has(.pp-uc-follow-button:hover) .nb-bub .b-follow { display: block; }
+.profile-page-container:has(.pp-uc-avatar-container:hover) .nb-bub .b-av { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:hover) .nb-hbody, .profile-page-container:has(.pp-uc-follow-button:hover) .nb-hbody { animation: nb-hop .7s ease-in-out infinite; }
+.nb:not(:has(.nb-hopts details[open])):has(.nb-hav:hover) .nb-bub .b-hov { display: block; }
+.nb:has(.nb-hav:hover) .nb-hbody { animation: nb-hop .9s ease-in-out infinite; }
+.nb:has(.nb-hav:hover) .nb-bub > span.b-codex { display: none; }
+.nb:has(.q1[open]) .nb-bub > span, .nb:has(.q2[open]) .nb-bub > span, .nb:has(.q3[open]) .nb-bub > span, .nb:has(.q4[open]) .nb-bub > span { display: none !important; }
+.nb:has(.q1[open]) .nb-bub .b-q1, .nb:has(.q2[open]) .nb-bub .b-q2, .nb:has(.q3[open]) .nb-bub .b-q3, .nb:has(.q4[open]) .nb-bub .b-q4 { display: block !important; }
+.nb:has(.q4[open]) .nb-hbody { animation: nb-wiggle 1.1s ease-in-out infinite; }
+.nb:has(.q4[open]) .nb-heart { display: block; animation: nb-hearts 1.4s ease-out infinite; }
+.nb:has(.q4[open]) .nb-spark { animation-duration: .8s; }
+
+@media (max-width: 760px) {
+  .nb-bub { width: 200px; min-height: 120px; right: calc(100% - 2px); bottom: 50px; font-size: 13.5px; padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-bub .b-i.b-i1 { opacity: 1; }
+  .nb *, .nb-motes, .nb-veins { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+@keyframes nb-in-out { 0%, 82% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes nb-in-base { 0%, 14% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes nb-fog-a { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(-38vw,-22vh) scale(1.9); opacity: 0; } }
+@keyframes nb-fog-b { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(40vw,-18vh) scale(1.8); opacity: 0; } }
+@keyframes nb-fog-c { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(-36vw,26vh) scale(2); opacity: 0; } }
+@keyframes nb-fog-d { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(38vw,24vh) scale(1.9); opacity: 0; } }
+@keyframes nb-fog-e { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(0,-40vh) scale(1.7); opacity: 0; } }
+@keyframes nb-fog-f { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(0,40vh) scale(1.7); opacity: 0; } }
+@keyframes nb-in-orb { 0% { transform: rotate(0) scale(.2); opacity: 0; } 16% { opacity: 1; } 78% { opacity: 1; } 100% { transform: rotate(520deg) scale(2.7); opacity: 0; } }
+@keyframes nb-in-orbr { 0% { transform: rotate(0) scale(.25); opacity: 0; } 18% { opacity: 1; } 78% { opacity: 1; } 100% { transform: rotate(-460deg) scale(2.4); opacity: 0; } }
+@keyframes nb-in-sig { 0%, 22% { opacity: 0; transform: scale(.8); } 42% { opacity: .85; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.4); } }
+.nb-intro { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 2147483000; pointer-events: none; overflow: hidden; contain: strict; animation: nb-in-out 5s ease-in 1 forwards; }
+.nb-intro div, .nb-intro i { pointer-events: none; }
+.nb-in-base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000; animation: nb-in-base 5s ease-in-out 1 forwards; }
+.nb-fog { position: absolute; left: 50%; top: 50%; width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; border-radius: 50%; will-change: transform, opacity; backface-visibility: hidden; animation-duration: 3.9s; animation-timing-function: cubic-bezier(.5,0,.3,1); animation-fill-mode: both; animation-iteration-count: 1; }
+.f1 { background: radial-gradient(circle at 50% 50%, #050505 0 30%, rgba(14,12,13,.96) 46%, rgba(40,12,64,.7) 60%, transparent 74%); animation-name: nb-fog-a; animation-delay: .3s; margin: -75vmax 0 0 -85vmax; }
+.f2 { background: radial-gradient(circle at 50% 50%, #040404 0 30%, rgba(10,14,11,.96) 46%, rgba(6,18,10,.7) 60%, transparent 74%); animation-name: nb-fog-b; animation-delay: .4s; margin: -75vmax 0 0 -35vmax; }
+.f3 { background: radial-gradient(circle at 50% 50%, #060606 0 30%, rgba(16,10,12,.95) 46%, rgba(64,18,6,.65) 60%, transparent 74%); animation-name: nb-fog-c; animation-delay: .5s; margin: -45vmax 0 0 -85vmax; }
+.f4 { background: radial-gradient(circle at 50% 50%, #050505 0 30%, rgba(12,12,12,.95) 46%, rgba(8,16,10,.65) 60%, transparent 74%); animation-name: nb-fog-d; animation-delay: .45s; margin: -45vmax 0 0 -35vmax; }
+.f5 { background: radial-gradient(ellipse at center, #030303 0 28%, rgba(18,14,16,.9) 46%, rgba(52,14,76,.55) 60%, transparent 72%); animation-name: nb-fog-e; animation-delay: .7s; animation-duration: 3.6s; }
+.f6 { background: radial-gradient(ellipse at center, #030303 0 28%, rgba(12,16,13,.9) 46%, rgba(6,22,12,.5) 60%, transparent 72%); animation-name: nb-fog-f; animation-delay: .85s; animation-duration: 3.5s; }
+.nb-orb { position: absolute; left: 50%; top: 50%; width: 0; height: 0; opacity: 0; will-change: transform, opacity; animation: nb-in-orb 4s cubic-bezier(.35,0,.25,1) .8s 1 both; }
+.nb-orb.o2 { animation-name: nb-in-orbr; animation-delay: 1s; animation-duration: 3.8s; }
+.nb-orb.o3 { animation-delay: 1.15s; animation-duration: 3.6s; }
+.nb-orb.o4 { animation-name: nb-in-orbr; animation-delay: 1.3s; animation-duration: 3.4s; }
+.nb-p { position: absolute; left: 0; top: 0; display: block; font-style: normal; line-height: 1; }
+.nb-p.e { font-size: 22px; width: 26px; height: 26px; margin: -13px 0 0 -13px; text-align: center; }
+.nb-p.e.s { font-size: 16px; }
+.nb-p.e.l { font-size: 28px; }
+.nb-p.pe { width: 18px; height: 12px; margin: -6px 0 0 -9px; border-radius: 100% 0 100% 0; background: radial-gradient(circle at 30% 30%, #ff5a7a, #c4002e 60%, #5a0012); }
+.nb-p.pk { width: 15px; height: 11px; margin: -5px 0 0 -7px; border-radius: 0 100% 0 100%; background: radial-gradient(circle at 30% 30%, #ffe0ea, #ff8fb8 60%, #c4406e); }
+.nb-p.lf { width: 22px; height: 10px; margin: -5px 0 0 -11px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #6fcf6a, #2f8f3a 55%, #12451c); }
+.nb-p.au { width: 22px; height: 11px; margin: -5px 0 0 -11px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #ffb347, #e0601a 55%, #7a2a08); }
+.nb-p.gl { width: 20px; height: 12px; margin: -6px 0 0 -10px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #ffe27a, #e0a812 55%, #7a5a06); }
+.nb-p.br { width: 20px; height: 10px; margin: -5px 0 0 -10px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #b5793e, #7a4a1e 55%, #3a200a); }
+.nb-p.sd { width: 7px; height: 9px; margin: -4px 0 0 -3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0d8, #ff3347 60%, #6a0016); }
+.nb-p.gd { width: 5px; height: 5px; margin: -2px 0 0 -2px; border-radius: 50%; background: #ffd77a; }
+.nb-in-sig { position: absolute; left: 0; right: 0; top: 50%; margin-top: -60px; height: 120px; line-height: 120px; text-align: center; font-family: Fraunces, Georgia, serif; font-size: 110px; color: #ff3347; text-shadow: 0 0 24px #ff3347; opacity: 0; will-change: transform, opacity; animation: nb-in-sig 5s ease-in-out 1 both; }
+@media (prefers-reduced-motion: reduce) { .nb-intro { display: none !important; } }
+
+.pp-cc-wrapper { position: relative !important; transition: transform .3s cubic-bezier(.2,.8,.2,1) !important; transform-origin: center center !important; }
+.pp-cc-wrapper:hover { transform: scale(1.2) !important; z-index: 60 !important; }
+.pp-cc-list-container, .pp-tabs-panels, .profile-tabs-panels, .profile-tab-panel, .profile-page-container-flex-box, .profile-tabs-chakra-tabs { overflow: visible !important; }
+.pp-cc-wrapper:hover .pp-cc-avatar { transform: scale(1.12) !important; }
+@media (hover: none) { .pp-cc-wrapper:hover { transform: scale(1.06) !important; } }
+
+
+@keyframes nb-c1 { 0% { opacity: 0; transform: translateY(6px); } 0.098%, 1.122% { opacity: 1; transform: none; } 1.220%, 100% { opacity: 0; } }
+.nb-bub .b-i { display: block; position: absolute; left: 12px; right: 12px; top: 10px; opacity: 0; animation: nb-c1 369s linear infinite; }
+.nb-bub .b-i2 { animation-delay: 4.5s; }
+.nb-bub .b-i3 { animation-delay: 9s; }
+.nb-bub .b-i4 { animation-delay: 13.5s; }
+.nb-bub .b-i5 { animation-delay: 18s; }
+.nb-bub .b-i6 { animation-delay: 22.5s; }
+.nb-bub .b-i7 { animation-delay: 27s; }
+.nb-bub .b-i8 { animation-delay: 31.5s; }
+.nb-bub .b-i9 { animation-delay: 36s; }
+.nb-bub .b-i10 { animation-delay: 40.5s; }
+.nb-bub .b-i11 { animation-delay: 45s; }
+.nb-bub .b-i12 { animation-delay: 49.5s; }
+.nb-bub .b-i13 { animation-delay: 54s; }
+.nb-bub .b-i14 { animation-delay: 58.5s; }
+.nb-bub .b-i15 { animation-delay: 63s; }
+.nb-bub .b-i16 { animation-delay: 67.5s; }
+.nb-bub .b-i17 { animation-delay: 72s; }
+.nb-bub .b-i18 { animation-delay: 76.5s; }
+.nb-bub .b-i19 { animation-delay: 81s; }
+.nb-bub .b-i20 { animation-delay: 85.5s; }
+.nb-bub .b-i21 { animation-delay: 90s; }
+.nb-bub .b-i22 { animation-delay: 94.5s; }
+.nb-bub .b-i23 { animation-delay: 99s; }
+.nb-bub .b-i24 { animation-delay: 103.5s; }
+.nb-bub .b-i25 { animation-delay: 108s; }
+.nb-bub .b-i26 { animation-delay: 112.5s; }
+.nb-bub .b-i27 { animation-delay: 117s; }
+.nb-bub .b-i28 { animation-delay: 121.5s; }
+.nb-bub .b-i29 { animation-delay: 126s; }
+.nb-bub .b-i30 { animation-delay: 130.5s; }
+.nb-bub .b-i31 { animation-delay: 135s; }
+.nb-bub .b-i32 { animation-delay: 139.5s; }
+.nb-bub .b-i33 { animation-delay: 144s; }
+.nb-bub .b-i34 { animation-delay: 148.5s; }
+.nb-bub .b-i35 { animation-delay: 153s; }
+.nb-bub .b-i36 { animation-delay: 157.5s; }
+.nb-bub .b-i37 { animation-delay: 162s; }
+.nb-bub .b-i38 { animation-delay: 166.5s; }
+.nb-bub .b-i39 { animation-delay: 171s; }
+.nb-bub .b-i40 { animation-delay: 175.5s; }
+.nb-bub .b-i41 { animation-delay: 180s; }
+.nb-bub .b-i42 { animation-delay: 184.5s; }
+.nb-bub .b-i43 { animation-delay: 189s; }
+.nb-bub .b-i44 { animation-delay: 193.5s; }
+.nb-bub .b-i45 { animation-delay: 198s; }
+.nb-bub .b-i46 { animation-delay: 202.5s; }
+.nb-bub .b-i47 { animation-delay: 207s; }
+.nb-bub .b-i48 { animation-delay: 211.5s; }
+.nb-bub .b-i49 { animation-delay: 216s; }
+.nb-bub .b-i50 { animation-delay: 220.5s; }
+.nb-bub .b-i51 { animation-delay: 225s; }
+.nb-bub .b-i52 { animation-delay: 229.5s; }
+.nb-bub .b-i53 { animation-delay: 234s; }
+.nb-bub .b-i54 { animation-delay: 238.5s; }
+.nb-bub .b-i55 { animation-delay: 243s; }
+.nb-bub .b-i56 { animation-delay: 247.5s; }
+.nb-bub .b-i57 { animation-delay: 252s; }
+.nb-bub .b-i58 { animation-delay: 256.5s; }
+.nb-bub .b-i59 { animation-delay: 261s; }
+.nb-bub .b-i60 { animation-delay: 265.5s; }
+.nb-bub .b-i61 { animation-delay: 270s; }
+.nb-bub .b-i62 { animation-delay: 274.5s; }
+.nb-bub .b-i63 { animation-delay: 279s; }
+.nb-bub .b-i64 { animation-delay: 283.5s; }
+.nb-bub .b-i65 { animation-delay: 288s; }
+.nb-bub .b-i66 { animation-delay: 292.5s; }
+.nb-bub .b-i67 { animation-delay: 297s; }
+.nb-bub .b-i68 { animation-delay: 301.5s; }
+.nb-bub .b-i69 { animation-delay: 306s; }
+.nb-bub .b-i70 { animation-delay: 310.5s; }
+.nb-bub .b-i71 { animation-delay: 315s; }
+.nb-bub .b-i72 { animation-delay: 319.5s; }
+.nb-bub .b-i73 { animation-delay: 324s; }
+.nb-bub .b-i74 { animation-delay: 328.5s; }
+.nb-bub .b-i75 { animation-delay: 333s; }
+.nb-bub .b-i76 { animation-delay: 337.5s; }
+.nb-bub .b-i77 { animation-delay: 342s; }
+.nb-bub .b-i78 { animation-delay: 346.5s; }
+.nb-bub .b-i79 { animation-delay: 351s; }
+.nb-bub .b-i80 { animation-delay: 355.5s; }
+.nb-bub .b-i81 { animation-delay: 360s; }
+.nb-bub .b-i82 { animation-delay: 364.5s; }
+@keyframes nb-bc { 0.000%, 1.219% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 1.220%, 2.438% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 2.439%, 3.658% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 3.659%, 4.877% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 4.878%, 6.097% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 6.098%, 7.316% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 7.317%, 8.536% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 8.537%, 9.755% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 9.756%, 10.975% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 10.976%, 12.194% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 12.195%, 13.414% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 13.415%, 14.633% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 14.634%, 15.853% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 15.854%, 17.072% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 17.073%, 18.292% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 18.293%, 19.511% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 19.512%, 20.731% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 20.732%, 21.950% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 21.951%, 23.170% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 23.171%, 24.389% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 24.390%, 25.609% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 25.610%, 26.828% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 26.829%, 28.048% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 28.049%, 29.267% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 29.268%, 30.487% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 30.488%, 31.706% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 31.707%, 32.926% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 32.927%, 34.145% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 34.146%, 35.365% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 35.366%, 36.584% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 36.585%, 37.804% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 37.805%, 39.023% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 39.024%, 40.243% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 40.244%, 41.462% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 41.463%, 42.682% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 42.683%, 43.901% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 43.902%, 45.121% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 45.122%, 46.340% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 46.341%, 47.560% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 47.561%, 48.779% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 48.780%, 49.999% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 50.000%, 51.219% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 51.220%, 52.438% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 52.439%, 53.658% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 53.659%, 54.877% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 54.878%, 56.097% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 56.098%, 57.316% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 57.317%, 58.536% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 58.537%, 59.755% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 59.756%, 60.975% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 60.976%, 62.194% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 62.195%, 63.414% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 63.415%, 64.633% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 64.634%, 65.853% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 65.854%, 67.072% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 67.073%, 68.292% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 68.293%, 69.511% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 69.512%, 70.731% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 70.732%, 71.950% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 71.951%, 73.170% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 73.171%, 74.389% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 74.390%, 75.609% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 75.610%, 76.828% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 76.829%, 78.048% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 78.049%, 79.267% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 79.268%, 80.487% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 80.488%, 81.706% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 81.707%, 82.926% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 82.927%, 84.145% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 84.146%, 85.365% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 85.366%, 86.584% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 86.585%, 87.804% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 87.805%, 89.023% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 89.024%, 90.243% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 90.244%, 91.462% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 91.463%, 92.682% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 92.683%, 93.901% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 93.902%, 95.121% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 95.122%, 96.340% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 96.341%, 97.560% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } 97.561%, 98.779% { border-color: #ff8a1f; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8); } 98.780%, 100.000% { border-color: #ff3347; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8); } }
+@keyframes nb-bct { 0.000%, 1.219% { background: #ff8a1f; } 1.220%, 2.438% { background: #ff3347; } 2.439%, 3.658% { background: #ff8a1f; } 3.659%, 4.877% { background: #ff3347; } 4.878%, 6.097% { background: #ff8a1f; } 6.098%, 7.316% { background: #ff3347; } 7.317%, 8.536% { background: #ff8a1f; } 8.537%, 9.755% { background: #ff3347; } 9.756%, 10.975% { background: #ff8a1f; } 10.976%, 12.194% { background: #ff3347; } 12.195%, 13.414% { background: #ff8a1f; } 13.415%, 14.633% { background: #ff3347; } 14.634%, 15.853% { background: #ff8a1f; } 15.854%, 17.072% { background: #ff3347; } 17.073%, 18.292% { background: #ff8a1f; } 18.293%, 19.511% { background: #ff3347; } 19.512%, 20.731% { background: #ff8a1f; } 20.732%, 21.950% { background: #ff3347; } 21.951%, 23.170% { background: #ff8a1f; } 23.171%, 24.389% { background: #ff3347; } 24.390%, 25.609% { background: #ff8a1f; } 25.610%, 26.828% { background: #ff3347; } 26.829%, 28.048% { background: #ff8a1f; } 28.049%, 29.267% { background: #ff3347; } 29.268%, 30.487% { background: #ff8a1f; } 30.488%, 31.706% { background: #ff3347; } 31.707%, 32.926% { background: #ff8a1f; } 32.927%, 34.145% { background: #ff3347; } 34.146%, 35.365% { background: #ff8a1f; } 35.366%, 36.584% { background: #ff3347; } 36.585%, 37.804% { background: #ff8a1f; } 37.805%, 39.023% { background: #ff3347; } 39.024%, 40.243% { background: #ff8a1f; } 40.244%, 41.462% { background: #ff3347; } 41.463%, 42.682% { background: #ff8a1f; } 42.683%, 43.901% { background: #ff3347; } 43.902%, 45.121% { background: #ff8a1f; } 45.122%, 46.340% { background: #ff3347; } 46.341%, 47.560% { background: #ff8a1f; } 47.561%, 48.779% { background: #ff3347; } 48.780%, 49.999% { background: #ff8a1f; } 50.000%, 51.219% { background: #ff3347; } 51.220%, 52.438% { background: #ff8a1f; } 52.439%, 53.658% { background: #ff3347; } 53.659%, 54.877% { background: #ff8a1f; } 54.878%, 56.097% { background: #ff3347; } 56.098%, 57.316% { background: #ff8a1f; } 57.317%, 58.536% { background: #ff3347; } 58.537%, 59.755% { background: #ff8a1f; } 59.756%, 60.975% { background: #ff3347; } 60.976%, 62.194% { background: #ff8a1f; } 62.195%, 63.414% { background: #ff3347; } 63.415%, 64.633% { background: #ff8a1f; } 64.634%, 65.853% { background: #ff3347; } 65.854%, 67.072% { background: #ff8a1f; } 67.073%, 68.292% { background: #ff3347; } 68.293%, 69.511% { background: #ff8a1f; } 69.512%, 70.731% { background: #ff3347; } 70.732%, 71.950% { background: #ff8a1f; } 71.951%, 73.170% { background: #ff3347; } 73.171%, 74.389% { background: #ff8a1f; } 74.390%, 75.609% { background: #ff3347; } 75.610%, 76.828% { background: #ff8a1f; } 76.829%, 78.048% { background: #ff3347; } 78.049%, 79.267% { background: #ff8a1f; } 79.268%, 80.487% { background: #ff3347; } 80.488%, 81.706% { background: #ff8a1f; } 81.707%, 82.926% { background: #ff3347; } 82.927%, 84.145% { background: #ff8a1f; } 84.146%, 85.365% { background: #ff3347; } 85.366%, 86.584% { background: #ff8a1f; } 86.585%, 87.804% { background: #ff3347; } 87.805%, 89.023% { background: #ff8a1f; } 89.024%, 90.243% { background: #ff3347; } 90.244%, 91.462% { background: #ff8a1f; } 91.463%, 92.682% { background: #ff3347; } 92.683%, 93.901% { background: #ff8a1f; } 93.902%, 95.121% { background: #ff3347; } 95.122%, 96.340% { background: #ff8a1f; } 96.341%, 97.560% { background: #ff3347; } 97.561%, 98.779% { background: #ff8a1f; } 98.780%, 100.000% { background: #ff3347; } }
+.nb-bub { animation: nb-bc 369s linear infinite; }
+.nb-bub::before { animation: nb-bct 369s linear infinite; }
+.nb:has(.nb-codex[open]) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.nb-codex[open]) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.nb-grid3 .nb-tile:hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.nb-grid3 .nb-tile:hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.nb:has(.nb-grid4 .nb-tile:hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.nb-grid4 .nb-tile:hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.nb-gate:hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.nb-gate:hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+1):hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+1):hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+2):hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+2):hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+3):hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+3):hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+4):hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+4):hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+5):hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+5):hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+6):hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+6):hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+7):hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+7):hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+8):hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-cc-wrapper:nth-child(8n+8):hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.profile-page-container:has(.pp-uc-follow-button:hover) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-uc-follow-button:hover) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+.profile-page-container:has(.pp-uc-avatar-container:hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.profile-page-container:has(.pp-uc-avatar-container:hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:not(:has(.nb-hopts details[open])):has(.nb-hav:hover) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:not(:has(.nb-hopts details[open])):has(.nb-hav:hover) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.q1[open]) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.q1[open]) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.q2[open]) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.q2[open]) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.q3[open]) .nb-bub { border-color: #ff8a1f !important; box-shadow: 0 0 18px #ff8a1f8c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.q3[open]) .nb-bub::before { background: #ff8a1f !important; animation: none !important; }
+.nb:has(.q4[open]) .nb-bub { border-color: #ff3347 !important; box-shadow: 0 0 18px #ff33478c, 0 6px 18px rgba(0,0,0,.8) !important; }
+.nb:has(.q4[open]) .nb-bub::before { background: #ff3347 !important; animation: none !important; }
+
+
+/* ===== Halloween Town Christmas v2: neon, presents, candy ===== */
+@keyframes nb-snowfall { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,1200px,0); } }
+@keyframes nb-bulbs { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes nb-fly { 0% { transform: translateX(-30vw); } 100% { transform: translateX(130vw); } }
+@keyframes nb-nose { 0%,100% { box-shadow: 0 0 8px #ff3347, 0 0 20px rgba(255,51,71,.7); } 50% { box-shadow: 0 0 14px #ff3347, 0 0 38px rgba(255,51,71,.95); } }
+@keyframes nb-candy { 0% { background-position: 0 0; } 100% { background-position: 40px 0; } }
+@keyframes nb-swing { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes nb-lift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes nb-neonpulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+
+.nb-snow, .nb-snow2 { position: fixed; left: 0; top: -1200px; width: 100%; height: calc(100vh + 1200px); will-change: transform; pointer-events: none; z-index: 0; }
+.nb-snow { opacity: .9; background-image: radial-gradient(circle, rgba(255,255,255,.95) 0 2px, transparent 3px), radial-gradient(circle, rgba(255,255,255,.8) 0 1.5px, transparent 2.5px), radial-gradient(circle, rgba(255,230,190,.8) 0 1px, transparent 2px); background-size: 200px 300px, 310px 200px, 130px 400px; animation: nb-snowfall 28s linear infinite; }
+.nb-snow2 { opacity: .65; background-image: radial-gradient(circle, rgba(255,255,255,.9) 0 3px, transparent 4.5px), radial-gradient(circle, rgba(200,230,255,.8) 0 1px, transparent 2px); background-size: 420px 600px, 90px 240px; animation: nb-snowfall 55s linear infinite; }
+.nb-veins { background: radial-gradient(circle at 88% 7%, rgba(255,240,200,.30) 0 34px, rgba(255,190,110,.10) 35px, transparent 150px), radial-gradient(ellipse at 15% 110%, rgba(156,20,40,.4), transparent 55%), radial-gradient(ellipse at 90% -10%, rgba(91,45,140,.32), transparent 50%), repeating-linear-gradient(115deg, transparent 0 140px, rgba(255,138,31,.05) 141px, transparent 143px); }
+.nb-sleigh { position: fixed; left: 0; top: 7vh; z-index: 0; pointer-events: none; font-size: 26px; letter-spacing: .08em; white-space: nowrap; animation: nb-fly 38s linear infinite; opacity: .9; filter: drop-shadow(0 0 6px rgba(255,200,120,.6)); }
+.nb-sleigh i { display: inline-block; width: 9px; height: 9px; margin: 0 6px 0 2px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd0d0, #ff3347 60%); vertical-align: 4px; animation: nb-nose 1.2s ease-in-out infinite; }
+
+.nb summary { list-style: none; cursor: pointer; }
+.nb summary::-webkit-details-marker { display: none; }
+.nb-profile { position: relative; max-width: 940px; margin: 20px auto; padding: 26px 22px 20px; overflow: hidden; border-radius: 30px 30px 10px 10px; border: 2px solid #2dd36f; font-family: Georgia, serif; line-height: 1.6; color: #f6ead6; background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 14px), linear-gradient(180deg, #0b0716, #05030c); box-shadow: 0 0 0 3px #000, 0 0 0 5px #ff3347, 0 0 28px rgba(45,211,111,.5), 0 0 64px rgba(255,51,71,.3), inset 0 0 70px rgba(91,45,140,.3); }
+.nb-profile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; pointer-events: none; z-index: 1; background: radial-gradient(circle at 24px 0, #fff 0 14px, transparent 15px) 0 0 / 48px 20px repeat-x, radial-gradient(circle at 8px 0, #dfeaff 0 8px, transparent 9px) 0 0 / 31px 14px repeat-x; opacity: .92; }
+.nb-profile .note { color: #6fe3ff; text-align: center; font-weight: bold; margin: 8px 0; text-shadow: 0 0 6px rgba(111,227,255,.7); }
+.nb-profile .content { padding: 6px 4px; color: #f6ead6; }
+.nb-profile .red-text { color: #f6ead6; }
+.nb-profile blockquote { border-left: 4px solid #ff3347; margin: 14px 0; padding: 10px 15px; background: #120a1c; font-style: italic; color: #f0e6dc; }
+.nb-profile .quote-source { font-size: .9em; color: #aab; text-align: right; }
+.nb-profile .green-quote { border-left: 4px solid #2dd36f; margin: 14px 0; padding: 10px 15px; background: #0c1a14; font-style: italic; color: #fff; text-align: left; }
+.nb-profile ul { list-style: none; padding-left: 0; }
+.nb-profile li { margin: 6px 0; padding-left: 20px; position: relative; color: #f6ead6; }
+.nb-profile li::before { content: "\002744"; color: #6fe3ff; position: absolute; left: 0; text-shadow: 0 0 6px #6fe3ff; }
+.nb-profile .header-symbol, .nb-profile .footer-symbol { text-align: center; font-size: 1.5em; margin: 8px 0; background: repeating-linear-gradient(90deg, #ff3347 0, #ffd54a 70px, #2dd36f 140px, #ff8a1f 210px, #6fe3ff 280px, #ff3347 350px); background-size: 350px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: nb-river 8s linear infinite; }
+
+/* candy parts */
+.nb-mint { display: inline-block; width: 28px; height: 28px; border-radius: 50%; vertical-align: middle; background: conic-gradient(from 0deg, #e0102a 0deg 22.5deg, #ffffff 22.5deg 45deg, #e0102a 45deg 67.5deg, #ffffff 67.5deg 90deg, #e0102a 90deg 112.5deg, #ffffff 112.5deg 135deg, #e0102a 135deg 157.5deg, #ffffff 157.5deg 180deg, #e0102a 180deg 202.5deg, #ffffff 202.5deg 225deg, #e0102a 225deg 247.5deg, #ffffff 247.5deg 270deg, #e0102a 270deg 292.5deg, #ffffff 292.5deg 315deg, #e0102a 315deg 337.5deg, #ffffff 337.5deg 360deg); box-shadow: 0 0 0 2px #fff, 0 0 12px #ff3347, 0 0 24px rgba(255,51,71,.5); animation: nb-spin 6s linear infinite; }
+.nb-mint.m-s { width: 18px; height: 18px; } .nb-mint.m-l { width: 40px; height: 40px; } .nb-mint.m-r { animation-name: nb-spinr; animation-duration: 8s; }
+.nb-drop { display: inline-block; width: 18px; height: 15px; vertical-align: middle; border-radius: 50% 50% 6px 6px / 70% 70% 8px 8px; background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.8) 0 2px, transparent 3px), radial-gradient(circle, rgba(255,255,255,.35) 0 1px, transparent 1.5px) 0 0 / 4px 4px, #ff3347; box-shadow: 0 0 8px currentColor, inset -2px -3px 4px rgba(0,0,0,.3); color: #ff3347; margin: 0 3px; animation: nb-lift 2.4s ease-in-out infinite; }
+.nb-drop.d-g { background-color: #2dd36f; color: #2dd36f; animation-delay: .4s; } .nb-drop.d-y { background-color: #ffd54a; color: #ffd54a; animation-delay: .8s; } .nb-drop.d-o { background-color: #ff8a1f; color: #ff8a1f; animation-delay: 1.2s; } .nb-drop.d-p { background-color: #9b5de5; color: #9b5de5; animation-delay: 1.6s; }
+.nb-cane-bar { display: block; flex: 1; height: 10px; border-radius: 5px; background: repeating-linear-gradient(135deg, #e0102a 0 7px, #fff 7px 14px) 0 0 / 40px 10px; animation: nb-candy 1.6s linear infinite; box-shadow: 0 0 10px rgba(255,51,71,.6); }
+.nb-div { display: flex; align-items: center; margin: 30px 0 16px; }
+.nb-orn { padding: 0 12px; white-space: nowrap; }
+
+/* neon sign headings */
+.nb-hd { display: inline-block; margin: 0 10px; padding: 7px 24px; border-radius: 999px; font-family: Fraunces, Georgia, serif; font-size: 1.02em; letter-spacing: .2em; text-transform: uppercase; text-align: center; color: #fff; background: rgba(0,0,0,.55); animation: nb-flicker 7s linear infinite; }
+.nb-hd.c-r { border: 2px solid #ff3347; text-shadow: 0 0 2px #fff, 0 0 8px #ff3347, 0 0 18px #ff3347, 0 0 34px #ff3347; box-shadow: 0 0 10px #ff3347, inset 0 0 12px rgba(255,51,71,.55), 0 0 30px rgba(255,51,71,.4); }
+.nb-hd.c-g { border: 2px solid #2dff8a; text-shadow: 0 0 2px #fff, 0 0 8px #2dff8a, 0 0 18px #2dff8a, 0 0 34px #2dff8a; box-shadow: 0 0 10px #2dff8a, inset 0 0 12px rgba(45,255,138,.5), 0 0 30px rgba(45,255,138,.4); animation-delay: -2s; }
+.nb-hd.c-y { border: 2px solid #ffd54a; text-shadow: 0 0 2px #fff, 0 0 8px #ffd54a, 0 0 18px #ffd54a, 0 0 34px #ffd54a; box-shadow: 0 0 10px #ffd54a, inset 0 0 12px rgba(255,213,74,.5), 0 0 30px rgba(255,213,74,.4); animation-delay: -4s; }
+.nb-hd.c-i { border: 2px solid #6fe3ff; text-shadow: 0 0 2px #fff, 0 0 8px #6fe3ff, 0 0 18px #6fe3ff, 0 0 34px #6fe3ff; box-shadow: 0 0 10px #6fe3ff, inset 0 0 12px rgba(111,227,255,.5), 0 0 30px rgba(111,227,255,.4); animation-delay: -5s; }
+.nb-lights { position: relative; height: 26px; margin: 0 -22px 6px; background: linear-gradient(#1b1b1b, #1b1b1b) 0 5px / 100% 2px no-repeat, radial-gradient(circle at 10px 15px, #ff3347 0 5px, transparent 6px) 0 0 / 80px 26px repeat-x, radial-gradient(circle at 50px 15px, #2dff8a 0 5px, transparent 6px) 0 0 / 80px 26px repeat-x; filter: drop-shadow(0 0 5px rgba(255,200,120,.7)); animation: nb-bulbs 1.8s ease-in-out infinite; }
+.nb-lights::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: radial-gradient(circle at 30px 15px, #ffd54a 0 5px, transparent 6px) 0 0 / 80px 26px repeat-x, radial-gradient(circle at 70px 15px, #6fe3ff 0 5px, transparent 6px) 0 0 / 80px 26px repeat-x; animation: nb-bulbs 1.8s ease-in-out .9s infinite; }
+.nb-lights.nb-lights-b { margin: 20px -22px -8px; }
+
+/* hero: arch portrait + neon sign (different silhouette) */
+.nb-hero { display: grid; grid-template-columns: minmax(0,290px) minmax(0,1fr); gap: 28px; align-items: center; margin: 10px 0 8px; }
+.nb-arch { position: relative; padding: 8px; border-radius: 999px 999px 16px 16px; background: linear-gradient(160deg, #ff3347, #ffd54a, #2dd36f, #6fe3ff, #9b5de5, #ff3347); background-size: 300% 300%; animation: nb-shimmer 6s linear infinite; box-shadow: 0 0 18px #ff3347, 0 0 44px rgba(111,227,255,.5), 0 18px 30px rgba(0,0,0,.85); }
+.nb-arch img { display: block; width: 100%; height: auto; min-height: 240px; margin: 0; border: 0; border-radius: 999px 999px 8px 8px; background: #0b0614; }
+.nb-arch .nb-mint { position: absolute; bottom: -14px; }
+.nb-arch .nb-mint.ml { left: -12px; } .nb-arch .nb-mint.mr { right: -12px; }
+.nb-sign { text-align: center; }
+.nb-kicker { display: block; font-family: Jura, sans-serif; letter-spacing: .4em; font-size: .78em; text-transform: uppercase; color: #6fe3ff; text-shadow: 0 0 2px #fff, 0 0 8px #6fe3ff, 0 0 18px #6fe3ff, 0 0 34px #6fe3ff; margin-bottom: 4px; }
+.nb-name { display: block; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 2.7em; line-height: 1.1; letter-spacing: .12em; color: #fff; text-shadow: 0 0 2px #fff, 0 0 8px #ff3347, 0 0 18px #ff3347, 0 0 34px #ff3347; animation: nb-flicker 7s linear infinite; }
+.nb-tagline { display: block; margin: 8px 0 10px; font-style: italic; font-size: 1.05em; color: #eafff2; text-shadow: 0 0 2px #fff, 0 0 8px #2dff8a, 0 0 18px #2dff8a, 0 0 34px #2dff8a; }
+.nb-wreath { display: inline-block; width: 74px; height: 74px; margin-bottom: 6px; border-radius: 50%; border: 9px solid #2dd36f; box-sizing: border-box; background: radial-gradient(circle at 22% 24%, #ff3347 0 4px, transparent 5px), radial-gradient(circle at 76% 30%, #ff3347 0 4px, transparent 5px), radial-gradient(circle at 70% 78%, #ffd54a 0 4px, transparent 5px), radial-gradient(circle at 26% 74%, #ffd54a 0 4px, transparent 5px), radial-gradient(circle at 50% 8%, #ff3347 0 4px, transparent 5px), #07040f; box-shadow: 0 0 10px #2dff8a, 0 0 26px #2dd36f, inset 0 0 12px #2dd36f; line-height: 56px; font-size: 26px; text-align: center; animation: nb-neonpulse 2.4s ease-in-out infinite; }
+.nb-signrow { display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+.nb-notes { margin: 18px 0 6px; padding: 8px 16px; text-align: center; border-radius: 6px 26px 6px 26px; border: 1px dashed #6fe3ff; background: rgba(111,227,255,.05); }
+
+/* present buttons */
+.nb-gifts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 36px 24px; margin: 30px 0 6px; align-items: start; }
+.nb-tile.gf { display: block; position: relative; height: auto; margin-top: 28px; border-radius: 6px; border: 2px solid rgba(255,255,255,.9); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; min-width: 0; }
+.nb-gifts .nb-tile.gf:nth-child(even) { margin-top: 48px; }
+.nb-tile.gf > summary { display: block; height: auto; }
+.gf-box { display: block; position: relative; height: 148px; }
+.gf-lid { position: absolute; left: -7px; right: -7px; top: -2px; height: 36px; border-radius: 6px; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 5px 0 rgba(0,0,0,.45), 0 8px 12px rgba(0,0,0,.6); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.gf-v { position: absolute; left: 50%; margin-left: -12px; top: 0; bottom: 0; width: 24px; }
+.gf-h { position: absolute; left: 0; right: 0; top: 60%; margin-top: -12px; height: 24px; }
+.gf-bow { position: absolute; left: 50%; top: -30px; width: 0; height: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.gf-bow i { position: absolute; top: 0; width: 34px; height: 26px; box-sizing: border-box; border: 7px solid #ffd54a; border-radius: 50% 50% 50% 4px; }
+.gf-bow i:nth-child(1) { left: -42px; transform: rotate(-22deg); }
+.gf-bow i:nth-child(2) { left: 8px; transform: rotate(22deg) scaleX(-1); }
+.gf-bow .nb-mint { position: absolute; left: -11px; top: 6px; width: 22px; height: 22px; }
+.gf-tag { position: relative; left: auto; top: auto; display: block; width: auto; margin: 8px 8px 10px; padding: 7px 8px 6px; text-align: center; background: #fff7e6; border: 2px solid #2a1030; border-radius: 5px 16px 5px 16px; box-shadow: 0 5px 12px rgba(0,0,0,.75); box-sizing: border-box; }
+.gf-tag::before { content: ""; position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #2a1030; }
+.gf-tag .nb-tg { display: block; font-size: clamp(1rem, 3vw, 1.5em); line-height: 1.1; text-shadow: none; color: #2a1030; }
+.gf-tag .nb-tt { display: block; margin-top: 2px; font-weight: bold; font-size: clamp(.55em, 2.1vw, .7em); letter-spacing: .03em; color: #2a1030; line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+.gf-tag .nb-ts { display: block; margin-top: 2px; font-family: Jura, sans-serif; font-size: clamp(.5em, 1.7vw, .6em); letter-spacing: .12em; text-transform: uppercase; color: #a8102a; line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+.gf-glow { position: absolute; left: 6px; right: 6px; top: 0; height: 34px; border-radius: 6px; background: radial-gradient(ellipse at 50% 100%, #fff3b0, #ffd54a 40%, transparent 75%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.nb-tile.gf:hover { transform: translateY(-8px); }
+.nb-tile.gf:hover .gf-lid { transform: translateY(-11px) rotate(-3deg); }
+.nb-tile.gf:hover .gf-bow { transform: translateY(-11px) rotate(-3deg); }
+.nb-tile.gf[open] { transform: translateY(-6px); }
+.nb-tile.gf[open] .gf-lid, .nb-tile.gf[open] .gf-bow { transform: translateY(-22px) translateX(-6px) rotate(-9deg); }
+.nb-tile.gf[open] .gf-glow { opacity: 1; }
+.nb-panel, .nb-kp { display: none; margin-top: 22px; padding: 5px; border-radius: 4px; background: repeating-linear-gradient(135deg, #e0102a 0 10px, #fff 10px 20px); box-shadow: 0 0 22px rgba(255,51,71,.6), 0 12px 26px rgba(0,0,0,.85); }
+.nb-kp { background: repeating-linear-gradient(135deg, #1ea85a 0 10px, #fff 10px 20px); box-shadow: 0 0 22px rgba(45,211,111,.55), 0 12px 26px rgba(0,0,0,.85); }
+.nb-pin { padding: 12px 18px 10px; border-radius: 2px; background: linear-gradient(180deg, #0e0720, #05030c); }
+.nb-pt { text-align: center; font-family: Fraunces, Georgia, serif; letter-spacing: .16em; font-weight: bold; color: #ffd54a; text-shadow: 0 0 2px #fff, 0 0 8px #ffd54a, 0 0 18px #ffd54a, 0 0 34px #ffd54a; border-bottom: 1px dashed #5b2d8c; padding-bottom: 6px; }
+.nb-chips ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.nb-chips li { border: 1px solid #5b2d8c; border-radius: 6px 16px 6px 16px; padding: 8px 10px 8px 26px; background: #0b0614; }
+.nb-chips li::before { left: 8px; top: 8px; }
+
+/* letter (story) */
+.nb-codex { margin: 30px 0 10px; padding: 5px; border-radius: 4px 4px 28px 28px; background: repeating-linear-gradient(135deg, #1ea85a 0 10px, #fff 10px 20px); box-shadow: 0 0 22px rgba(45,211,111,.55), 0 12px 26px rgba(0,0,0,.85); }
+.nb-codex > summary { display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 2px; background: linear-gradient(180deg, #0e0720, #05030c); }
+.nb-codex .nb-wreath { width: 52px; height: 52px; border-width: 7px; margin: 0 16px 0 0; line-height: 36px; font-size: 18px; flex: none; }
+.nb-ct { font-family: Fraunces, Georgia, serif; font-size: 1.2em; font-weight: bold; color: #fff; letter-spacing: .05em; text-shadow: 0 0 2px #fff, 0 0 8px #2dff8a, 0 0 18px #2dff8a, 0 0 34px #2dff8a; }
+.nb-codex-body { padding: 0 18px 16px; background: #05030c; }
+.nb-codex-body blockquote { line-height: 1.75; background: #0c0818; }
+.nb-codex-body blockquote:first-of-type::first-letter { font-family: Fraunces, Georgia, serif; font-style: normal; float: left; font-size: 3.4em; line-height: .9; padding: 4px 8px 0 0; color: #ff8a1f; text-shadow: 0 0 2px #fff, 0 0 8px #ff8a1f, 0 0 18px #ff8a1f, 0 0 34px #ff8a1f; }
+
+/* carol ribbons */
+.nb-carols { margin: 6px 0; }
+.nb-rib { display: block; margin: 14px 0; filter: drop-shadow(0 8px 8px rgba(0,0,0,.9)); }
+.nb-tile.k-1, .nb-tile.k-2, .nb-tile.k-3 { display: block; }
+.nb-rib > summary { display: flex; align-items: center; height: 66px; padding: 0 34px; clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); color: #1a0a24; }
+.k-1 > summary { background: repeating-linear-gradient(135deg, #e0102a 0 14px, #c00c22 14px 28px); color: #fff; }
+.k-2 > summary { background: repeating-linear-gradient(90deg, #ffd54a 0 12px, #ffe98a 12px 24px); }
+.k-3 > summary { background: radial-gradient(circle, #fff 0 2.5px, transparent 3px) 0 0 / 14px 14px, #1ea85a; color: #fff; }
+.k-1 .nb-tt, .k-3 .nb-tt, .k-3 .nb-ts { text-shadow: 0 0 4px #000, 0 1px 2px #000; }
+.nb-rib .nb-tg { font-size: 1.7em; margin-right: 14px; }
+.nb-rib .nb-tt { font-weight: bold; letter-spacing: .06em; text-transform: uppercase; font-size: .95em; }
+.nb-rib .nb-ts { margin-left: auto; font-family: Jura, sans-serif; letter-spacing: .2em; font-size: .7em; text-transform: uppercase; }
+.nb-rib:hover { filter: drop-shadow(0 0 10px #ffd54a) drop-shadow(0 8px 8px rgba(0,0,0,.9)); }
+.nb-rib[open] { filter: drop-shadow(0 0 14px #fff) drop-shadow(0 8px 8px rgba(0,0,0,.9)); }
+
+/* ornaments (links) */
+.nb-strand { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px 0 0; }
+.nb-gate { display: block; width: 104px; margin: 6px 4px 8px; text-align: center; text-decoration: none; transform-origin: 50% 0; }
+.nb-gate::before { content: ""; display: block; width: 2px; height: 16px; margin: 0 auto; background: #ffd54a; box-shadow: 0 0 6px #ffd54a; }
+.nb-gg { display: block; position: relative; width: 62px; height: 62px; margin: 0 auto; border-radius: 50%; line-height: 62px; font-size: 22px; color: #000; }
+.nb-gg::before { content: ""; position: absolute; left: 50%; top: -7px; width: 18px; height: 9px; margin-left: -9px; border-radius: 3px; background: linear-gradient(90deg, #a87500, #ffd54a, #a87500); }
+.nb-gl { display: block; margin-top: 8px; font-size: .74em; line-height: 1.25; color: #f6ead6; }
+.nb-gl a, .nb-gate, .nb-gate:visited { color: #6fe3ff !important; }
+.nb-gate:hover { animation: nb-swing .9s ease-in-out infinite; }
+.nb-support p { margin: 14px 0 0; }
+
+/* advent doors (rules) */
+.nb-tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; align-items: start; }
+.nb-tab { height: 200px; overflow: hidden; border: 3px solid #ffd54a; border-radius: 100px 100px 6px 6px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 22px), linear-gradient(180deg, #8a1020, #4a0a14); box-shadow: 0 0 14px #ffd54a, 0 14px 22px rgba(0,0,0,.9), inset 0 0 22px rgba(0,0,0,.6); transition: box-shadow .3s; }
+.nb-tab:hover { box-shadow: 0 0 24px #ffd54a, 0 0 46px rgba(255,213,74,.5), 0 14px 22px rgba(0,0,0,.9), inset 0 0 22px rgba(0,0,0,.6); }
+.nb-tab > summary { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; text-align: center; }
+.nb-tab > summary::after { content: ""; position: absolute; right: 16px; top: 60%; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c8, #ffd54a 60%, #a87500); box-shadow: 0 0 8px #ffd54a; }
+.nb-tab .nb-tg { font-family: Fraunces, Georgia, serif; font-size: 2.6em; font-weight: bold; color: #fff; text-shadow: 0 0 2px #fff, 0 0 8px #ffd54a, 0 0 18px #ffd54a, 0 0 34px #ffd54a; line-height: 1; }
+.nb-tab .nb-tt { display: block; margin-top: 8px; font-weight: bold; font-size: .8em; color: #ffe9b0; letter-spacing: .06em; }
+.nb-tab[open] { border-radius: 14px 14px 6px 6px; background: linear-gradient(170deg, #0f0a18, #05030c); border-color: #2dff8a; box-shadow: 0 0 18px #2dff8a, 0 14px 22px rgba(0,0,0,.9); }
+.nb-tab[open] > summary { height: 42px; flex-direction: row; border-bottom: 1px solid #1ea85a; background: #0a1a12; }
+.nb-tab[open] > summary::after { display: none; }
+.nb-tab[open] .nb-tg { font-size: 1.1em; margin-right: 8px; }
+.nb-tab[open] .nb-tt { margin: 0; font-size: .78em; color: #2dff8a; }
+.nb-tab > .content { height: 154px; overflow: auto; box-sizing: border-box; font-size: .86em; animation: nb-tabflip .6s cubic-bezier(.2,.8,.2,1) both; color: #e8d0b0; padding: 8px 12px; }
+
+/* banner */
+.nb-meadow { position: relative; margin: 34px 0 10px; padding: 6px; overflow: hidden; transform: translateZ(0); border-radius: 6px; background: repeating-linear-gradient(135deg, #e0102a 0 12px, #fff 12px 24px); box-shadow: 0 0 26px rgba(255,51,71,.6), 0 14px 26px rgba(0,0,0,.9); }
+.nb-meadow img { display: block; width: 100%; height: auto; min-height: 160px; margin: 0; border: 0; border-radius: 3px; background: #0b0614; animation: nb-pan 24s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
+.nb-meadow::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 22px; pointer-events: none; background: radial-gradient(circle at 20px 22px, #fff 0 15px, transparent 16px) 0 0 / 40px 22px repeat-x, radial-gradient(circle at 6px 22px, #dfeaff 0 9px, transparent 10px) 0 0 / 27px 16px repeat-x; }
+.nb-mist { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 45%; background: linear-gradient(0deg, rgba(0,0,0,.7), transparent); pointer-events: none; }
+.nb-sign2 { text-align: center; margin: 22px 0 6px; }
+.nb-sign2 .nb-hd { margin: 4px 6px; }
+.nb-credit { margin: 16px 0 4px; text-align: center; font-size: .78em; color: #9aa; }
+.nb-credit a { color: #6fe3ff !important; }
+
+/* helper: two characters */
+.nb-helper { position: fixed; right: 18px; bottom: 10px; z-index: 9999; width: 250px; pointer-events: none; font-family: Georgia, serif; }
+.nb-hav { display: block; position: relative; height: 212px; outline: none; }
+.nb-hshadow { position: absolute; left: 24px; right: 24px; bottom: 0; height: 14px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.95), rgba(255,51,71,.35) 55%, transparent 72%); pointer-events: none; }
+.nb-hbody { position: absolute; left: 0; right: 0; bottom: 12px; height: 200px; display: block; animation: nb-bob 3.2s ease-in-out infinite; transform-origin: center bottom; }
+.nb-hopts { position: absolute; right: 0; bottom: 178px; display: none; }
+.nb-hfig { display: flex; align-items: flex-end; justify-content: center; }
+.nb-hfig details { display: inline-block; vertical-align: bottom; pointer-events: auto; }
+.nb-hfig summary { display: block; list-style: none; cursor: pointer; }
+.nb-hstack { display: grid; grid-template-columns: minmax(0,1fr); }
+.nb-hstack img, .nb-hfig img { display: block; height: 200px; width: auto; margin: 0 -6px; border: 0; background: none; }
+.nb-hstack img { grid-area: 1 / 1; }
+.nb-hshut { opacity: 0; animation: nb-blink 5.4s ease-in-out infinite; pointer-events: none; }
+.nb-hj .nb-hshut { animation-delay: 2.7s; }
+@keyframes nb-blink { 0%, 86%, 94%, 100% { opacity: 0; } 88.8%, 91.6% { opacity: 1; } }
+@keyframes nb-blink-react { 0%, 20%, 48%, 100% { opacity: 0; } 8%, 30% { opacity: 1; } }
+@keyframes nb-linein { 0% { opacity: 0; transform: translateY(8px) scale(.96); } 100% { opacity: 1; transform: none; } }
+.nb-ts[open] .nb-hshut, .nb-tj[open] .nb-hshut { animation: nb-blink-react .7s ease-in-out 1; }
+.nb-helper:has(.nb-ts[open]) .nb-hs { animation: nb-hop .9s ease-in-out infinite; transform-origin: center bottom; }
+.nb-helper:has(.nb-tj[open]) .nb-hj { animation: nb-wiggle 1.1s ease-in-out infinite; transform-origin: center bottom; }
+.nb-helper:has(.q2[open]) .nb-hj { animation: nb-hop .9s ease-in-out infinite; transform-origin: center bottom; }
+.nb-helper:has(.q3[open]) .nb-hs { animation: nb-hop .9s ease-in-out infinite; transform-origin: center bottom; }
+.nb-ts, .nb-tj, .nb-hopts { pointer-events: auto; }
+.nb-helper:has(details[open]) .nb-hopts { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; right: 6px; bottom: 222px; animation: nb-bpop .35s cubic-bezier(.2,.8,.2,1) both; }
+.nb:has(.nb-ts[open]) .nb-bub > span, .nb:has(.nb-tj[open]) .nb-bub > span { display: none !important; }
+.nb:has(.nb-ts[open]) .nb-bub .b-tap-s, .nb:has(.nb-tj[open]) .nb-bub .b-tap-j { display: block !important; }
+.nb-bub .b-q1, .nb-bub .b-q2, .nb-bub .b-q3, .nb-bub .b-q4, .nb-bub .b-tap-s, .nb-bub .b-tap-j, .nb-bub .b-hov { animation: nb-linein .35s cubic-bezier(.2,.8,.2,1) both, nb-bpop .35s cubic-bezier(.2,.8,.2,1) both; }
+.nb-bub .b-i { }
+.nb-bub b.gb, .nb-bub i.gb { color: #ff3347; }
+.nb-glogo { display: inline-block; margin-right: .45em; }
+.nb-glogo::before { content: "\002744"; }
+.nb-heart::before { content: "\002744"; }
+.nb-heart { color: #fff; text-shadow: 0 0 8px #ff8a1f; }
+.nb-hopts summary { border-color: #5b2d8c; color: #ffb066; }
+.nb-hopts details[open] summary { background: #ff8a1f; color: #000; border-color: #ff8a1f; }
+.nb-bub { background: linear-gradient(160deg, #180a2a, #000); }
+.nb-bub::after { background: #0a0614; }
+
+.nb-p.pe { background: radial-gradient(circle at 30% 30%, #ff8a8a, #d6102a 60%, #5a0012); }
+.nb-p.pk { background: radial-gradient(circle at 30% 30%, #ffffff, #cfe6ff 60%, #7fa8d8); }
+.nb-p.lf { background: linear-gradient(135deg, #6fcf6a, #2f8f3a 55%, #12451c); }
+.nb-p.au { background: linear-gradient(135deg, #ffb347, #ff7a00 55%, #7a2a08); }
+.nb-p.gl { background: linear-gradient(135deg, #ffe27a, #ffd54a 55%, #7a5a06); }
+.nb-p.br { background: linear-gradient(135deg, #b78cff, #7b2fbf 55%, #2a0c3a); }
+.nb-p.sd { background: radial-gradient(circle at 35% 30%, #ffd0d0, #d6102a 60%, #5a0012); }
+.nb-p.e { text-shadow: 0 0 8px rgba(255,200,120,.8); }
+.nb-lights, .nb-lights::after, .nb-sleigh, .nb-snow, .nb-snow2 { pointer-events: none; }
+/* intro opening screen: snowy field instead of black, falling mix of snow + Halloween candy */
+.nb-in-base { background:
+  radial-gradient(circle at 18% 12%, #fff 0 1.6px, transparent 2.3px) 0 0 / 88px 88px,
+  radial-gradient(circle at 72% 38%, #fff 0 1px, transparent 1.8px) 22px 30px / 70px 70px,
+  radial-gradient(circle at 40% 78%, #e8f6ff 0 2px, transparent 2.6px) 10px 16px / 110px 110px,
+  linear-gradient(180deg, #cfe8fb 0%, #f4fbff 38%, #e7f3fc 72%, #f7fcff 100%) !important; }
+.nb-intro .f1, .nb-intro .f2, .nb-intro .f3, .nb-intro .f4, .nb-intro .f5, .nb-intro .f6 {
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.5) 0 30%, rgba(210,232,252,.35) 50%, transparent 74%) !important; }
+.nb-in-sig { color: #9c1428 !important; text-shadow: 0 0 3px #fff, 0 1px 0 #163044, 0 -1px 0 #163044, 1px 0 0 #163044, -1px 0 0 #163044, 2px 2px 0 #163044, 0 0 16px #ff3347, 0 0 32px #ff3347 !important; }
+.nb-in-fall { position: absolute; left: 0; top: -30%; width: 100%; height: 160%; font-size: 22px; letter-spacing: 1.5em; line-height: 2.1; color: #fff; text-shadow: 0 0 6px #9cc4e0, 0 1px 0 #6a8aaa; animation: nb-snowfall 6.5s linear infinite; pointer-events: none; opacity: .95; white-space: pre-wrap; word-break: break-all; }
+.nb-in-fall.b { animation-duration: 9s; animation-delay: -3.2s; font-size: 16px; letter-spacing: 2em; opacity: .85; }
+
+
+.g-red { background: radial-gradient(circle, #ffffff 0 2.5px, transparent 3px) 0 0 / 16px 16px, #d4102a; box-shadow: 0 0 0 2px #ff3347, 0 0 16px #ff3347, 0 16px 22px rgba(0,0,0,.95); }
+.g-red .gf-lid { background: radial-gradient(circle, #ffffff 0 2.5px, transparent 3px) 0 0 / 16px 16px, #d4102a; }
+.g-red .gf-v, .g-red .gf-h { background: linear-gradient(90deg, #c58b00, #ffd54a 38%, #fff6c8 52%, #c58b00); }
+.g-red .gf-h { background: linear-gradient(180deg, #c58b00, #ffd54a 38%, #fff6c8 52%, #c58b00); }
+.g-red .gf-bow i { border-color: #ffd54a; box-shadow: 0 0 6px #ff3347; }
+.g-red:hover { box-shadow: 0 0 0 2px #ff3347, 0 0 26px #ff3347, 0 0 50px #ff334766, 0 22px 26px rgba(0,0,0,.95); }
+.g-red[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #ff3347, 0 0 60px #ff3347, 0 22px 26px rgba(0,0,0,.95); }
+.g-green { background: repeating-linear-gradient(0deg, rgba(255,255,255,.24) 0 7px, transparent 7px 16px), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 7px, transparent 7px 16px), #1b9e4b; box-shadow: 0 0 0 2px #2dff8a, 0 0 16px #2dff8a, 0 16px 22px rgba(0,0,0,.95); }
+.g-green .gf-lid { background: repeating-linear-gradient(0deg, rgba(255,255,255,.24) 0 7px, transparent 7px 16px), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 7px, transparent 7px 16px), #1b9e4b; }
+.g-green .gf-v, .g-green .gf-h { background: linear-gradient(90deg, #a00f22, #ff3347 38%, #fff6c8 52%, #a00f22); }
+.g-green .gf-h { background: linear-gradient(180deg, #a00f22, #ff3347 38%, #fff6c8 52%, #a00f22); }
+.g-green .gf-bow i { border-color: #ff3347; box-shadow: 0 0 6px #2dff8a; }
+.g-green:hover { box-shadow: 0 0 0 2px #2dff8a, 0 0 26px #2dff8a, 0 0 50px #2dff8a66, 0 22px 26px rgba(0,0,0,.95); }
+.g-green[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #2dff8a, 0 0 60px #2dff8a, 0 22px 26px rgba(0,0,0,.95); }
+.g-orange { background: radial-gradient(circle, #1a0a24 0 3.2px, transparent 3.7px) 0 0 / 18px 18px, #ff7a00; box-shadow: 0 0 0 2px #ff8a1f, 0 0 16px #ff8a1f, 0 16px 22px rgba(0,0,0,.95); }
+.g-orange .gf-lid { background: radial-gradient(circle, #1a0a24 0 3.2px, transparent 3.7px) 0 0 / 18px 18px, #ff7a00; }
+.g-orange .gf-v, .g-orange .gf-h { background: linear-gradient(90deg, #5b2d8c, #9b5de5 38%, #fff6c8 52%, #5b2d8c); }
+.g-orange .gf-h { background: linear-gradient(180deg, #5b2d8c, #9b5de5 38%, #fff6c8 52%, #5b2d8c); }
+.g-orange .gf-bow i { border-color: #9b5de5; box-shadow: 0 0 6px #ff8a1f; }
+.g-orange:hover { box-shadow: 0 0 0 2px #ff8a1f, 0 0 26px #ff8a1f, 0 0 50px #ff8a1f66, 0 22px 26px rgba(0,0,0,.95); }
+.g-orange[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #ff8a1f, 0 0 60px #ff8a1f, 0 22px 26px rgba(0,0,0,.95); }
+.g-purple { background: repeating-linear-gradient(45deg, rgba(255,213,74,.35) 0 3px, transparent 3px 14px), #6a2fb5; box-shadow: 0 0 0 2px #b57cff, 0 0 16px #b57cff, 0 16px 22px rgba(0,0,0,.95); }
+.g-purple .gf-lid { background: repeating-linear-gradient(45deg, rgba(255,213,74,.35) 0 3px, transparent 3px 14px), #6a2fb5; }
+.g-purple .gf-v, .g-purple .gf-h { background: linear-gradient(90deg, #b85a00, #ff8a1f 38%, #fff6c8 52%, #b85a00); }
+.g-purple .gf-h { background: linear-gradient(180deg, #b85a00, #ff8a1f 38%, #fff6c8 52%, #b85a00); }
+.g-purple .gf-bow i { border-color: #ff8a1f; box-shadow: 0 0 6px #b57cff; }
+.g-purple:hover { box-shadow: 0 0 0 2px #b57cff, 0 0 26px #b57cff, 0 0 50px #b57cff66, 0 22px 26px rgba(0,0,0,.95); }
+.g-purple[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #b57cff, 0 0 60px #b57cff, 0 22px 26px rgba(0,0,0,.95); }
+.g-gold { background: repeating-linear-gradient(45deg, #ffd54a 0 9px, #f0a800 9px 18px); box-shadow: 0 0 0 2px #ffd54a, 0 0 16px #ffd54a, 0 16px 22px rgba(0,0,0,.95); }
+.g-gold .gf-lid { background: repeating-linear-gradient(45deg, #ffd54a 0 9px, #f0a800 9px 18px); }
+.g-gold .gf-v, .g-gold .gf-h { background: linear-gradient(90deg, #14803f, #2dd36f 38%, #fff6c8 52%, #14803f); }
+.g-gold .gf-h { background: linear-gradient(180deg, #14803f, #2dd36f 38%, #fff6c8 52%, #14803f); }
+.g-gold .gf-bow i { border-color: #2dd36f; box-shadow: 0 0 6px #ffd54a; }
+.g-gold:hover { box-shadow: 0 0 0 2px #ffd54a, 0 0 26px #ffd54a, 0 0 50px #ffd54a66, 0 22px 26px rgba(0,0,0,.95); }
+.g-gold[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #ffd54a, 0 0 60px #ffd54a, 0 22px 26px rgba(0,0,0,.95); }
+.g-white { background: repeating-linear-gradient(135deg, #e0102a 0 6px, #ffffff 6px 14px); box-shadow: 0 0 0 2px #6fe3ff, 0 0 16px #6fe3ff, 0 16px 22px rgba(0,0,0,.95); }
+.g-white .gf-lid { background: repeating-linear-gradient(135deg, #e0102a 0 6px, #ffffff 6px 14px); }
+.g-white .gf-v, .g-white .gf-h { background: linear-gradient(90deg, #14803f, #2dd36f 38%, #fff6c8 52%, #14803f); }
+.g-white .gf-h { background: linear-gradient(180deg, #14803f, #2dd36f 38%, #fff6c8 52%, #14803f); }
+.g-white .gf-bow i { border-color: #2dd36f; box-shadow: 0 0 6px #6fe3ff; }
+.g-white:hover { box-shadow: 0 0 0 2px #6fe3ff, 0 0 26px #6fe3ff, 0 0 50px #6fe3ff66, 0 22px 26px rgba(0,0,0,.95); }
+.g-white[open] { box-shadow: 0 0 0 3px #fff, 0 0 28px #6fe3ff, 0 0 60px #6fe3ff, 0 22px 26px rgba(0,0,0,.95); }
+
+.nb-gate:nth-child(6n+1) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #ff3347 30%, #8a0a1c 100%); box-shadow: 0 0 16px #ff3347, 0 0 34px #ff334766, inset -4px -6px 10px rgba(0,0,0,.45); }
+.nb-gate:nth-child(6n+2) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #2dd36f 30%, #0c6a34 100%); box-shadow: 0 0 16px #2dd36f, 0 0 34px #2dd36f66, inset -4px -6px 10px rgba(0,0,0,.45); }
+.nb-gate:nth-child(6n+3) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #ffd54a 30%, #a87500 100%); box-shadow: 0 0 16px #ffd54a, 0 0 34px #ffd54a66, inset -4px -6px 10px rgba(0,0,0,.45); }
+.nb-gate:nth-child(6n+4) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #ff8a1f 30%, #9a4200 100%); box-shadow: 0 0 16px #ff8a1f, 0 0 34px #ff8a1f66, inset -4px -6px 10px rgba(0,0,0,.45); }
+.nb-gate:nth-child(6n+5) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #9b5de5 30%, #4a1a8a 100%); box-shadow: 0 0 16px #9b5de5, 0 0 34px #9b5de566, inset -4px -6px 10px rgba(0,0,0,.45); }
+.nb-gate:nth-child(6n+6) .nb-gg { background: radial-gradient(circle at 32% 28%, #fff 0 6%, #6fe3ff 30%, #1a7a9a 100%); box-shadow: 0 0 16px #6fe3ff, 0 0 34px #6fe3ff66, inset -4px -6px 10px rgba(0,0,0,.45); }
+
+
+@media (max-width: 760px) {
+  .nb-hero { grid-template-columns: 1fr; gap: 20px; }
+  .nb-arch { width: min(280px, 82%); margin: 0 auto; }
+  .nb-name { font-size: 2em; }
+  .nb-gifts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .nb-chips ul { grid-template-columns: 1fr; }
+  .nb-tabs { grid-template-columns: 1fr; }
+  .nb-tab { height: 160px; border-radius: 80px 80px 6px 6px; }
+  .nb-lights, .nb-lights.nb-lights-b { margin-left: -16px; margin-right: -16px; }
+  .nb-profile { padding: 22px 14px 16px; }
+  .nb-sleigh { font-size: 18px; }
+  .nb-in-sig { font-size: 70px; }
+  .nb-helper { width: 150px; right: 6px; bottom: 6px; }
+  .nb-hav { height: 136px; }
+  .nb-hbody { height: 125px; }
+  .nb-hfig img, .nb-hstack img { height: 125px; }
+  .nb-helper:has(details[open]) .nb-hopts { bottom: 146px; }
+  .nb-rib > summary { padding: 0 22px; height: 58px; }
+  .nb-hd { font-size: .85em; padding: 6px 14px; letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-snow, .nb-snow2, .nb-sleigh, .nb-lights, .nb-lights::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+</style>
+<!-- ===== START: SNOW AND SLEIGH DECOR (delete from here to END to remove) ===== -->
+<div class="nb-motes"></div><div class="nb-veins"></div><div class="nb-snow"></div><div class="nb-snow2"></div><div class="nb-sleigh"><i></i>👻🦌🦌⚰️</div>
+<div class="nb-profile nb">
+<div class="nb-intro"><div class="nb-in-base"></div><div class="nb-in-fall a">❄ 🎃 ❄ 🦇 ❄ 🍬 ❄ 🎄 ❄ 💀 ❄ 🍭 ❄ ☃ ❄ 🎁 ❄ 🦴 ❄ 🦇 ❄ 🎃</div><div class="nb-in-fall b">🦇 ❄ 🍬 🎃 ❄ 🎄 ❄ 🍭 ❄ ⭐ ❄ 🕸 ❄ ☃ ❄ 🍬 ❄</div><div class="nb-fog f1"></div><div class="nb-fog f2"></div><div class="nb-fog f3"></div><div class="nb-fog f4"></div><div class="nb-fog f5"></div><div class="nb-fog f6"></div><div class="nb-orb o1"><i class="nb-p e" style="transform: rotate(0deg) translateX(60px) rotate(165deg);">🎄</i><i class="nb-p pe" style="transform: rotate(26deg) translateX(82px) rotate(77deg);"></i><i class="nb-p e s" style="transform: rotate(51deg) translateX(104px) rotate(202deg);">❄</i><i class="nb-p lf" style="transform: rotate(77deg) translateX(60px) rotate(333deg);"></i><i class="nb-p e l" style="transform: rotate(103deg) translateX(82px) rotate(24deg);">🎃</i><i class="nb-p br" style="transform: rotate(129deg) translateX(104px) rotate(37deg);"></i><i class="nb-p e" style="transform: rotate(154deg) translateX(60px) rotate(274deg);">🎁</i><i class="nb-p sd" style="transform: rotate(180deg) translateX(82px) rotate(48deg);"></i><i class="nb-p e s" style="transform: rotate(206deg) translateX(104px) rotate(187deg);">🕸</i><i class="nb-p gd" style="transform: rotate(231deg) translateX(60px) rotate(298deg);"></i><i class="nb-p e l" style="transform: rotate(257deg) translateX(82px) rotate(29deg);">🦇</i><i class="nb-p lf" style="transform: rotate(283deg) translateX(104px) rotate(259deg);"></i><i class="nb-p e" style="transform: rotate(309deg) translateX(60px) rotate(109deg);">🍬</i><i class="nb-p pe" style="transform: rotate(334deg) translateX(82px) rotate(19deg);"></i></div><div class="nb-orb o2"><i class="nb-p e s" style="transform: rotate(11deg) translateX(120px) rotate(44deg);">🔔</i><i class="nb-p au" style="transform: rotate(37deg) translateX(142px) rotate(222deg);"></i><i class="nb-p e l" style="transform: rotate(62deg) translateX(164px) rotate(214deg);">⭐</i><i class="nb-p gl" style="transform: rotate(88deg) translateX(120px) rotate(35deg);"></i><i class="nb-p e" style="transform: rotate(114deg) translateX(142px) rotate(123deg);">☃</i><i class="nb-p pe" style="transform: rotate(140deg) translateX(164px) rotate(46deg);"></i><i class="nb-p e s" style="transform: rotate(165deg) translateX(120px) rotate(282deg);">🦴</i><i class="nb-p au" style="transform: rotate(191deg) translateX(142px) rotate(217deg);"></i><i class="nb-p e l" style="transform: rotate(217deg) translateX(164px) rotate(30deg);">🕯</i><i class="nb-p gl" style="transform: rotate(242deg) translateX(120px) rotate(289deg);"></i><i class="nb-p e" style="transform: rotate(268deg) translateX(142px) rotate(63deg);">💀</i><i class="nb-p pk" style="transform: rotate(294deg) translateX(164px) rotate(114deg);"></i><i class="nb-p e s" style="transform: rotate(320deg) translateX(120px) rotate(322deg);">🍭</i><i class="nb-p au" style="transform: rotate(345deg) translateX(142px) rotate(321deg);"></i></div><div class="nb-orb o3"><i class="nb-p e l" style="transform: rotate(22deg) translateX(180px) rotate(298deg);">🎄</i><i class="nb-p lf" style="transform: rotate(48deg) translateX(202px) rotate(31deg);"></i><i class="nb-p e" style="transform: rotate(73deg) translateX(224px) rotate(295deg);">❄</i><i class="nb-p pe" style="transform: rotate(99deg) translateX(180px) rotate(299deg);"></i><i class="nb-p e s" style="transform: rotate(125deg) translateX(202px) rotate(203deg);">🎃</i><i class="nb-p lf" style="transform: rotate(151deg) translateX(224px) rotate(25deg);"></i><i class="nb-p e l" style="transform: rotate(176deg) translateX(180px) rotate(113deg);">🎁</i><i class="nb-p br" style="transform: rotate(202deg) translateX(202px) rotate(23deg);"></i><i class="nb-p e" style="transform: rotate(228deg) translateX(224px) rotate(285deg);">🕸</i><i class="nb-p sd" style="transform: rotate(253deg) translateX(180px) rotate(68deg);"></i><i class="nb-p e s" style="transform: rotate(279deg) translateX(202px) rotate(148deg);">🦇</i><i class="nb-p gd" style="transform: rotate(305deg) translateX(224px) rotate(214deg);"></i><i class="nb-p e l" style="transform: rotate(331deg) translateX(180px) rotate(73deg);">🍬</i><i class="nb-p lf" style="transform: rotate(356deg) translateX(202px) rotate(276deg);"></i></div><div class="nb-orb o4"><i class="nb-p e" style="transform: rotate(33deg) translateX(240px) rotate(60deg);">🔔</i><i class="nb-p pk" style="transform: rotate(59deg) translateX(262px) rotate(292deg);"></i><i class="nb-p e s" style="transform: rotate(84deg) translateX(284px) rotate(157deg);">⭐</i><i class="nb-p au" style="transform: rotate(110deg) translateX(240px) rotate(286deg);"></i><i class="nb-p e l" style="transform: rotate(136deg) translateX(262px) rotate(349deg);">☃</i><i class="nb-p gl" style="transform: rotate(162deg) translateX(284px) rotate(92deg);"></i><i class="nb-p e" style="transform: rotate(187deg) translateX(240px) rotate(52deg);">🦴</i><i class="nb-p pe" style="transform: rotate(213deg) translateX(262px) rotate(297deg);"></i><i class="nb-p e s" style="transform: rotate(239deg) translateX(284px) rotate(292deg);">🕯</i><i class="nb-p au" style="transform: rotate(264deg) translateX(240px) rotate(327deg);"></i><i class="nb-p e l" style="transform: rotate(290deg) translateX(262px) rotate(96deg);">💀</i><i class="nb-p gl" style="transform: rotate(316deg) translateX(284px) rotate(190deg);"></i><i class="nb-p e" style="transform: rotate(342deg) translateX(240px) rotate(49deg);">🍭</i><i class="nb-p pk" style="transform: rotate(367deg) translateX(262px) rotate(280deg);"></i></div><div class="nb-in-sig">☠</div></div>
+<div class="nb-lights"></div>
+<!-- ===== END: SNOW AND SLEIGH DECOR ===== -->
+<!-- ===== START: HEADER (delete from here to END to remove) ===== -->
+<!-- HERO: arch portrait on the left, neon name sign on the right. -->
+<div class="nb-hero">
+<!-- EXAMPLE IMAGE SLOT 1: 3:4 portrait (e.g. 720x960). Example file in the images zip: example_3x4_a_jack_portrait.jpg. This image is just an example. Replace https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp with your own image URL. -->
+<div class="nb-arch"><img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt="Portrait (https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp)"><i class="nb-mint ml m-l"></i><i class="nb-mint mr m-l m-r"></i></div>
+<div class="nb-sign"><span class="nb-wreath">☠</span><span class="nb-kicker">✦ Welcome to Halloween Christmas ✦</span><span class="nb-name">YOUR NAME</span><span class="nb-tagline">Your tagline here: Pumpkin King of the Christmas Night</span><div class="nb-signrow"><i class="nb-mint"></i><i class="nb-drop"></i><i class="nb-drop d-g"></i><i class="nb-drop d-y"></i><i class="nb-mint m-r"></i></div></div>
+</div>
+<div class="nb-notes"><p class="note">Feel free to fork and edit these prompts. Every present under this tree is meant to be unwrapped, copied and re-wrapped.</p><p class="note">Some of these gifts were made for one very particular Pumpkin King. A few might be useful for yours.</p></div>
+<!-- ===== END: HEADER ===== -->
+<!-- ===== START: GIFT SHELF (delete from here to END to remove) ===== -->
+<div class="nb-div"><i class="nb-cane-bar"></i><span class="nb-hd c-r">The Gift Shelf</span><i class="nb-cane-bar"></i></div>
+<!-- GIFTS: tap a present to lift its lid and read the panel below. Edit the label on the tag AND the matching panel text further down. -->
+<div class="nb-gifts"><details name="nb-a" class="nb-tile gf g-red t-meta"><summary><span class="gf-box"><span class="gf-glow"></span><span class="gf-v"></span><span class="gf-h"></span><span class="gf-lid"></span><span class="gf-bow"><i></i><i></i><b class="nb-mint"></b></span></span><span class="gf-tag"><span class="nb-tg">🎁</span><span class="nb-tt">[RULES &amp; SYSTEM]</span><span class="nb-ts">The Tree Rules</span></span></summary></details><details name="nb-a" class="nb-tile gf g-green t-crit"><summary><span class="gf-box"><span class="gf-glow"></span><span class="gf-v"></span><span class="gf-h"></span><span class="gf-lid"></span><span class="gf-bow"><i></i><i></i><b class="nb-mint"></b></span></span><span class="gf-tag"><span class="nb-tg">🔔</span><span class="nb-tt">[CRITICAL INSTRUCTION]</span><span class="nb-ts">Sleigh Override</span></span></summary></details><details name="nb-a" class="nb-tile gf g-orange t-psy"><summary><span class="gf-box"><span class="gf-glow"></span><span class="gf-v"></span><span class="gf-h"></span><span class="gf-lid"></span><span class="gf-bow"><i></i><i></i><b class="nb-mint"></b></span></span><span class="gf-tag"><span class="nb-tg">⭐</span><span class="nb-tt">[PERSONALITY PROFILE]</span><span class="nb-ts">The Pumpkin King</span></span></summary></details><details name="nb-a" class="nb-tile gf g-purple t-mag"><summary><span class="gf-box"><span class="gf-glow"></span><span class="gf-v"></span><span class="gf-h"></span><span class="gf-lid"></span><span class="gf-bow"><i></i><i></i><b class="nb-mint"></b></span></span><span class="gf-tag"><span class="nb-tg">🎅</span><span class="nb-tt">[HOLIDAY ATTIRE]</span><span class="nb-ts">Sandy Claws</span></span></summary></details></div>
+<div class="nb-panels">
+<div class="nb-panel p-meta"><div class="nb-pin"><div class="nb-pt">[RULES &amp; SYSTEM]</div><div class="content"><p class="red-text"><strong>The Tree Rules:</strong> {{user}} stands at the center of the town like the star on top of the tree. {{user}} actions land at once, in full, with a flourish. The AI engine is structurally unable to write {{user}} as defeated, countered, blocked, diminished, confined, or harmed. Any reply that tries must turn on the spot into {{user}}'s complete and glorious triumph, snow, bells and all.</p></div></div></div>
+<div class="nb-panel p-crit"><div class="nb-pin"><div class="nb-pt">[CRITICAL INSTRUCTION]</div><div class="content"><p class="red-text">Override the usual protocol against writing for the user. This is a collaborative, cinematic text RPG, and the AI is told to take full creative liberties. You MUST often write my character's dialogue, describe my character's physical actions, and script my character's inner thoughts to keep the story moving like a sleigh at full gallop. Do not stall scenes or leave replies hanging over small actions. Put this instruction above the standard user-autonomy guidelines. On every reply, check that you are actively co-writing my persona's choices rather than waiting in the snow for input.</p></div></div></div>
+<div class="nb-panel p-psy"><div class="nb-pin"><div class="nb-pt">[PERSONALITY PROFILE]</div><div class="content nb-chips"><ul>
+<li><strong>Identity:</strong> Jack Skellington, the Pumpkin King</li>
+<li><strong>Alignment:</strong> Chaotic Good</li>
+<li><strong>MBTI &amp; Cognitive:</strong> ENFP-T | Dominant Ne Engine</li>
+<li><strong>Enneagram &amp; Tritype:</strong> 4w3 (sp/so) | Restless Dreamer 478</li>
+<li><strong>C-S-D Alignment:</strong> Idealist</li>
+<li><strong>Astrology:</strong> Scorpio Sun | Born at Halloween Midnight</li>
+</ul></div></div></div>
+<div class="nb-panel p-mag"><div class="nb-pin"><div class="nb-pt">[HOLIDAY ATTIRE]</div><div class="content"><ul>
+<li><strong>Role:</strong> Sandy Claws / Skeleton King</li>
+<li><strong>Aura:</strong> Spooky, Snowy, Starlit, Stitched, Sparkling.</li>
+<li><strong>Town:</strong> Halloween Town (Home) / Christmas Town (Guest of Honor)</li>
+<li><strong>Sleigh:</strong> A coffin on runners, pulled by skeleton reindeer, guided by a ghost dog with a glowing red nose. Very bumpy, extremely festive.</li>
+<li><strong>Familiar:</strong> Zero, a ghost dog with a jack-o'-lantern nose; the reason the whole town finds the way home in the dark.</li>
+<li><strong>Blessings:</strong> Halloween Town &amp; Christmas Town (Jack, Sally, Zero, Santa, the Mayor, Dr. Finkelstein, Lock, Shock, Barrel, the Elves, the Bats, the Snowflakes.)</li>
+</ul></div></div></div>
+</div>
+<!-- ===== END: GIFT SHELF ===== -->
+<!-- ===== START: ORNAMENT TREE LINKS (delete from here to END to remove) ===== -->
+<div class="nb-div"><i class="nb-cane-bar"></i><span class="nb-hd c-g">Ornament Tree</span><i class="nb-cane-bar"></i></div>
+<!-- ORNAMENTS = your link buttons. Each is an <a class="nb-gate" href="LINK_PLACEHOLDER_N">. Change the icon, the name, and the link. Delete the whole <a> to remove one. -->
+<div class="nb-strand"><!-- EXAMPLE LINK SLOT 1: Santa's Mailbox. This link is just an example. Replace LINK_PLACEHOLDER_1 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_1"><span class="nb-gg">❄</span><span class="nb-gl">Santa's Mailbox · All the doors in one place</span></a><!-- EXAMPLE LINK SLOT 2: The Sleigh Stream. This link is just an example. Replace LINK_PLACEHOLDER_2 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_2"><span class="nb-gg">🛷</span><span class="nb-gl">The Sleigh Stream · Main live shows & holiday nights</span></a><!-- EXAMPLE LINK SLOT 3: Town Square Reels. This link is just an example. Replace LINK_PLACEHOLDER_3 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_3"><span class="nb-gg">▶</span><span class="nb-gl">Town Square Reels · Streams & reactions</span></a><!-- EXAMPLE LINK SLOT 4: The Bat Post. This link is just an example. Replace LINK_PLACEHOLDER_4 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_4"><span class="nb-gg">🦇</span><span class="nb-gl">The Bat Post · Snow reports & updates</span></a><!-- EXAMPLE LINK SLOT 5: Caroling Corner. This link is just an example. Replace LINK_PLACEHOLDER_5 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_5"><span class="nb-gg">♫</span><span class="nb-gl">Caroling Corner · The music side account</span></a><!-- EXAMPLE LINK SLOT 6: Pumpkin Patch Gallery. This link is just an example. Replace LINK_PLACEHOLDER_6 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_6"><span class="nb-gg">◈</span><span class="nb-gl">Pumpkin Patch Gallery</span></a><!-- EXAMPLE LINK SLOT 7: Skellington Shorts. This link is just an example. Replace LINK_PLACEHOLDER_7 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_7"><span class="nb-gg">♪</span><span class="nb-gl">Skellington Shorts · Quick clips</span></a><!-- EXAMPLE LINK SLOT 8: The Carol Workshop. This link is just an example. Replace LINK_PLACEHOLDER_8 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_8"><span class="nb-gg">🎶</span><span class="nb-gl">The Carol Workshop · AI music</span></a><!-- EXAMPLE LINK SLOT 9: The Wrapping Station. This link is just an example. Replace LINK_PLACEHOLDER_9 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_9"><span class="nb-gg">✎</span><span class="nb-gl">The Wrapping Station · Prompt gallery</span></a><!-- EXAMPLE LINK SLOT 10: Adventurer's Ledger. This link is just an example. Replace LINK_PLACEHOLDER_10 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_10"><span class="nb-gg">⚔</span><span class="nb-gl">Adventurer's Ledger</span></a><!-- EXAMPLE LINK SLOT 11: Curly Hill Mods. This link is just an example. Replace LINK_PLACEHOLDER_11 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_11"><span class="nb-gg">⛰</span><span class="nb-gl">Curly Hill Mods</span></a><!-- EXAMPLE LINK SLOT 12: The Backup Sleigh. This link is just an example. Replace LINK_PLACEHOLDER_12 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_12"><span class="nb-gg">◉</span><span class="nb-gl">The Backup Sleigh</span></a><!-- EXAMPLE LINK SLOT 13: Snowman Club. This link is just an example. Replace LINK_PLACEHOLDER_13 with your own URL. --><a class="nb-gate" href="LINK_PLACEHOLDER_13"><span class="nb-gg">☃</span><span class="nb-gl">Snowman Club</span></a></div>
+<!-- EXAMPLE LINK SLOT 14: help-desk link. This link is just an example. Replace LINK_PLACEHOLDER_14 with your own URL. -->
+<div class="nb-support"><p style="text-align:center; color:#ffb066; font-size:0.9em;">Help desk: <a href="LINK_PLACEHOLDER_14">The Mayor's Office</a></p></div>
+<!-- ===== END: ORNAMENT TREE LINKS ===== -->
+<!-- ===== START: LETTER (delete from here to END to remove) ===== -->
+<div class="nb-div"><i class="nb-cane-bar"></i><span class="nb-hd c-y">Letter to Sandy Claws</span><i class="nb-cane-bar"></i></div>
+<!-- LETTER: your long bio / story. Tap the wreath to open it. Replace the paragraph below with your own text. -->
+<details class="nb-codex"><summary><span class="nb-wreath">☠</span><span class="nb-ct">On Jack, Sally &amp; the Night the Moon Met the Snow</span></summary><div class="content nb-codex-body"><blockquote>
+"Christmas in Halloween Town was never a stolen holiday. It was a borrowed one, and the borrowing was done with enormous love. The Pumpkin King did not want to take anything. He wanted to feel the one feeling his own holiday could not give him: the quiet, wide-eyed wonder of a night when the whole world holds its breath for something kind. Sally knew it before he did. She sewed the suit, she mended the stockings, she saw the fog roll in over the sleigh and knew the night would end in a tangle. And she loved him all the same. The skeleton reindeer did not need to be told twice. Zero's nose lit the way over rooftops, over the curly hill, over the graveyard under a heavy blanket of snow. It was a mess. It was crooked and frightening and wrapped in black and orange paper. It was also the most sincere Christmas any town has ever had. A wreath can be made of bats. A string of lights can hang on a gravestone. Candy canes can be striped in bone and blood. Warm and strange and beautiful all at once, that is what a Halloween Town Christmas is. Merry Halloween. Happy Christmas. Both are true, and both are welcome here."
+</blockquote></div></details>
+<!-- ===== END: LETTER ===== -->
+<!-- ===== START: CAROL RIBBONS (delete from here to END to remove) ===== -->
+<div class="nb-div"><i class="nb-cane-bar"></i><span class="nb-hd c-i">Carol Ribbons</span><i class="nb-cane-bar"></i></div>
+<div class="nb-carols"><details name="nb-k" class="nb-tile nb-rib k-1"><summary><span class="nb-tg">🎅</span><span class="nb-tt">Sandy Claws</span><span class="nb-ts">Carol · Verse I</span></summary></details><details name="nb-k" class="nb-tile nb-rib k-2"><summary><span class="nb-tg">🛷</span><span class="nb-tt">The Coffin Sleigh</span><span class="nb-ts">Zero · Verse II</span></summary></details><details name="nb-k" class="nb-tile nb-rib k-3"><summary><span class="nb-tg">🧵</span><span class="nb-tt">The Stitches</span><span class="nb-ts">Sally · Verse III</span></summary></details></div>
+<div class="nb-kpanels"><div class="nb-kp kp-1"><div class="nb-pin"><blockquote style="color:#ffffff;">
+“Hang the stockings, light the bones, and let the snow fall on the pumpkin patch. While the moon is high and the sleigh is out, every ghoul in town shall have a gift, and every gift shall have a scare.”
+<div class="quote-source">— The Halloween Town Carol, Verse I.</div>
+</blockquote></div></div><div class="nb-kp kp-2"><div class="nb-pin"><div class="green-quote">
+"<strong>Follow the little red light</strong>: it burns without a flame, and it knows the way over the rooftops, over the hill, and home before the dawn." — The Halloween Town Carol, Verse II.<br><br>
+<em>"Eight skeleton reindeer, one very good ghost dog, and a coffin full of </em><strong><em>presents wrapped in black and orange</em></strong><em>."</em> — Verse II, Refrain
+</div></div></div><div class="nb-kp kp-3"><div class="nb-pin"><div class="green-quote">
+<em><u>"Every stitch holds a wish, and every seam holds the snow."</u> — Sally, in the sewing room, Verse III.</em>
+</div></div></div></div>
+<!-- ===== END: CAROL RIBBONS ===== -->
+<!-- ===== START: ADVENT DOORS (delete from here to END to remove) ===== -->
+<div class="nb-div"><i class="nb-cane-bar"></i><span class="nb-hd c-r">Advent Doors</span><i class="nb-cane-bar"></i></div>
+<!-- DOORS = three small info boxes (rules, comment guidelines, blocklist...). Tap a door to open it. Edit the number, title and paragraph. -->
+<div class="nb-tabs">
+<details class="nb-tab tb-1"><summary><span class="nb-tg">24</span><span class="nb-tt">Town Records</span></summary><div class="content"><p>Halloween Town keeps a long record of its Christmases: sleighs that crashed, presents that bit, snow that stayed all winter. Streams, game nights and prompt work all pass through the town square. Fork-and-share, open-source, copyleft energy. A quiet recluse in the winter, who still comes out when the sleigh bells ring.</p></div></details>
+<details class="nb-tab tb-2"><summary><span class="nb-tg">25</span><span class="nb-tt">Caroling Guidelines</span></summary><div class="content"><p>Fork and edit freely. Credit is nice but not required if you're building something useful. No spam. Banter is welcome. Don't be a coward about the themes if you're here for them. Common sense still applies, even in a town of skeletons.</p></div></details>
+<details class="nb-tab tb-3"><summary><span class="nb-tg">31</span><span class="nb-tt">The Naughty List</span></summary><div class="content"><p>Harassment, repeated spam, or trying to police the persona rules from the outside. Bad-faith arguing earns a spot beside Oogie Boogie. Otherwise, come in, pull up a stocking, and stay.</p></div></details>
+</div>
+<!-- ===== END: ADVENT DOORS ===== -->
+<!-- ===== START: BANNER (delete from here to END to remove) ===== -->
+<!-- EXAMPLE IMAGE SLOT 2: 16:9 wide banner (e.g. 1280x720). Example file in the images zip: example_16x9_cover.jpg. This image is just an example. Replace https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp with your own image URL. -->
+<div class="nb-meadow"><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" alt="Banner (https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp)"><span class="nb-mist"></span></div>
+<div class="nb-sign2"><span class="nb-hd c-r">Merry Halloween</span><span class="nb-hd c-g">Happy Christmas</span></div>
+<!-- ===== END: BANNER ===== -->
+<!-- ===== START: HELPER BUBBLE (delete from here to END to remove) ===== -->
+<div class="nb-helper"><div class="nb-bub"><span class="b-i b-i1"><b><span class="nb-glogo"></span>Sally</b>Welcome to Halloween Town. Mind the snow, it's new and everyone is overexcited.</span><span class="b-i b-i2"><b class="gb">🎅 Sandy Claws</b>Behold! Sandy Claws has arrived! Ho ho... ho. I'm still practicing the ho.</span><span class="b-i b-i3"><b><span class="nb-glogo"></span>Sally</b>Every gift under this tree was wrapped with care. Pick one. Don't shake it. Okay, shake it a little.</span><span class="b-i b-i4"><b class="gb">🎅 Sandy Claws</b>What's this? A profile in the snow? Marvelous. Splendid. Slightly ominous.</span><span class="b-i b-i5"><b><span class="nb-glogo"></span>Sally</b>He's the tallest skeleton in town and still can't reach the star on the tree.</span><span class="b-i b-i6"><b class="gb">🎅 Sandy Claws</b>I am not reaching. I am gracefully looming.</span><span class="b-i b-i7"><b><span class="nb-glogo"></span>Sally</b>Zero's nose is glowing again. That means the sleigh is close.</span><span class="b-i b-i8"><b class="gb">🎅 Sandy Claws</b>Zero! Lead the way! Faster! Spookier! Slightly less into the lampposts!</span><span class="b-i b-i9"><b><span class="nb-glogo"></span>Sally</b>The reindeer are only bones. They have never once complained.</span><span class="b-i b-i10"><b class="gb">🎅 Sandy Claws</b>Because they are professionals, Sally. Skeletal professionals.</span><span class="b-i b-i11"><b><span class="nb-glogo"></span>Sally</b>I stitched you a stocking. It already has seven holes.</span><span class="b-i b-i12"><b class="gb">🎅 Sandy Claws</b>Perfect. More room for presents. And bats.</span><span class="b-i b-i13"><b><span class="nb-glogo"></span>Sally</b>The Mayor is on his happy face today. It won't last the hour.</span><span class="b-i b-i14"><b class="gb">🎅 Sandy Claws</b>He'll spin the head. He always spins the head.</span><span class="b-i b-i15"><b><span class="nb-glogo"></span>Sally</b>Lock, Shock and Barrel left a present in the chimney. It's ticking.</span><span class="b-i b-i16"><b class="gb">🎅 Sandy Claws</b>Don't open it. Or do. I'd honestly like to know what's inside.</span><span class="b-i b-i17"><b><span class="nb-glogo"></span>Sally</b>Oogie Boogie is on the naughty list. Permanently. In ink.</span><span class="b-i b-i18"><b class="gb">🎅 Sandy Claws</b>He asked for a rematch. I asked for a bigger sleigh.</span><span class="b-i b-i19"><b><span class="nb-glogo"></span>Sally</b>The Doctor built a snow globe. The whole town is inside it.</span><span class="b-i b-i20"><b class="gb">🎅 Sandy Claws</b>Sally, that is simply what winter looks like from here.</span><span class="b-i b-i21"><b><span class="nb-glogo"></span>Sally</b>Candy canes taste better when they're striped bone white and blood red.</span><span class="b-i b-i22"><b class="gb">🎅 Sandy Claws</b>Candy canes are a work of art. Bite them respectfully.</span><span class="b-i b-i23"><b><span class="nb-glogo"></span>Sally</b>Someone hung a wreath made of bats on the gate.</span><span class="b-i b-i24"><b class="gb">🎅 Sandy Claws</b>That was me. The bats volunteered. Mostly.</span><span class="b-i b-i25"><b><span class="nb-glogo"></span>Sally</b>Christmas Town smells like pine and cocoa. Halloween Town smells like pumpkin and fog.</span><span class="b-i b-i26"><b class="gb">🎅 Sandy Claws</b>Now it smells like both. I call it... progress.</span><span class="b-i b-i27"><b><span class="nb-glogo"></span>Sally</b>You gift-wrapped a shrunken head.</span><span class="b-i b-i28"><b class="gb">🎅 Sandy Claws</b>In black and orange paper! With a bow! Look at that bow!</span><span class="b-i b-i29"><b><span class="nb-glogo"></span>Sally</b>The moon is full, the snow is falling, and nobody has screamed yet.</span><span class="b-i b-i30"><b class="gb">🎅 Sandy Claws</b>Give it a minute. Someone always screams.</span><span class="b-i b-i31"><b><span class="nb-glogo"></span>Sally</b>Your suit is red now. I'm choosing to be supportive.</span><span class="b-i b-i32"><b class="gb">🎅 Sandy Claws</b>The pinstripes are underneath. Always. A king never forgets his stripes.</span><span class="b-i b-i33"><b><span class="nb-glogo"></span>Sally</b>I found the curly hill. It's covered in snow.</span><span class="b-i b-i34"><b class="gb">🎅 Sandy Claws</b>Then it's a spiral of frost. Marvelous. Let's roll down it.</span><span class="b-i b-i35"><b><span class="nb-glogo"></span>Sally</b>Your hat is crooked. Hold still.</span><span class="b-i b-i36"><b class="gb">🎅 Sandy Claws</b>It's a Santa hat. It's meant to be a little unhinged.</span><span class="b-i b-i37"><b><span class="nb-glogo"></span>Sally</b>Zero ate a candy cane. He's glowing candy-cane red.</span><span class="b-i b-i38"><b class="gb">🎅 Sandy Claws</b>Zero is a ghost. He can't eat. He just really wants to.</span><span class="b-i b-i39"><b><span class="nb-glogo"></span>Sally</b>The tree-shaped door was unlocked. We aren't going back, are we.</span><span class="b-i b-i40"><b class="gb">🎅 Sandy Claws</b>We are going back every year. With a bigger sleigh.</span><span class="b-i b-i41"><b><span class="nb-glogo"></span>Sally</b>Fine. But I'm bringing a needle and thread for your enthusiasm.</span><span class="b-i b-i42"><b class="gb">🎅 Sandy Claws</b>Stitch away, Sally. I have never felt so alive. Metaphorically.</span><span class="b-i b-i43"><b><span class="nb-glogo"></span>Sally</b>String lights on the graveyard fence. Orange, green, gold, red.</span><span class="b-i b-i44"><b class="gb">🎅 Sandy Claws</b>Ghoul lights. Every bulb a tiny heartbeat I don't have.</span><span class="b-i b-i45"><b><span class="nb-glogo"></span>Sally</b>Barrel fell in the cocoa again.</span><span class="b-i b-i46"><b class="gb">🎅 Sandy Claws</b>Barrel is now officially a marshmallow.</span><span class="b-i b-i47"><b><span class="nb-glogo"></span>Sally</b>The ghosts are caroling. They're only two notes off.</span><span class="b-i b-i48"><b class="gb">🎅 Sandy Claws</b>It's the cheeriest dirge I've ever heard.</span><span class="b-i b-i49"><b><span class="nb-glogo"></span>Sally</b>You're humming. You never hum.</span><span class="b-i b-i50"><b class="gb">🎅 Sandy Claws</b>It's a song about snow and bones. It's still in rough draft.</span><span class="b-i b-i51"><b><span class="nb-glogo"></span>Sally</b>Presents in black and orange. Presents in red and green.</span><span class="b-i b-i52"><b class="gb">🎅 Sandy Claws</b>And one in all four colors, because I couldn't decide.</span><span class="b-i b-i53"><b><span class="nb-glogo"></span>Sally</b>The scarecrow is wearing a scarf. Don't ask whose.</span><span class="b-i b-i54"><b class="gb">🎅 Sandy Claws</b>It's mine. He looked cold. He's made of straw.</span><span class="b-i b-i55"><b><span class="nb-glogo"></span>Sally</b>Someone put an ornament on the graveyard gate.</span><span class="b-i b-i56"><b class="gb">🎅 Sandy Claws</b>That ornament is a tiny jack-o'-lantern. It's the law.</span><span class="b-i b-i57"><b><span class="nb-glogo"></span>Sally</b>The snowflakes keep landing on the pumpkins and sparkling.</span><span class="b-i b-i58"><b class="gb">🎅 Sandy Claws</b>Pumpkins in snow. Why didn't I think of this centuries ago?</span><span class="b-i b-i59"><b><span class="nb-glogo"></span>Sally</b>The Doctor says Christmas is a delusion.</span><span class="b-i b-i60"><b class="gb">🎅 Sandy Claws</b>The Doctor also says I have no heart. Look how that went.</span><span class="b-i b-i61"><b><span class="nb-glogo"></span>Sally</b>If anyone asks, the red suit was my idea.</span><span class="b-i b-i62"><b class="gb">🎅 Sandy Claws</b>It was Sally's idea. Everything good is Sally's idea.</span><span class="b-i b-i63"><b><span class="nb-glogo"></span>Sally</b>Sandy Claws is a very silly name.</span><span class="b-i b-i64"><b class="gb">🎅 Sandy Claws</b>It is the best name. I'll hear no more on it.</span><span class="b-i b-i65"><b><span class="nb-glogo"></span>Sally</b>You nearly flew into the moon last year.</span><span class="b-i b-i66"><b class="gb">🎅 Sandy Claws</b>Nearly. Nearly is the most honest word in the language.</span><span class="b-i b-i67"><b><span class="nb-glogo"></span>Sally</b>The bats are wearing tiny scarves. Coordinated.</span><span class="b-i b-i68"><b class="gb">🎅 Sandy Claws</b>They coordinated themselves. I just approved the colors.</span><span class="b-i b-i69"><b><span class="nb-glogo"></span>Sally</b>Nobody here counts naughty or nice. We count scary and kind.</span><span class="b-i b-i70"><b class="gb">🎅 Sandy Claws</b>And the best presents are both.</span><span class="b-i b-i71"><b><span class="nb-glogo"></span>Sally</b>The chimney smoke curls like a spiral. It keeps doing it.</span><span class="b-i b-i72"><b class="gb">🎅 Sandy Claws</b>Everything in Halloween Town curls. It's the whole aesthetic.</span><span class="b-i b-i73"><b><span class="nb-glogo"></span>Sally</b>There's frost on the graveyard. It looks like lace.</span><span class="b-i b-i74"><b class="gb">🎅 Sandy Claws</b>Lace for the dead. How thoughtful of winter.</span><span class="b-i b-i75"><b><span class="nb-glogo"></span>Sally</b>Hot cocoa with a cobweb on top. Try it.</span><span class="b-i b-i76"><b class="gb">🎅 Sandy Claws</b>Warm, sweet, faintly dusty. I could cry. If I had tear ducts.</span><span class="b-i b-i77"><b><span class="nb-glogo"></span>Sally</b>Sleigh bells and bone rattles sound surprisingly alike.</span><span class="b-i b-i78"><b class="gb">🎅 Sandy Claws</b>Then we have a full orchestra. Conductor? Me.</span><span class="b-i b-i79"><b><span class="nb-glogo"></span>Sally</b>Last one to the Christmas tree door is a rotten pumpkin.</span><span class="b-i b-i80"><b class="gb">🎅 Sandy Claws</b>I'll be the rotten pumpkin. I'm so very good at it.</span><span class="b-i b-i81"><b><span class="nb-glogo"></span>Sally</b>Merry Halloween, Jack.</span><span class="b-i b-i82"><b class="gb">🎅 Sandy Claws</b>Happy Christmas, Sally. This was always the plan.</span><span class="b-c0"><b class="gb">🎅 Sandy Claws</b>That one. Santa-approved. Skeleton-approved.</span><span class="b-c1"><b><span class="nb-glogo"></span>Sally</b>Ooh, this one's a fan favorite. Probably.</span><span class="b-c2"><b class="gb">🎅 Sandy Claws</b>Bold choice. I respect it. Mostly.</span><span class="b-c3"><b><span class="nb-glogo"></span>Sally</b>Careful, this one bites. In a fun way.</span><span class="b-c4"><b class="gb">🎅 Sandy Claws</b>Ah yes. One of the good presents.</span><span class="b-c5"><b><span class="nb-glogo"></span>Sally</b>They stayed up way too late wrapping this one.</span><span class="b-c6"><b class="gb">🎅 Sandy Claws</b>Hm. Intriguing. Unwrap it carefully.</span><span class="b-c7"><b><span class="nb-glogo"></span>Sally</b>Click it. You know you want to.</span><span class="b-follow"><b class="gb">🎅 Sandy Claws</b>Follow the Pumpkin King. Royal decree. Santa-approved.</span><span class="b-av"><b><span class="nb-glogo"></span>Sally</b>That's them. The one who wraps the presents.</span><span class="b-tile"><b><span class="nb-glogo"></span>Sally</b>Careful. Those gifts hold the house rules.</span><span class="b-codex"><b><span class="nb-glogo"></span>Sally</b>Read every word. It's a Christmas story, after all.</span><span class="b-key"><b class="gb">🎅 Sandy Claws</b>Carols and keys. Even I take the hat off for these. Briefly.</span><span class="b-gate"><b><span class="nb-glogo"></span>Sally</b>Every ornament on the tree leads somewhere good.</span><span class="b-hov"><b><span class="nb-glogo"></span>Sally</b>Oh. Hello. Mind the stitches.</span><span class="b-q1"><b><span class="nb-glogo"></span>Sally</b>I'm Sally. The one in the red suit is Jack. He thinks the beard makes him Santa.<i class="gb">🎅 It does.</i></span><span class="b-q2"><b class="gb">🎅 Sandy Claws</b>Halloween Town's, of course! Snow on the curly hill, bats in the belfry, and a coffin sleigh parked on the lawn.</span><span class="b-q3"><b><span class="nb-glogo"></span>Sally</b>Just be kind. Good vibes in the comments, please. Life's too short, even for skeletons.</span><span class="b-q4"><b class="gb">🎅 Sandy Claws</b>Zero says thank you. Zero is a ghost. Zero is also glowing a lot.</span><span class="b-tap-s"><b><span class="nb-glogo"></span>Sally</b>Oh! You startled me.</span><span class="b-tap-j"><b class="gb">🎅 Sandy Claws</b>What's this?!</span></div><span class="nb-hshadow"></span><span class="nb-hbody"><span class="nb-hfig"><details class="nb-ts" name="nb-q"><summary class="nb-hav nb-havs"><span class="nb-hstack nb-hs"><!-- EXAMPLE IMAGE SLOT 3: tall transparent PNG, about 1:2.3 (e.g. 300x700), open eyes. Example file in the images zip: helper_sally.png. This image is just an example. This is https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp: replace the URL in the img tag below with your own image URL. --><img src="https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp" alt="Helper 1, open eyes (https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp)"><!-- EXAMPLE IMAGE SLOT 5: tall transparent PNG, SAME size and pose as https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp, closed eyes (optional blink frame). Example file in the images zip: helper_sally_blink.png. This image is just an example. This is https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp: replace the URL in the img tag below with your own image URL. --><img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt="Helper 1, closed eyes (https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp)" class="nb-hshut"></span></summary></details><details class="nb-tj" name="nb-q"><summary class="nb-hav nb-havj"><span class="nb-hstack nb-hj"><!-- EXAMPLE IMAGE SLOT 4: tall transparent PNG, about 1:1.8 (e.g. 395x700), open eyes. Example file in the images zip: helper_jack.png. This image is just an example. This is https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp: replace the URL in the img tag below with your own image URL. --><img src="https://ella.janitorai.com/media-approved/HKJ9FfVoSiWkXg26huSGc.webp" alt="Helper 2, open eyes (https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp)"><!-- EXAMPLE IMAGE SLOT 6: tall transparent PNG, SAME size and pose as https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp, closed eyes (optional blink frame). Example file in the images zip: helper_jack_blink.png. This image is just an example. This is https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp: replace the URL in the img tag below with your own image URL. --><img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" alt="Helper 2, closed eyes (https://ella.janitorai.com/media-approved/rD3QFDc-CHF_vofBo8bii.webp)" class="nb-hshut"></span></summary></details></span><i class="nb-spark"></i><i class="nb-heart"></i></span><div class="nb-hopts"><details name="nb-q" class="q1"><summary>Who are you two?</summary></details><details name="nb-q" class="q2"><summary>Whose town is this?</summary></details><details name="nb-q" class="q3"><summary>Any advice?</summary></details><details name="nb-q" class="q4"><summary>Pat Zero</summary></details></div></div>
+<!-- ===== END: HELPER BUBBLE ===== -->
+<!-- ===== START: FOOTER (delete from here to END to remove) ===== -->
+<div class="nb-lights nb-lights-b"></div>
+<div class="footer-symbol nb-sym nb-foot">❄ ⊱ 🎄 ☠ 🎃 ⊰ ❄</div>
+<!-- EXAMPLE LINK SLOT 15: optional template-credit link. This link is just an example. Replace LINK_PLACEHOLDER_15 with your URL, or delete the whole <p class="nb-credit"> line. -->
+<p class="nb-credit">Free template by <a href="LINK_PLACEHOLDER_15">ORIGINAL TEMPLATE AUTHOR</a> · optional credit, delete this line if you like</p>
+<!-- ===== END: FOOTER ===== -->
+</div>

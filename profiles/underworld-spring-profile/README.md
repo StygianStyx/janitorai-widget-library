@@ -21,4 +21,6 @@ Drifting gold dust and petals, a glowing header with an arched portrait, a Relic
 | Helper Bubble | [`08-helper-bubble.html`](sections/08-helper-bubble.html) |
 | Footer | [`09-footer.html`](sections/09-footer.html) |
 
-Image slots: EXAMPLE 1, 2, 5, 9, 10 (stills), 11 + 12 (helper blink pair), 13 (GIF banner), 15 (GIF divider). Swap the two audio URLs for your own.
+Image slots: EXAMPLE 1, 2, 5, 9, 10 (stills), 11 + 12 (helper blink pair), 13 (GIF banner), 15 (GIF divider). The Music Ribbons use plain `▶ Listen` links (profile pages don't play `<audio>`); swap the two mp3 links for your own.
+
+> 📌 **Profile vs. card reminder:** profile pages allow `<style>`, classes, keyframes, `position`, `z-index` and `transform`, but they **do not play `<audio>`** (use plain links). Character cards play audio but strip all of that CSS. Full table: [`profiles/README.md`](../README.md).
