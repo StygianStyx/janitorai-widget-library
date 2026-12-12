@@ -9,6 +9,6 @@ Full themed character-card templates for the JanitorAI **Description** field. Ea
 
 Standalone grab-and-go widgets live in [`../widgets/`](../widgets). Profile-page templates live in [`../profiles/`](../profiles).
 
-Every card file here is card-safe (inline CSS only, zero banned CSS), checked by `python3 tools/validate_card_html.py`.
+Every card file here is card-safe (inline CSS only, zero banned CSS).
 
 CC0: use, edit, remix and paste without credit.

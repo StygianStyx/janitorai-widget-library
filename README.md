@@ -151,12 +151,7 @@ The full handbook: what JanitorAI strips, what survives, the cookbook for every 
 
 ## 🔁 How to swap images & audio
 
-**Images.** JanitorAI only shows images from its own Media Library. Upload each file, copy the approved `https://ella.janitorai.com/media-approved/...` URL, then either find-and-replace the token by hand or fill in [`tools/image_urls.json`](tools/image_urls.json) and run:
-
-```bash
-python3 tools/swap_urls.py --dry-run   # see what would change
-python3 tools/swap_urls.py             # write it
-```
+**Images.** JanitorAI only shows images from its own Media Library. Upload each file, copy the approved `https://ella.janitorai.com/media-approved/...` URL, then find-and-replace the image link in the widget by hand.
 
 **Audio.** Every `<audio>` already has a real, working example mp3 (HTTP 200, audio/mpeg). Paste your own mp3 URL into its `src` to replace it. Keep the `pointer-events:auto` that is already on it, or the player can't be clicked inside stacked layouts.
 
@@ -182,13 +177,9 @@ All example audio is public domain, CC0 or CC BY and was checked to return HTTP 
 
 CC BY credit: *Clair de Lune* performed by Laurens Goedhart; *Prelude Op. 28 No. 4* performed by Ivan Ilic.
 
-## 🛡️ Card-safe rules (checked automatically)
+## 🛡️ Card-safe rules
 
 Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christmas/card-widgets/`) is inline CSS only, and layers are stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name="...">`. Zero `position`, `z-index`, `top/left/right/bottom`, `inset`, `transform`, `object-fit`, `clip-path`, `overflow:visible`, `conic-gradient`, `<svg>`, `<style>`, `class=` or `<script>`.
-
-```bash
-python3 tools/validate_card_html.py
-```
 
 ## 🗺️ Folder map
 
@@ -198,12 +189,9 @@ janitorai-widget-library/
 ├── widgets/               30 standalone card widgets (01-30), one folder each
 ├── cards/                 themed full cards, one subfolder each:
 │                          underworld-showcase-card/, nightmare-before-christmas/ (6 gothic-holiday card widgets)
-├── profiles/              profile-page templates (<style> allowed, no audio):
-│                          underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
-└── tools/                 validate_card_html.py, swap_urls.py, image_urls.json, generators/
+└── profiles/              profile-page templates (<style> allowed, no audio):
+                           underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
 ```
-
-The `tools/generators/` scripts rebuild every widget from source if you want to restyle the whole set at once (change the palette constants at the top).
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="70%"></p>
 <p align="center"><sub>Example images are hosted on the JanitorAI Media Library (links above), so the repo itself stays light.</sub></p>

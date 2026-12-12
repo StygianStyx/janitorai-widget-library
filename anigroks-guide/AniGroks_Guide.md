@@ -1553,7 +1553,7 @@ Part I was written from general testing. Live cards since then proved some thing
 4. Write the definition, scenario, example dialogue, and intros as plain text files. If you are adapting a written definition, keep that wording **word for word**.
 5. Build the lorebook (separate JSON) in the format in 21.3, including trigger scenes for any intros past ten.
 6. Generate the art: cover, a portrait for every cast member, per-character GIF loops, gallery shots. Make sure every written appearance matches the images.
-7. Upload every image and GIF to the Janitor Media Library, one at a time. Save the approved URLs in a manifest (`image_urls.json` / `janitor_urls.json`).
+7. Upload every image and GIF to the Janitor Media Library, one at a time. Save the approved URLs in a manifest (a simple URL list file).
 8. Generate the bio HTML from data with a script. Wire the real URLs. No placeholders left.
 9. Build the import PNG with the Treasury writer, read it back, and verify the fields.
 10. Build `copy_me/`, the zip, and the standalone lorebook. Check the zip PNG is byte-identical to the standalone PNG.
@@ -1569,7 +1569,7 @@ Part I was written from general testing. Live cards since then proved some thing
 - The hook's **literal premise must be true everywhere**: definition, scenario, every intro. One Last Night was a one-and-done premise, and Timeline B had her sleeping with Tanner more than once. That is a premise break. Flag any deviation before delivery.
 - **Watch individual words in public titles and descriptions.** Momo's public title and description must not say "virgin" or "tiny" (viewers find it cringe or provocative). Those words can stay in her personality and tags.
 - Every new card gets **its own palette** themed to its story. A signature palette (for example red/black with neon pink and green) is a brand choice, not the default for every bot. Black can stay as a base.
-- Do not let one card's vocabulary leak into unrelated bots. "Bull", "partner/vixen", "cuck", and house-law wording belong to those bots only. Rivals in other bots get in-world language.
+- Do not let one card's vocabulary bleed into unrelated bots. "Bull", "partner/vixen", "cuck", and house-law wording belong to those bots only. Rivals in other bots get in-world language.
 
 ### 19.2 Characters: whole people, not plot devices
 
@@ -2084,7 +2084,7 @@ You do not need to publish anything. Create a throwaway lorebook, assign it to a
 
 **Debugging script.** Arcanox's [General Debugging Script](https://help.janitorai.com/en/article/general-debugging-script-by-arcanox-lo8xqc/) goes **last** in the stack. It logs the message count and the final personality, scenario, and example dialogue, and typing `arc.debug` pads the fields so you can read the active permanent-token count. Arcanox's own limit is about 2,500 tokens active at once. [Community, hosted by Janitor]
 
-Before every delivery also run Jin0615's minimum test on each scene: the exact key fires; natural phrasing reaches the promised route; an unrelated scene does **not** fire it; two candidate entries do not mush together; a secret stays closed too early; one intro does not leak into another; and leaving the location or mode stops the old state from winning. Repeat the pair of positive and negative runs after you change keys, gates, or depth. [Community]
+Before every delivery also run Jin0615's minimum test on each scene: the exact key fires; natural phrasing reaches the promised route; an unrelated scene does **not** fire it; two candidate entries do not mush together; a secret stays closed too early; one intro does not bleed into another; and leaving the location or mode stops the old state from winning. Repeat the pair of positive and negative runs after you change keys, gates, or depth. [Community]
 
 ### 21.18 Build your own background daemon, step by step
 
@@ -2654,7 +2654,7 @@ All public art and animation follows Janitor's published Image Guidelines: unamb
 - Upload to **the bot account's** Media Library, **one file at a time** (multi-select only uploads the first file).
 - **GIF loops must be under 2 MB.** Animated **WebP is flattened** to one still frame by the uploader, so motion must be GIF.
 - A 1280x720, 46-frame GIF at 1.94 MB still failed moderation ("could not be decoded safely or exceeds the image limits"). Kai's shipped rain GIF is 800x450, 46 frames, 647 KB. Smaller dimensions are safer than fewer frames.
-- Keep a URL manifest (`image_urls.json`) keyed by slot name. The build refuses to produce the final card while any slot is still a placeholder.
+- Keep a URL manifest (a simple URL list file) keyed by slot name. The build refuses to produce the final card while any slot is still a placeholder.
 
 ### 23.4 How to make the GIF loops
 
@@ -2948,7 +2948,7 @@ Every rule in Part II came from a real card. This is where each lesson came from
 | **Solo Harley** | Spin-off risked losing fan-favorite traits | Layer new traits on; never remove the personality fans liked |
 | **a dragon-theme card** | Images first hosted on ImgChest | Rehost everything on the Janitor Media Library |
 | **Lila Keene** | Built text-first with 22 image slots pending | Plan the image slots before starting; deliver only when wired |
-| **Isadora** | Setup notes and outcome labels leaked into public copy; auto-cut teasers | Private README for mechanics; hand-write every teaser |
+| **Isadora** | Setup notes and outcome labels ended up in public copy; auto-cut teasers | Private README for mechanics; hand-write every teaser |
 | **The Reference Card (reference)** | Jump links needed the `user-content-` prefix | Chapter 24 |
 
 ---
