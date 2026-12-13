@@ -44,7 +44,7 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 |---|---|---|---|
 | 01 | **Persephone's Phone** (standalone locked phone, fixed size, no frame attached) | [`phone.html`](widgets/01-locked-phone/phone.html) | <a href="widgets/01-locked-phone"><img src="widgets/01-locked-phone/preview.png" width="160"></a> |
 | 02 | **Underworld & Spring Digital Photo Frame** (standalone Aura-style frame) | [`aura-frame.html`](widgets/02-aura-photo-frame/aura-frame.html) | <a href="widgets/02-aura-photo-frame"><img src="widgets/02-aura-photo-frame/preview.png" width="160"></a> |
-| 03 | **Hades's Touchscreen Laptop** (modern touch laptop, app tiles) | [`computer.html`](widgets/03-desktop-computer/computer.html) | <a href="widgets/03-desktop-computer"><img src="widgets/03-desktop-computer/preview.png" width="160"></a> |
+| 03 | **Hades's Touchscreen Laptop** (Underworld XFCE Lite: top panel, dock, Linux windows) | [`computer.html`](widgets/03-desktop-computer/computer.html) | <a href="widgets/03-desktop-computer"><img src="widgets/03-desktop-computer/preview.png" width="160"></a> |
 | 04 | **Hades & Persephone's Jukebox** | [`jukebox.html`](widgets/04-animated-jukebox/jukebox.html) | <a href="widgets/04-animated-jukebox"><img src="widgets/04-animated-jukebox/preview.png" width="160"></a> |
 | 05 | **Persephone's Record Player** | [`record-player.html`](widgets/05-record-player/record-player.html) | <a href="widgets/05-record-player"><img src="widgets/05-record-player/preview.png" width="160"></a> |
 | 06 | **Hades & Persephone Music Player** (Spotify-style) | [`spotify-player.html`](widgets/06-spotify-music-player/spotify-player.html) | <a href="widgets/06-spotify-music-player"><img src="widgets/06-spotify-music-player/preview.png" width="160"></a> |
@@ -72,7 +72,7 @@ Free to copy, edit, re-upload and remix. No credit needed ([CC0](LICENSE)). Want
 | 28 | **Symposium Menu** | [`menu.html`](widgets/28-symposium-menu/menu.html) | <a href="widgets/28-symposium-menu"><img src="widgets/28-symposium-menu/preview.png" width="160"></a> |
 | 29 | **Household Group Chat** | [`group-chat.html`](widgets/29-household-group-chat/group-chat.html) | <a href="widgets/29-household-group-chat"><img src="widgets/29-household-group-chat/preview.png" width="160"></a> |
 | 30 | **Charon Ferry Receipt** | [`receipt.html`](widgets/30-ferry-receipt/receipt.html) | <a href="widgets/30-ferry-receipt"><img src="widgets/30-ferry-receipt/preview.png" width="160"></a> |
-| 31 | **Hades & Persephone's Shared Desktop PC** (classic desktop: icons, Start, taskbar, windows) | [`desktop-pc.html`](widgets/31-shared-desktop-pc/desktop-pc.html) | <a href="widgets/31-shared-desktop-pc"><img src="widgets/31-shared-desktop-pc/preview.png" width="160"></a> |
+| 31 | **Hades & Persephone's Shared Desktop PC** (classic desktop, Sovereign Couple wallpaper, realistic icons) | [`desktop-pc.html`](widgets/31-shared-desktop-pc/desktop-pc.html) | <a href="widgets/31-shared-desktop-pc"><img src="widgets/31-shared-desktop-pc/preview.png" width="160"></a> |
 
 ## 🎃 Nightmare Before Christmas collection
 
@@ -89,11 +89,13 @@ Its own folder inside cards: [`cards/nightmare-before-christmas/`](cards/nightma
 
 The matching **profile page** template is in [`profiles/nightmare-before-christmas/`](profiles/nightmare-before-christmas).
 
-## 🃏 Full card template
+## 🃏 Full card templates
 
 | Preview | Template | File | What's in it |
 |---|---|---|---|
-| <a href="cards/underworld-showcase-card"><img src="cards/underworld-showcase-card/preview.png" width="120"></a> | **Underworld Showcase Card** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Hook, GIF banner, theme song, Persephone's Phone, the separate Aura photo frame, Jukebox, GIF dividers, dossier tabs |
+| <a href="cards/underworld-showcase-card"><img src="cards/underworld-showcase-card/preview.png" width="120"></a> | **Underworld Showcase Card: Persephone** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Sunlit spring + chthonic streak: anime Persephone hero, the Him section, Persephone's Phone, Aura frame, jukebox, dossier tabs |
+| <a href="cards/hades-showcase-card"><img src="cards/hades-showcase-card/preview.png" width="120"></a> | **Hades Showcase Card** | [`cards/hades-showcase-card/description.html`](cards/hades-showcase-card/description.html) | Obsidian and hearthlight: anime Hades, HHTD 364-369 quote, his Underworld XFCE Lite laptop, Proud Father, the Court Below |
+| <a href="cards/sovereign-couple-card"><img src="cards/sovereign-couple-card/preview.png" width="120"></a> | **Sovereign Couple Card** | [`cards/sovereign-couple-card/description.html`](cards/sovereign-couple-card/description.html) | Dual-throne layout: couple cover, both quotes, their shared desktop PC, the Oikos, the family, Styx & the Oceanids of Enna |
 
 ## 🌸 Profile-page templates (profile page only)
 
@@ -187,9 +189,10 @@ Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christm
 ```
 janitorai-widget-library/
 ├── anigroks-guide/        AniGrok's Guide (27 chapters) + table of contents
-├── widgets/               30 standalone card widgets (01-30), one folder each
+├── widgets/               31 standalone card widgets (01-31), one folder each
 ├── cards/                 themed full cards, one subfolder each:
-│                          underworld-showcase-card/, nightmare-before-christmas/ (6 gothic-holiday card widgets)
+│                          underworld-showcase-card/ (Persephone), hades-showcase-card/, sovereign-couple-card/,
+│                          nightmare-before-christmas/ (6 gothic-holiday card widgets)
 ├── profiles/              profile-page templates (<style> allowed, no audio):
 └── profiles/              profile-page templates (<style> allowed, no audio):
                            underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
