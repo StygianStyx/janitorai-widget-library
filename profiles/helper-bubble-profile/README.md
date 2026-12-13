@@ -2,7 +2,7 @@
 
 ![Preview](./preview.png)
 
-> ⚠️ Profile pages only (`<style>`, `position:fixed` and keyframes). For a character card use [`widgets/11-helper-bubble-card`](../../widgets/11-helper-bubble-card).
+> ⚠️ Profile pages only (`<style>`, `position:fixed` and keyframes). For a character card use [`widgets/helpers/11-helper-bubble-card`](../../widgets/helpers/11-helper-bubble-card).
 
 A sprite pinned to the bottom-right corner that bobs and blinks (EXAMPLE 11 open eyes + EXAMPLE 12 closed eyes, stacked with a timed fade). Hover it to show the speech bubble. One-image option: use the GIF EXAMPLE 14 instead of the pair.
 
