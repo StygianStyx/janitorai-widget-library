@@ -64,7 +64,7 @@ Widgets are grouped into category folders inside [`widgets/`](widgets) (see the 
 | **Menus** | [`widgets/menus/`](widgets/menus) | 28 |
 | **Gauges** | [`widgets/gauges/`](widgets/gauges) | 26 |
 | **Pets** | [`widgets/pets/`](widgets/pets) | 23 |
-| **Full cards** | [`cards/`](cards) | Underworld showcase (Persephone), Hades showcase, Sovereign Couple, Nightmare Before Christmas collection |
+| **Full cards** | [`cards/`](cards) | Underworld showcase (Persephone), Hades showcase, Sovereign Couple, Nightmare Before Christmas collection, Pure Placeholder Card Template (male, female, miscellaneous phones) |
 | **Profiles** | [`profiles/`](profiles) | Underworld & Spring, Blinking Corner Helper, Nightmare Before Christmas |
 | **Guide** | [`anigroks-guide/`](anigroks-guide) | AniGrok's Guide |
 
@@ -126,6 +126,10 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 | <a href="cards/underworld-showcase-card"><img src="cards/underworld-showcase-card/preview.png" width="120"></a> | **Underworld Showcase Card: Persephone** | [`cards/underworld-showcase-card/description.html`](cards/underworld-showcase-card/description.html) | Sunlit spring + chthonic streak: anime Persephone hero, the Him section, Persephone's Phone, Aura frame, jukebox, dossier tabs |
 | <a href="cards/hades-showcase-card"><img src="cards/hades-showcase-card/preview.png" width="120"></a> | **Hades Showcase Card** | [`cards/hades-showcase-card/description.html`](cards/hades-showcase-card/description.html) | Obsidian and hearthlight: anime Hades, HHTD 364-369 quote, his Underworld XFCE Lite laptop, Proud Father, the Court Below |
 | <a href="cards/sovereign-couple-card"><img src="cards/sovereign-couple-card/preview.png" width="120"></a> | **Sovereign Couple Card** | [`cards/sovereign-couple-card/description.html`](cards/sovereign-couple-card/description.html) | Dual-throne layout: couple cover, both quotes, their shared desktop PC, the Oikos, the family, Styx & the Oceanids of Enna |
+
+### Pure Placeholder Card Template
+
+Blank templates with placeholder text and flat labeled example images, in [cards/pure-template/](cards/pure-template): [male/](cards/pure-template/male) (Android phone, red accents), [female/](cards/pure-template/female) (iPhone, pink accents) and [miscellaneous-phones/](cards/pure-template/miscellaneous-phones). Both example GIFs are still pending moderation.
 
 ## 🌸 Profile-page templates (profile page only)
 
@@ -227,7 +231,8 @@ janitorai-widget-library/
 │                          (each widget keeps its own numbered folder, README and preview.png)
 ├── cards/                 themed full cards, one subfolder each:
 │                          underworld-showcase-card/ (Persephone), hades-showcase-card/, sovereign-couple-card/,
-│                          nightmare-before-christmas/ (6 gothic-holiday card widgets)
+│                          nightmare-before-christmas/ (6 gothic-holiday card widgets),
+│                          pure-template/ (male/, female/, miscellaneous-phones/)
 └── profiles/              profile-page templates (<style> allowed, no audio):
                            underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
 ```
