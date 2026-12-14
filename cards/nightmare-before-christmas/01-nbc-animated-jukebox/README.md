@@ -4,7 +4,7 @@
 
 Cabinet bulbs pulse, records stay in their slots; tap one and it drops onto the spinning turntable below with a playable track.
 
-**File to copy:** [`nbc-animated-jukebox.html`](nbc-animated-jukebox.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-animated-jukebox.txt`](nbc-animated-jukebox.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

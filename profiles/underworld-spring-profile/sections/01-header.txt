@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: HEADER (delete from here to END to remove) ===== -->
 <div class="uw-head"><div class="uw-arch"><img src="https://ella.janitorai.com/media-approved/kkrK9FwI57h-UyxqTkG-1.webp" alt="portrait (EXAMPLE 5, 3:4)"></div>
 <div><div class="uw-sub">Keeper of the oikos &#183; Underworld &amp; Spring</div><div class="uw-name">Your Name</div>

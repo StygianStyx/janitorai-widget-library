@@ -4,7 +4,7 @@
 
 A static group-chat mockup of the Underworld family planning Friday.
 
-**File to copy:** [`group-chat.html`](group-chat.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`group-chat.txt`](group-chat.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Quick personality showcase for an ensemble cast.
 

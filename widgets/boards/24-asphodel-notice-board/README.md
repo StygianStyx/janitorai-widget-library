@@ -4,7 +4,7 @@
 
 A corkboard of tear-off flyers. Tap one to read the back.
 
-**File to copy:** [`notice-board.html`](notice-board.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`notice-board.txt`](notice-board.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for side quests, events or world flavor.
 

@@ -4,7 +4,7 @@
 
 Three bouncing heads and four interactions (Pet, Treat, Belly Rub, Say Sit), each with its own reaction.
 
-**File to copy:** [`cerberus.html`](cerberus.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`cerberus.txt`](cerberus.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Swap in any pet or mascot.
 

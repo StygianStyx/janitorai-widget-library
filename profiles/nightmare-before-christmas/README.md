@@ -6,7 +6,7 @@
 
 A gothic-holiday Halloween Town Christmas profile: snow and sleigh decor, header with arched portrait, Gift Shelf, Ornament Tree links, a Letter, Carol Ribbons, Advent Doors, a banner, a blinking two-helper bubble and a footer. Every section sits between `START` / `END` comments so you can cut pieces out.
 
-**File to copy:** [`profile.html`](profile.html)
+**File to copy:** [`profile.txt`](profile.txt)
 
 
 

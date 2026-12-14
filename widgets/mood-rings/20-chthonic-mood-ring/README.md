@@ -4,7 +4,7 @@
 
 An animated swirling ring plus six glowing stones. Each stone tells you what the color means for the household tonight.
 
-**File to copy:** [`mood-ring.html`](mood-ring.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`mood-ring.txt`](mood-ring.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for a character's mood, a relationship meter or a weather/status dial.
 

@@ -6,7 +6,7 @@ Persephone's card, the female showcase card: bright meadow green and sunlight wi
 
 Companion cards: [`hades-showcase-card`](../hades-showcase-card/) (his laptop) and [`sovereign-couple-card`](../sovereign-couple-card/) (their shared desktop).
 
-**File to copy:** [`description.html`](description.html)
+**File to copy:** [`description.txt`](description.txt)
 
 Keep the hook as the first line: Janitor shows roughly the first 169 characters in the listing preview.
 

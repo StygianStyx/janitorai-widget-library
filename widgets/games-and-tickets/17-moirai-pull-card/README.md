@@ -4,7 +4,7 @@
 
 Six face-down cards. Pull one and the Fates reveal it: The Pomegranate, The Bident, The Saffron Veil, The Ivy Crown, The Golden Sickle, The Silver Obol.
 
-**File to copy:** [`pull-cards.html`](pull-cards.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`pull-cards.txt`](pull-cards.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for fortunes, random prompts or "who's into you tonight" draws.
 

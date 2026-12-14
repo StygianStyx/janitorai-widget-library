@@ -4,7 +4,7 @@
 
 A phone that grows taller when an app opens, so long chats, playlists and notes never scroll. 8 apps (Messages with Styx remembering the Meadow of Enna, Photos, Notes, Music, Calendar with *Fri: Ambrosia in bed with Hades*, Maps of the five rivers, Garden, Settings). Tap the home bar to close.
 
-**File to copy:** [`modular-phone.html`](modular-phone.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`modular-phone.txt`](modular-phone.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use **01-locked-phone** if you want one fixed size and aspect in every state; use this one if you want it to stretch.
 

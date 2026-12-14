@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: FOOTER (delete from here to END to remove) ===== -->
 <div style="margin-top:26px"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" alt="divider" style="display:block;width:100%"></div><div class="uw-foot">&#10022; Made with love from the Underworld &#10022;</div>
 <!-- ===== END: FOOTER ===== -->

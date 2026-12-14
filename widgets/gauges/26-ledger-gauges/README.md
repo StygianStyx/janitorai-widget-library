@@ -4,7 +4,7 @@
 
 Four shimmering gauges (Asphodel, Elysium, the Wandering, the Lethe queue) that open into notes.
 
-**File to copy:** [`gauges.html`](gauges.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`gauges.txt`](gauges.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for stats, affection, corruption or any meter.
 

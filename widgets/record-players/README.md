@@ -6,7 +6,7 @@ Every widget has its own folder with the HTML to copy, a README and a `preview.p
 
 | Preview | Widget | Copy this file | Folder |
 |---|---|---|---|
-| <a href="05-record-player"><img src="05-record-player/preview.png" width="160"></a> | **Persephone's Record Player** | [`05-record-player/record-player.html`](05-record-player/record-player.html) | [`05-record-player/`](05-record-player) |
+| <a href="05-record-player"><img src="05-record-player/preview.png" width="160"></a> | **Persephone's Record Player** | [`05-record-player/record-player.txt`](05-record-player/record-player.txt) | [`05-record-player/`](05-record-player) |
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: VAULT DOORS (delete from here to END to remove) ===== -->
 <h2>&#10022; Vault Doors &#10022;</h2><div class="uw-doors">
 <details><summary>I</summary><div>Secret 1: a bonus, a link or a sneak peek.</div></details>

@@ -6,7 +6,7 @@ Every widget has its own folder with the HTML to copy, a README and a `preview.p
 
 | Preview | Widget | Copy this file | Folder |
 |---|---|---|---|
-| <a href="04-animated-jukebox"><img src="04-animated-jukebox/preview.png" width="160"></a> | **Hades & Persephone's Jukebox** | [`04-animated-jukebox/jukebox.html`](04-animated-jukebox/jukebox.html) | [`04-animated-jukebox/`](04-animated-jukebox) |
+| <a href="04-animated-jukebox"><img src="04-animated-jukebox/preview.png" width="160"></a> | **Hades & Persephone's Jukebox** | [`04-animated-jukebox/jukebox.txt`](04-animated-jukebox/jukebox.txt) | [`04-animated-jukebox/`](04-animated-jukebox) |
 
 ## Related
 

@@ -6,8 +6,8 @@ Every widget has its own folder with the HTML to copy, a README and a `preview.p
 
 | Preview | Widget | Copy this file | Folder |
 |---|---|---|---|
-| <a href="12-advent-relic-doors"><img src="12-advent-relic-doors/preview.png" width="160"></a> | **Vault of Plouton: Relic Doors** | [`12-advent-relic-doors/relic-doors.html`](12-advent-relic-doors/relic-doors.html) | [`12-advent-relic-doors/`](12-advent-relic-doors) |
-| <a href="21-treasury-vault-lock"><img src="21-treasury-vault-lock/preview.png" width="160"></a> | **Plouton's Treasury Vault Lock** | [`21-treasury-vault-lock/vault-lock.html`](21-treasury-vault-lock/vault-lock.html) | [`21-treasury-vault-lock/`](21-treasury-vault-lock) |
+| <a href="12-advent-relic-doors"><img src="12-advent-relic-doors/preview.png" width="160"></a> | **Vault of Plouton: Relic Doors** | [`12-advent-relic-doors/relic-doors.txt`](12-advent-relic-doors/relic-doors.txt) | [`12-advent-relic-doors/`](12-advent-relic-doors) |
+| <a href="21-treasury-vault-lock"><img src="21-treasury-vault-lock/preview.png" width="160"></a> | **Plouton's Treasury Vault Lock** | [`21-treasury-vault-lock/vault-lock.txt`](21-treasury-vault-lock/vault-lock.txt) | [`21-treasury-vault-lock/`](21-treasury-vault-lock) |
 
 ## Related
 

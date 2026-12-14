@@ -4,7 +4,7 @@
 
 A passport board with ten round stamps (Styx, Acheron, Cocytus, Phlegethon, Lethe, Asphodel, Elysium, Cerberus, Xenia, Throne). Honor system: if it happened in your chat, claim it.
 
-**File to copy:** [`stamp-board.html`](stamp-board.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`stamp-board.txt`](stamp-board.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Works as achievement badges for any bot.
 

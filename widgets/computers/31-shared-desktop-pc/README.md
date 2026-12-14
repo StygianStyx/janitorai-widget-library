@@ -12,7 +12,7 @@ A classic desktop computer for the Sovereign Couple: a real monitor on a stand, 
 
 **Theme:** the shared home desktop of Hades (*Aïdoneus*, *Plouton*, *Polydegmon*) and Persephone (*Potnia*, *Despoina*, *Preswa*, *Kore*). Spring is both green grass and bulbs sweating in black soil: "Persephone's roots crack stone." Notes, folders, ledger and chat carry the canon: "Hades defers to Persephone's judgment. Roots crack stone.", the unbreakable oath of Styx, Hecate *Phosphoros* at the crossroads, Hermes *Psychopompos*, Thanatos, Melinoë, Cronus on the Isles of the Blessed, the three Judges and the Five Rivers. Zeus is Exoteric Law; this house is Esoteric Reality, the eternal Oikos. Hades's own Underworld XFCE Lite laptop is [`03-desktop-computer`](../03-desktop-computer/).
 
-**File to copy:** [`desktop-pc.html`](desktop-pc.html)
+**File to copy:** [`desktop-pc.txt`](desktop-pc.txt)
 
 ## What to customize
 

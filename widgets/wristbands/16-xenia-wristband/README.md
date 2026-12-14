@@ -4,7 +4,7 @@
 
 A shimmering access wristband. Tap it for the law of xenia (enter with invitation, leave with permission, respect the house's boundaries) and three access tiers.
 
-**File to copy:** [`wristband.html`](wristband.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`wristband.txt`](wristband.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Swap the tiers for your card's VIP levels, factions or relationship stages.
 

@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: RELIC SHELF (delete from here to END to remove) ===== -->
 <h2>&#10022; Relic Shelf &#10022;</h2><div class="uw-shelf">
 <a class="uw-relic" href="https://janitorai.com"><img src="https://ella.janitorai.com/media-approved/4e8GsWdE91hWh4NbAhbYO.webp" alt=""><span>Hades</span></a>

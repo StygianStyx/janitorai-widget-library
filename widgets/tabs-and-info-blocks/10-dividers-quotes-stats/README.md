@@ -6,7 +6,7 @@ Mix-and-match blocks: CSS dividers, an animated GIF divider, an animated GIF ban
 
 **Theme:** Hades's vow on the quote plaque, sovereignty and restraint stat bars, and relic ribbons for the obsidian throne, basalt seat, saffron veil and golden sickle.
 
-**File to copy:** [`blocks.html`](blocks.html)
+**File to copy:** [`blocks.txt`](blocks.txt)
 
 ## What to customize
 

@@ -6,7 +6,7 @@ Every widget has its own folder with the HTML to copy, a README and a `preview.p
 
 | Preview | Widget | Copy this file | Folder |
 |---|---|---|---|
-| <a href="23-cerberus-pet"><img src="23-cerberus-pet/preview.png" width="160"></a> | **Cerberus, Pet Widget** | [`23-cerberus-pet/cerberus.html`](23-cerberus-pet/cerberus.html) | [`23-cerberus-pet/`](23-cerberus-pet) |
+| <a href="23-cerberus-pet"><img src="23-cerberus-pet/preview.png" width="160"></a> | **Cerberus, Pet Widget** | [`23-cerberus-pet/cerberus.txt`](23-cerberus-pet/cerberus.txt) | [`23-cerberus-pet/`](23-cerberus-pet) |
 
 Back to [`widgets/`](../) &#183; [root README](../../README.md)
 

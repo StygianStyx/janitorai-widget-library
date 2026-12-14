@@ -4,7 +4,7 @@
 
 Three wrapped presents that unwrap into an image, a note and a big candy-colored link button.
 
-**File to copy:** [`nbc-present-buttons.html`](nbc-present-buttons.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-present-buttons.txt`](nbc-present-buttons.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

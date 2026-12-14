@@ -4,7 +4,7 @@
 
 A vault door and four combination codes. Only one opens the treasury (hint: count the seeds); the wrong ones make Cerberus growl.
 
-**File to copy:** [`vault-lock.html`](vault-lock.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`vault-lock.txt`](vault-lock.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Hide a secret, an NSFW toggle note or bonus lore behind the right code.
 

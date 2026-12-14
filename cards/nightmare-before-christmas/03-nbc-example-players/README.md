@@ -4,7 +4,7 @@
 
 Three compact styles, no plain dropdowns: candy-cane bar players, gift-tag minis and a peppermint now-playing card with equalizer bars.
 
-**File to copy:** [`nbc-example-players.html`](nbc-example-players.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-example-players.txt`](nbc-example-players.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

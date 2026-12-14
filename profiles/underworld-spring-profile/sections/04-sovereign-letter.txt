@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: SOVEREIGN LETTER (delete from here to END to remove) ===== -->
 <h2>&#10022; A Letter &#10022;</h2><div class="uw-letter">
 <p>Dear reader,</p><p>Write a welcome note here. <b>Nothing is taken that is not freely yielded</b>: say what your bots are about, what you take requests for, and how to reach you.</p><p>&#8212; Your Name</p></div>

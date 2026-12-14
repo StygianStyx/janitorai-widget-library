@@ -4,7 +4,7 @@
 
 A scrolling ON AIR news ticker with a blinking live light.
 
-**File to copy:** [`ticker.html`](ticker.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`ticker.txt`](ticker.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Put world news, rumors or patch notes in it.
 

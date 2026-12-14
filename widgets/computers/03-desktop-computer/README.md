@@ -8,7 +8,7 @@ Hades's own slim touchscreen laptop (webcam dot, hinge, metal base with a touchp
 
 **Theme:** Hades (*Aïdoneus*, *Plouton*, *Polydegmon*, *Klymenos*) in obsidian and antique gold over the Oikos hearth wallpaper, with plenty of Persephone (*Potnia*, *Preswa*, *Despoina*): "Hades defers to Persephone's judgment. Roots crack stone." He is a proud, gushing father of Melinoë and grown Zagreus-Dionysus. Styx is Persephone's best friend from Enna. Motifs: ambrosia and nectar, asphodel and narcissus, cypress and white poplar, Plouton's cornucopia, golden keys, silver obols, kykeon, and the four black horses (Orphnaeus, Aethon, Nycteus, Alastor). For the desktop both of them share, see [`31-shared-desktop-pc`](../31-shared-desktop-pc/). Showcased in [`cards/hades-showcase-card`](../../../cards/hades-showcase-card/).
 
-**File to copy:** [`computer.html`](computer.html)
+**File to copy:** [`computer.txt`](computer.txt)
 
 ## Images used (JanitorAI Media Library)
 

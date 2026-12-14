@@ -4,7 +4,7 @@
 
 A chalkboard drinks menu: Nectar of Olympus, The Six Seeds, Lethe Spritz, Dionysus Reborn, Saffron Veil, Ambrosia (Friday only).
 
-**File to copy:** [`menu.html`](menu.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`menu.txt`](menu.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for a bar, cafe or shop menu.
 

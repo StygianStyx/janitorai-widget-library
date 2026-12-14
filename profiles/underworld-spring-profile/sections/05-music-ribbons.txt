@@ -1,4 +1,4 @@
-<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.html -->
+<!-- PROFILE-PAGE ONLY. Paste inside the <div class="uw"> wrapper from 00-style-and-wrapper.txt -->
 <!-- ===== START: MUSIC RIBBONS (delete from here to END to remove) ===== -->
 <h2>&#10022; Music &#10022;</h2>
 <div class="uw-rib"><img src="https://ella.janitorai.com/media-approved/L2LwtHjKPyzOrPjC3wLcL.webp" alt=""><b>Toccata and Fugue in D minor &#183; Bach</b><!-- profile pages do not play audio players: this is a plain link to a real public-domain mp3; replace with your own --><a class="uw-play" href="https://files.catbox.moe/18oxaz.mp3" target="_blank" rel="noopener">&#9654; Listen</a></div>

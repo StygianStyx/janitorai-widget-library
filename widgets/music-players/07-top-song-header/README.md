@@ -6,7 +6,7 @@ A glowing gold play button with the song title. Tap to open the player card. Put
 
 **Example:** Bach's *Toccata and Fugue in D minor* (Ashtar Moira, public domain) as a Hades-and-Persephone theme song.
 
-**File to copy:** [`song-header.html`](song-header.html)
+**File to copy:** [`song-header.txt`](song-header.txt)
 
 ## What to customize
 

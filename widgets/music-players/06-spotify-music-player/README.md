@@ -6,7 +6,7 @@ Playlist header with album art, play button and rows. Each row opens a Now Playi
 
 **Theme:** *Songs of the Underworld*, with real public-domain / CC example tracks on every row.
 
-**File to copy:** [`spotify-player.html`](spotify-player.html)
+**File to copy:** [`spotify-player.txt`](spotify-player.txt)
 
 ## What to customize
 

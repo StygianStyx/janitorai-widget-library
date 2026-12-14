@@ -4,7 +4,7 @@
 
 Striped ribbons that open into a carol verse and a playable track.
 
-**File to copy:** [`nbc-carol-ribbons.html`](nbc-carol-ribbons.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-carol-ribbons.txt`](nbc-carol-ribbons.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

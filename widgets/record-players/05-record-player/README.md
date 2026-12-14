@@ -6,7 +6,7 @@ A walnut turntable deck with a track list underneath. Tapping a track opens a sp
 
 **Theme:** Persephone's spring vinyl, playing real public-domain / CC example tracks.
 
-**File to copy:** [`record-player.html`](record-player.html)
+**File to copy:** [`record-player.txt`](record-player.txt)
 
 ## What to customize
 

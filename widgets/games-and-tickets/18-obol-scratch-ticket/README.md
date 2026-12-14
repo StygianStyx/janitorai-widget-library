@@ -4,7 +4,7 @@
 
 A gold-framed ticket with six shimmering silver scratch spots. Each reveals a prize (a fountain of obols, a free crossing, a triple belly rub from Cerberus...).
 
-**File to copy:** [`scratch-ticket.html`](scratch-ticket.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`scratch-ticket.txt`](scratch-ticket.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Swap the prizes for scenario hooks or bonus content.
 

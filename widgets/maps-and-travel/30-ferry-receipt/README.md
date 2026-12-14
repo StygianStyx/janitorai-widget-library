@@ -4,7 +4,7 @@
 
 A paper receipt that unrolls when tapped, barcode included.
 
-**File to copy:** [`receipt.html`](receipt.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`receipt.txt`](receipt.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for a purchase, a contract or a funny itemized list.
 

@@ -6,7 +6,7 @@ Three 3:4 portrait thumbnails that open into a full-width viewer, plus expandabl
 
 **Theme:** pomegranate, asphodel and the lantern-and-key portraits, plus household cards for Hades, Persephone, Dionysus (Zagreus reborn), Melinoe and Cerberus.
 
-**File to copy:** [`gallery.html`](gallery.html)
+**File to copy:** [`gallery.txt`](gallery.txt)
 
 ## What to customize
 

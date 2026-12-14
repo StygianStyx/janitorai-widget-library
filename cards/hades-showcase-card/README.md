@@ -6,7 +6,7 @@ Hades's card, the male showcase card: obsidian, antique gold, basalt vaults and 
 
 > "While you are here, you shall rule all that lives and moves, and you shall have the greatest honors among the deathless gods. Those who defraud you and do not appease your power with offerings shall be punished for evermore." (Hades, HHTD lines 364-369)
 
-**File to copy:** [`description.html`](description.html)
+**File to copy:** [`description.txt`](description.txt)
 
 ## Images used (JanitorAI Media Library)
 

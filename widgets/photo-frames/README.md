@@ -6,7 +6,7 @@ Every widget has its own folder with the HTML to copy, a README and a `preview.p
 
 | Preview | Widget | Copy this file | Folder |
 |---|---|---|---|
-| <a href="02-aura-photo-frame"><img src="02-aura-photo-frame/preview.png" width="160"></a> | **Underworld & Spring Digital Photo Frame (Aura-style)** | [`02-aura-photo-frame/aura-frame.html`](02-aura-photo-frame/aura-frame.html) | [`02-aura-photo-frame/`](02-aura-photo-frame) |
+| <a href="02-aura-photo-frame"><img src="02-aura-photo-frame/preview.png" width="160"></a> | **Underworld & Spring Digital Photo Frame (Aura-style)** | [`02-aura-photo-frame/aura-frame.txt`](02-aura-photo-frame/aura-frame.txt) | [`02-aura-photo-frame/`](02-aura-photo-frame) |
 
 ## Related
 

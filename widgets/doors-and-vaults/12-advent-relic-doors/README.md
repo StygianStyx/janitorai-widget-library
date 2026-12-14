@@ -6,7 +6,7 @@ Six arched vault doors. Open one to reveal its relic in the panel below (one ope
 
 **Theme:** six vault doors: gold of Plouton, silver of Styx, a lyre of the Mysteries, a saffron veil, a garnet seed and the key of the vault.
 
-**File to copy:** [`relic-doors.html`](relic-doors.html)
+**File to copy:** [`relic-doors.txt`](relic-doors.txt)
 
 ## What to customize
 

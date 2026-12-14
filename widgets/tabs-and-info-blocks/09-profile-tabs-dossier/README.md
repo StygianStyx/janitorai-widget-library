@@ -6,7 +6,7 @@ Five tabs (About, Look, Voice, Openers, Bot Info) built from exclusive details i
 
 **Theme:** six tabs (About, Look, Voice, House, Openers, Info). The House tab carries example household lore: Hades, Dionysus, Melinoe, xenia, Plouton, the Isles of the Blessed.
 
-**File to copy:** [`dossier-tabs.html`](dossier-tabs.html)
+**File to copy:** [`dossier-tabs.txt`](dossier-tabs.txt)
 
 ## What to customize
 

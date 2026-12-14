@@ -4,7 +4,7 @@
 
 A pinned route along the banks (Acheron, Styx, Cocytus, Phlegethon, Lethe, Isles of the Blessed). Each stop opens with lore and a playable track.
 
-**File to copy:** [`rivers-map.html`](rivers-map.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`rivers-map.txt`](rivers-map.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for locations, a bar crawl or a travel route.
 

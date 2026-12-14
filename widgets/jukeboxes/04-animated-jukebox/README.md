@@ -6,7 +6,7 @@ Gold-and-obsidian cabinet whose lights blink on Janitor's built-in custom-light-
 
 **Theme:** the cabinet reads HADES & PERSEPHONE. Records play real public-domain / CC example tracks (Toccata and Fugue, Clair de Lune, Moonlight Sonata and more).
 
-**File to copy:** [`jukebox.html`](jukebox.html)
+**File to copy:** [`jukebox.txt`](jukebox.txt)
 
 ## What to customize
 

@@ -4,7 +4,7 @@
 
 A split-flap departures board. Each row is a crossing (Asphodel, Elysium, Isles of the Blessed, Hall of Hades, the Crossroads, Phlegethon) that opens a boarding pass with lore and a playable track.
 
-**File to copy:** [`ferry-board.html`](ferry-board.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`ferry-board.txt`](ferry-board.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Great as an openers menu: one row per greeting.
 

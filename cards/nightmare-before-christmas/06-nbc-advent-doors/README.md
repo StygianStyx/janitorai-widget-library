@@ -4,7 +4,7 @@
 
 Six glowing numbered doors for rules, bio, blocklist, news and more.
 
-**File to copy:** [`nbc-advent-doors.html`](nbc-advent-doors.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-advent-doors.txt`](nbc-advent-doors.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

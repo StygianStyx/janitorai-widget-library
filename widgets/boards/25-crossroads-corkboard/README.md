@@ -4,7 +4,7 @@
 
 Red-string pairs (what the myths got wrong: Zeus's smear, Demeter & Persephone, Zagreus & Dionysus) plus a four-card rumor mill.
 
-**File to copy:** [`crossroads.html`](crossroads.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`crossroads.txt`](crossroads.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 > Use for relationship maps and gossip.
 

@@ -4,7 +4,7 @@
 
 Four wrapped-present records; unwrap one and it spins on a wood-grain deck with tonearm and audio.
 
-**File to copy:** [`nbc-record-player.html`](nbc-record-player.html) (open it, click **Raw**, copy everything, paste into your character's Description)
+**File to copy:** [`nbc-record-player.txt`](nbc-record-player.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
 
 Card-safe: inline CSS only, layers stacked with `display:grid` + `grid-area:1/1` and exclusive `<details name>`, `pointer-events:auto` on every open panel and audio tag.
 

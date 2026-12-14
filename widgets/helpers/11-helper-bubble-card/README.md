@@ -6,7 +6,7 @@ A corner-style helper sprite with a speech-bubble hint; tap it to open the full 
 
 **Theme:** Hecate, keeper of the crossroads torch, as the in-card helper.
 
-**File to copy:** [`helper-bubble-card.html`](helper-bubble-card.html)
+**File to copy:** [`helper-bubble-card.txt`](helper-bubble-card.txt)
 
 ## What to customize
 
