@@ -1,4 +1,4 @@
-# Underworld Showcase Card: Persephone
+# Persephone Showcase Card
 
 ![Preview](./preview.png)
 

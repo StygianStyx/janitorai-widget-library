@@ -125,8 +125,8 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 
 | Preview | Template | File | What's in it |
 |---|---|---|---|
-| <a href="cards/underworld-showcase-card"><img src="cards/underworld-showcase-card/preview.png" width="120"></a> | **Underworld Showcase Card: Persephone** | [`cards/underworld-showcase-card/description.txt`](cards/underworld-showcase-card/description.txt) | Sunlit spring + chthonic streak: anime Persephone hero, the Him section, Persephone's Phone, Aura frame, jukebox, dossier tabs |
 | <a href="cards/hades-showcase-card"><img src="cards/hades-showcase-card/preview.png" width="120"></a> | **Hades Showcase Card** | [`cards/hades-showcase-card/description.txt`](cards/hades-showcase-card/description.txt) | Obsidian and hearthlight: anime Hades, HHTD 364-369 quote, his Underworld XFCE Lite laptop, Proud Father, the Court Below |
+| <a href="cards/persephone-showcase-card"><img src="cards/persephone-showcase-card/preview.png" width="120"></a> | **Persephone Showcase Card** | [`cards/persephone-showcase-card/description.txt`](cards/persephone-showcase-card/description.txt) | Sunlit spring + chthonic streak: anime Persephone hero, the Him section, Persephone's Phone, Aura frame, jukebox, dossier tabs |
 | <a href="cards/sovereign-couple-card"><img src="cards/sovereign-couple-card/preview.png" width="120"></a> | **Sovereign Couple Card** | [`cards/sovereign-couple-card/description.txt`](cards/sovereign-couple-card/description.txt) | Dual-throne layout: couple cover, both quotes, their shared desktop PC, the Oikos, the family, Styx & the Oceanids of Enna |
 
 ### Pure Placeholder Card Template
@@ -232,7 +232,7 @@ janitorai-widget-library/
 │   maps-and-travel/ chats/ tickers/ menus/ gauges/ pets/
 │                          (each widget keeps its own numbered folder, README and preview.png)
 ├── cards/                 themed full cards, one subfolder each:
-│                          underworld-showcase-card/ (Persephone), hades-showcase-card/, sovereign-couple-card/,
+│                          hades-showcase-card/, persephone-showcase-card/, sovereign-couple-card/,
 │                          nightmare-before-christmas/ (6 gothic-holiday card widgets),
 │                          pure-template/ (male/, female/, miscellaneous-phones/)
 └── profiles/              profile-page templates (<style> allowed, no audio):
