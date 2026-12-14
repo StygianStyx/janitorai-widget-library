@@ -129,7 +129,7 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 
 ### Pure Placeholder Card Template
 
-Blank templates with placeholder text and flat labeled example images, in [cards/pure-template/](cards/pure-template): [male/](cards/pure-template/male) (Android phone, red accents), [female/](cards/pure-template/female) (iPhone, pink accents) and [miscellaneous-phones/](cards/pure-template/miscellaneous-phones). Both example GIFs are still pending moderation.
+Blank templates with placeholder text and flat labeled example images, in [cards/pure-template/](cards/pure-template). Paste [male/description.txt](cards/pure-template/male/description.txt) (Android phone, red accents), [female/description.txt](cards/pure-template/female/description.txt) (iPhone, pink accents), or a phone style from [miscellaneous-phones/](cards/pure-template/miscellaneous-phones) ([Mina](cards/pure-template/miscellaneous-phones/misc_phone_mina_style.txt), [Paige](cards/pure-template/miscellaneous-phones/misc_phone_paige_style.txt), [modular](cards/pure-template/miscellaneous-phones/misc_phone_modular_style.txt)). Both example GIFs are still pending moderation.
 
 ## 🌸 Profile-page templates (profile page only)
 

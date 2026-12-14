@@ -7,7 +7,6 @@ A blank, pure-placeholder JanitorAI character-card description. Every piece of t
 | File | Use |
 |---|---|
 | [description.txt](description.txt) | **Paste this** into the character Description (plain text, ready to copy) |
-| [description.html](description.html) | Same content, for opening in a browser to preview |
 
 ## What's inside
 

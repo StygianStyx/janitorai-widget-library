@@ -4,11 +4,11 @@ Extra phone examples in other existing phone styles, stripped to pure placeholde
 
 | File | Style |
 |---|---|
-| [misc_phone_mina_style.txt](misc_phone_mina_style.txt) / [.html](misc_phone_mina_style.html) | Mina-style iPhone with the full app set |
-| [misc_phone_paige_style.txt](misc_phone_paige_style.txt) / [.html](misc_phone_paige_style.html) | Paige-style phone |
-| [misc_phone_modular_style.txt](misc_phone_modular_style.txt) / [.html](misc_phone_modular_style.html) | Modular phone (repo widget 13 style) |
+| [misc_phone_mina_style.txt](misc_phone_mina_style.txt) | Mina-style iPhone with the full app set |
+| [misc_phone_paige_style.txt](misc_phone_paige_style.txt) | Paige-style phone |
+| [misc_phone_modular_style.txt](misc_phone_modular_style.txt) | Modular phone (repo widget 13 style) |
 
-Paste the .txt files; the .html copies are for browser preview.
+Paste the .txt files.
 
 <p><img src="preview_mina.webp" width="220"> <img src="preview_paige.webp" width="220"></p>
 
