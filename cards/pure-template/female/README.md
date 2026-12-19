@@ -14,10 +14,10 @@ Header and footer images, title block, cover, a visible animated GIF slot, info 
 
 <p><img src="preview_phone.webp" width="220"> <img src="preview_pc_remote.webp" width="440"></p>
 
-> **Note:** both example GIFs (male and female) are still **pending moderation** on the JanitorAI Media Library. Until they are approved, the GIF slot shows that card's approved scene_1 image as a static fallback, marked `<!-- EXAMPLE_GIF_PENDING -->` in the file so it is easy to swap later.
+> **Note:** both example GIFs (male and female) are still **pending moderation** on the JanitorAI Media Library. Until they are approved, the GIF slot shows that card's approved scene_1 image as a static fallback.
 
 All images are approved JanitorAI Media Library links. Audio uses public-domain example MP3s on Catbox.
 
-Other phone styles: [../miscellaneous-phones/](../miscellaneous-phones).
+Other phone styles: [../standalone-phones/](../standalone-phones).
 
 CC0: use, edit, remix and paste without credit.

@@ -66,7 +66,7 @@ Widgets are grouped into category folders inside [`widgets/`](widgets) (see the 
 | **Menus** | [`widgets/menus/`](widgets/menus) | 28 |
 | **Gauges** | [`widgets/gauges/`](widgets/gauges) | 26 |
 | **Pets** | [`widgets/pets/`](widgets/pets) | 23 |
-| **Full cards** | [`cards/`](cards) | Underworld showcase (Persephone), Hades showcase, Sovereign Couple, Nightmare Before Christmas collection, Pure Placeholder Card Template (male, female, miscellaneous phones) |
+| **Full cards** | [`cards/`](cards) | Underworld showcase (Persephone), Hades showcase, Sovereign Couple, Nightmare Before Christmas collection, Pure Placeholder Card Template (male, female, standalone phones) |
 | **Profiles** | [`profiles/`](profiles) | Underworld & Spring, Blinking Corner Helper, Nightmare Before Christmas |
 | **Guide** | [`anigroks-guide/`](anigroks-guide) | AniGrok's Guide |
 
@@ -131,7 +131,7 @@ The matching **profile page** template is in [`profiles/nightmare-before-christm
 
 ### Pure Placeholder Card Template
 
-Blank templates with placeholder text and flat labeled example images, in [cards/pure-template/](cards/pure-template). Paste [male/description.txt](cards/pure-template/male/description.txt) (Android phone, red accents), [female/description.txt](cards/pure-template/female/description.txt) (iPhone, pink accents), or a phone style from [miscellaneous-phones/](cards/pure-template/miscellaneous-phones) ([Mina](cards/pure-template/miscellaneous-phones/misc_phone_mina_style.txt), [Paige](cards/pure-template/miscellaneous-phones/misc_phone_paige_style.txt), [modular](cards/pure-template/miscellaneous-phones/misc_phone_modular_style.txt)). Both example GIFs are still pending moderation.
+Blank templates with placeholder text and flat labeled example images, in [cards/pure-template/](cards/pure-template). Paste [male/description.txt](cards/pure-template/male/description.txt) (Android phone, red accents), [female/description.txt](cards/pure-template/female/description.txt) (iPhone, pink accents), or a phone style from [standalone-phones/](cards/pure-template/standalone-phones) ([Mina](cards/pure-template/standalone-phones/misc_phone_mina_style.txt), [Paige](cards/pure-template/standalone-phones/misc_phone_paige_style.txt), [modular](cards/pure-template/standalone-phones/misc_phone_modular_style.txt)). Both example GIFs are still pending moderation.
 
 ## 🌸 Profile-page templates (profile page only)
 
@@ -234,7 +234,7 @@ janitorai-widget-library/
 ├── cards/                 themed full cards, one subfolder each:
 │                          hades-showcase-card/, persephone-showcase-card/, sovereign-couple-card/,
 │                          nightmare-before-christmas/ (6 gothic-holiday card widgets),
-│                          pure-template/ (male/, female/, miscellaneous-phones/)
+│                          pure-template/ (male/, female/, standalone-phones/)
 └── profiles/              profile-page templates (<style> allowed, no audio):
                            underworld-spring-profile/, helper-bubble-profile/, nightmare-before-christmas/
 ```
