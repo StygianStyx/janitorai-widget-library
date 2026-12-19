@@ -3373,7 +3373,7 @@ On desktop, @_Mavuika_'s monochrome profile shows the avatar, bio, three `<detai
 | Split-screen sidebar layout, `.pp-*` reskin, relabeled counters | No | Yes |
 
 
-### 28.4 Working Videos, Pure-HTML TV Channel Switchers, Zero-Height Summary Triggers & Gift-Unwrap Video Reveals (December 19, 2026)
+### 28.4 Working Videos, Pure-HTML Multi-Feed Video Decks, Zero-Height Summary Triggers & Sealed-Reel Video Reveals (December 19, 2026)
 
 Source: a live public character card (the "Emma Carter" Christmas card) whose description uses four `<video>` players, a CRT TV with channel buttons and a power button, and a gift box that unwraps into a looping video. Its saved HTML was loaded in headless Chrome and every control was clicked, at desktop and phone widths. Styx also tested the live card and found that **a lot of it doesn't actually work**: unwrapping the gift shows a black box, and the intro videos won't play.
 
@@ -3383,7 +3383,7 @@ Source: a live public character card (the "Emma Carter" Christmas card) whose de
 >
 > - **Do NOT host card MP4s on ImageKit's free tier.** Once a card gets traffic, its bandwidth cap turns every video into a dead black box.
 > - **Use Catbox direct links instead:** `https://files.catbox.moe/NAME.mp4` (up to 200 MB per file; the same host our cards already use for MP3s), or another direct-link host/CDN that doesn't throttle bandwidth.
-> - **Always add a `poster`:** `poster="https://ella.janitorai.com/media-approved/....webp"`, a still frame uploaded to the Janitor Media Library. Tested in Chrome: when the MP4 fails with 429, a `<video>` with a poster still displays the poster, so viewers see a picture instead of a black box, both before playback and if the video fails.
+> - **`poster` is not verified on live cards.** None of the four `<video>` tags in the saved live DOM of that card carries a `poster`, so we cannot prove the attribute survives the card sanitizer either way. In Chrome a `poster` does help, but do not rely on it alone: give the `<video>` `background:transparent` and put a styled fallback plate (a grid layer with `grid-area:1/1` behind the video) underneath. Tested in Chrome with a failing MP4 and no `poster`: a muted loop with no controls lets the fallback plate show through; a voiced video with `controls` paints its own dark control panel over the plate. Original poster note: **always add a `poster`:** `poster="https://ella.janitorai.com/media-approved/....webp"`, a still frame uploaded to the Janitor Media Library. Tested in Chrome: when the MP4 fails with 429, a `<video>` with a poster still displays the poster, so viewers see a picture instead of a black box, both before playback and if the video fails.
 > - Check a link before delivery: `curl -sI https://files.catbox.moe/NAME.mp4` must show `200` and `content-type: video/mp4`. Check again after the card is public.
 
 #### 28.4.1 The two `<video>` patterns that work on cards
@@ -3462,15 +3462,15 @@ Cards can't use selectors, so the Emma card passes "open or closed" to neighbour
 - The row-2 spacer is what gives the widget its visible height, because row 1 is 0 to 2 px tall and the layers overflow it visibly.
 - Verified in Chrome on the Emma card's gift and postcard. It needs `container-type:size` and `tan()`/`atan2()` (Chrome 111+, Safari 15.4+, Firefox 108+).
 
-#### 28.4.4 Gift unwrap → autoplaying video reveal
+#### 28.4.4 Sealed reveal → autoplaying video (technique seen on that card as a gift unwrap)
 
 The gift stacks a looping video layer, a CSS-built 3D gift box, ribbon bow, tag and "tap to unwrap" pill in one grid cell. One `<details>` has a zero-height summary whose child is a transparent sheet covering the whole box, so tapping anywhere on the box toggles it. Opening flips the sensor from 0 to 1: the box, bow and tag fade out, and the video layer fades in showing `<video autoplay muted loop>`. Tapping again re-wraps it.
 
-In Chrome the original gift **does open and close correctly** (video layer opacity 0 → 1 → 0). What the viewer sees after unwrapping is black only because the MP4 host returns 429. **Fix: host the loop on Catbox and add a `poster`.**
+In Chrome the original gift **does open and close correctly** (video layer opacity 0 → 1 → 0). What the viewer sees after unwrapping is black only because the MP4 host returns 429. **Fix: host the loop on Catbox, and keep a styled fallback layer behind the video (see the `poster` note above).**
 
-Ready-made template: [`widgets/video-players/32-gift-unwrap-video-reveal/`](../widgets/video-players/32-gift-unwrap-video-reveal).
+Our own ready-made template, with an original design (an obsidian archive plate with film-sprocket rails and a crimson wax seal, **BREAK SEAL &#183; PLAY REEL**, then **RESEAL** / **REEL LIVE** over the loop): [`widgets/video-players/32-sealed-reel-video-reveal/`](../widgets/video-players/32-sealed-reel-video-reveal). Click-tested in headless Chrome at 900 px and 400 px.
 
-#### 28.4.5 Pure-HTML TV / multi-channel video switcher
+#### 28.4.5 Pure-HTML multi-feed video switcher (technique seen on that card as a TV with channel buttons)
 
 How the Emma card's TV is built (no JavaScript, no `<style>`):
 
@@ -3485,14 +3485,14 @@ Traps found on that TV and while rebuilding it:
 
 | Trap | What happens | Do this instead |
 |---|---|---|
-| ImageKit MP4 links | `429 Bandwidth Limit Exceeded`, black screen, Play does nothing | Catbox MP4 + `poster` |
-| No `poster` | A failed or not-yet-played video is a black box | Always set `poster` to a Media Library still |
+| ImageKit MP4 links | `429 Bandwidth Limit Exceeded`, black screen, Play does nothing | Catbox MP4 + fallback plate behind the video |
+| No `poster` | A failed or not-yet-played video can be a black box, and `poster` itself is unverified on live cards | Set `poster` if you like, and put a styled fallback plate behind a `background:transparent` video |
 | `pointer-events:none` on a parent `<details>` | It is **inherited**: videos and buttons inside stop receiving clicks | Put `pointer-events:auto` on every `<video>` and button. Check with `document.elementFromPoint()` over the play button: it must return the `VIDEO` |
 | Fixed-pixel `margin-top` on buttons | Buttons only line up while everything above them keeps the same height | Use offsets relative to the panel, and test at phone width |
 | Power effect built on the container sensor | More moving parts; depends on `tan()`/`atan2()` support | Put the channels **inside** the power `<details open>`. Closing power hides them natively and shows the standby screen behind |
 | Switching channels or powering off | A hidden video **keeps playing**, so its sound continues until the clip ends | Keep voiced clips short; cards have no JavaScript to pause them |
 
-Ready-made template: [`widgets/video-players/33-tv-video-channel-switcher/`](../widgets/video-players/33-tv-video-channel-switcher). It was click-tested in headless Chrome at 900 px and 400 px: STANDBY, CH 01, CH 02, CH 03, POWER off and POWER on all land on their buttons and switch correctly; the video is clickable and plays; the poster shows when an MP4 fails.
+Our own ready-made template, with an original design (a smoked-obsidian monitor console: top status strip `FEED MONITOR // 03 CHANNELS` with POWER on the right, a full-width 16:9 screen, a horizontal control deck **below** the screen with STANDBY, FEED 01, FEED 02, FEED 03, and a dark-glass caption bar): [`widgets/video-players/33-multi-feed-video-deck/`](../widgets/video-players/33-multi-feed-video-deck). It was click-tested in headless Chrome at 900 px and 400 px: STANDBY, FEED 01, FEED 02, FEED 03, POWER off and POWER on all land on their pills and switch correctly, and the video is clickable and plays.
 
 #### 28.4.6 Other techniques on that card (all responded in Chrome)
 
@@ -3506,10 +3506,10 @@ Ready-made template: [`widgets/video-players/33-tv-video-channel-switcher/`](../
 #### 28.4.7 Video checklist before delivery
 
 1. Every MP4 URL returns `200` and `video/mp4` (Catbox or another non-throttled direct host; never ImageKit free tier).
-2. Every `<video>` has a `poster` from the Janitor Media Library.
+2. Every `<video>` has a styled fallback plate behind it (`background:transparent` on the video); add a `poster` from the Janitor Media Library as an optional extra, since `poster` is not verified on live cards.
 3. Loops: `autoplay muted loop playsinline`. Voiced clips: `controls playsinline preload="metadata"`.
 4. Every `<video>` under a `pointer-events:none` ancestor has `pointer-events:auto`.
-5. Click every channel, power, unwrap and re-wrap, at desktop and phone width, after saving and refreshing.
+5. Click every feed, power, seal and reseal control, at desktop and phone width, after saving and refreshing.
 
 ---
 

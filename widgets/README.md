@@ -24,7 +24,7 @@ The 33 standalone card widgets, grouped by category. Each category folder has it
 | [Menus](menus) | [`28-symposium-menu`](menus/28-symposium-menu) |
 | [Gauges](gauges) | [`26-ledger-gauges`](gauges/26-ledger-gauges) |
 | [Pets](pets) | [`23-cerberus-pet`](pets/23-cerberus-pet) |
-| [Video Players](video-players) | [`32-gift-unwrap-video-reveal`](video-players/32-gift-unwrap-video-reveal), [`33-tv-video-channel-switcher`](video-players/33-tv-video-channel-switcher) |
+| [Video Players](video-players) | [`32-sealed-reel-video-reveal`](video-players/32-sealed-reel-video-reveal), [`33-multi-feed-video-deck`](video-players/33-multi-feed-video-deck) |
 
 Themed collections and full cards live in [`cards/`](../cards); profile-page templates live in [`profiles/`](../profiles).
 
