@@ -40,6 +40,7 @@ Every code snippet in this guide is written to avoid the things Janitor strips: 
 15. [Community Wisdom: the JanitorAI Discord CSS Forum](#15-community-wisdom-the-janitorai-discord-css-forum)
 16. [From the Server: Models, Lorebooks & Sharing Your Bots](#16-from-the-server-models-lorebooks-sharing-your-bots)
 17. [Resources and Tools](#17-resources-and-tools)
+28. [New Discoveries: Card and Profile Techniques (December 18, 2026)](#28-new-discoveries-card-and-profile-techniques-december-18-2026)
 
 ---
 
@@ -1433,6 +1434,8 @@ These links were checked at the time of writing. Prefer the official editor as t
 - [HTML Online Viewer](https://html.onlineviewer.net/) — Paste HTML and CSS for a quick live preview while you work.
 - [KoboldAI Lite character card viewer](https://lite.koboldai.net/charcard) — Open and inspect PNG/JSON character cards before you import them.
 - [Puppy's Bio Builder](https://puppywastaken.github.io/JAI-Bio-Builder/) — Community tool recommended in the forum for building description HTML, including as a starting point before adapting a template such as Tigercard.
+- [JAI Bio Publisher](https://dezea.cat/publisher) — Third-party bio editor by @Dezea, checked December 18, 2026: live preview with Janitor's stylesheet, warnings for CSS Janitor strips, and HTML import/publish through an extension or Console snippet. See 28.1.7.
+- [JAI bio guide by DelightfulTempe](https://rentry.co/jai-bio-guide-by-delightfultempe) — Community bio guide linked from @Dezea's creator-tool card.
 - [Avalon — JanitorAI Profile CSS Studio](https://tools.from-avalon.com/janitor-profile-maker/) — Community profile builder shared in the forum. The listing advertises a live preview of the real page ("what renders here renders on your profile").
 
 ### Community templates from the CSS forum
@@ -1507,6 +1510,7 @@ Part II contents:
 25. Lessons From Past Bots
 26. Where It Went Wrong: Troubleshooting Live Cards
 27. The Pre-Delivery Checklist
+28. New Discoveries: Card and Profile Techniques (December 18, 2026)
 
 ---
 
@@ -1544,6 +1548,7 @@ Part I was written from general testing. Live cards since then proved some thing
 - **Lorebooks are Scripts, and there is no token-budget setting.** Part I's lorebook tables and 8.5 once said to set a `token_budget`. Use the size caps in 21.8 and the Message Depth rules in 21.7 instead.
 - **Ten greetings maximum.** Anything beyond ten becomes a lorebook trigger scene (Chapter 20).
 - **Only Janitor Media Library URLs** (`ella.janitorai.com/media-approved/...`) render for viewers. External image tags are stripped.
+- **December 18, 2026 update (Chapter 28):** native `<video>` players with direct MP4 links, and native form controls (`<input type="checkbox">`, `<input type="range">`, `<select>`, `<progress>`), work on **bot descriptions**. Inline `url('data:image/svg+xml,...')` textures also survive on cards. Section 2.1 and 1.2 are older on these points.
 
 ### 18.5 A reliable build order
 
@@ -3178,6 +3183,194 @@ A pass here does not replace the manual list above. The hometown-privacy rule, t
 ---
 
 Made by Stygian Styx & Grok Bot.
+
+---
+
+## 28. New Discoveries: Card and Profile Techniques (December 18, 2026)
+
+Checked on December 18, 2026, against live public pages: @Dezea's character card and her "New Tool for Creators" card, plus the profiles of @lilynx, @gohan-0509, @_Mavuika_, and @Renderfull, and the full-library paste check of all 60 library `.txt` files. Where this chapter and an older row disagree, **this chapter wins**, because it comes from pages that are live right now.
+
+The split between the two surfaces still holds:
+
+- **Character cards (bot descriptions):** inline `style=""` only. No `<style>`, no classes, no custom `@keyframes`, no `position:absolute`/`fixed`. Everything in 28.1 is built that way.
+- **Profiles (About Me):** one `<style>` block, classes, custom `@keyframes`, `position:fixed`, `:has()`, pseudo-elements, and restyling of Janitor's own `.pp-*` classes. Everything in 28.2 depends on those and **does not work on a card**.
+
+### 28.1 Character-card discoveries (inline only)
+
+**Corrections to older rows.** Section 2.1 says `<video>` and `<input>` are disabled, and 1.2 says "no checkboxes, no `<input>`". On the live cards checked today, native `<video>` players and native form controls (`<input type="checkbox">`, `<input type="range">`, `<select>`, `<progress>`) render and work inside a bot description. Section 2.1 also lists CSS `url()` as stripped, which is still true for external files, but inline `data:image/svg+xml` URLs inside `url(...)` survive (see below).
+
+#### 28.1.1 Janitor's built-in keyframes, called from inline `animation:`
+
+A card cannot declare `@keyframes`, but an inline `animation:` can name keyframes that Janitor's own site stylesheet already defines (Chapter 6). Four of them were confirmed in Janitor's stylesheet and seen animating on @Dezea's card:
+
+| Keyframe (site definition) | @Dezea's timings | Use it for |
+|---|---|---|
+| `shine`: `transform:translate(-100%)` to `translate(100%)` | Fast, `6s` to `9s`, `linear infinite` | A sweeping holographic sheen across a panel or image overlay. |
+| `shine` (same keyframe) | Slow, `20s` to `26s`, `linear infinite` | A **live scrolling ticker / marquee**: a wide `white-space:nowrap` line inside an `overflow:hidden` strip. |
+| `dot`: `scale(.8)` to `scale(1.1)` to `scale(.8)` | `1.5s` to `2.2s`, `ease-in-out infinite` | Pulsing status or recording LEDs, "live" dots. |
+| `jump`: `translateY(0)` to `translateY(-10px)` to `translateY(0)` | `3.6s`, `ease-in-out infinite` | Gentle floating or bouncing accents and icons. |
+| `custom-flicker`: `opacity:1`, then `.8` at 80%, back to `1` | `4s`, `ease-in-out infinite` | Subtle neon or CRT flicker. |
+
+Ticker pattern (adapted from her card):
+
+```html
+<div style="overflow:hidden;background:#0a1420;border-top:1px solid rgba(56,224,200,.18);">
+  <div style="padding:7px 0;white-space:nowrap;animation:shine 24s linear infinite;font:400 10px/1.5 Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:#5f93a8;">
+    <span style="display:inline-block;white-space:nowrap;">NOW SHOWING &#10022; UNDERWORLD ANTHOLOGY &#10022; NOW SHOWING &#10022; UNDERWORLD ANTHOLOGY &#10022;</span>
+  </div>
+</div>
+```
+
+Status LED:
+
+```html
+<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4477;box-shadow:0 0 8px #ff4477;animation:dot 1.8s ease-in-out infinite;"></span>
+```
+
+Note on `transform`: section 18.4 says `transform` is stripped from descriptions. A static `transform:` in an inline style may still be dropped, but the transforms **inside** these site keyframes do animate on live cards. Use the keyframe names for motion; do not rely on a static inline `transform` for layout.
+
+#### 28.1.2 Native `<video>` players on cards
+
+@Dezea's creator-tool card has three working `<video>` players with external `.mp4` links. Two of them show their native controls (`0:00 / 0:50` and `0:00 / 0:45`) on the live page. So, like `<audio>` with external MP3s, `<video>` survives the card sanitizer when it points at a direct MP4 file:
+
+```html
+<video controls playsinline preload="metadata" src="https://example.com/clip.mp4" style="display:block;width:100%;max-width:100%;height:auto;border-radius:10px;"></video>
+```
+
+Rules of thumb:
+
+- **Cards only.** Profiles strip media players the same way they strip `<audio>`; do not plan a profile video.
+- Use `controls` and `preload="metadata"`, never autoplay.
+- @Dezea serves her MP4s from her own domain (`dezea.cat`), just as card `<audio>` can use external MP3s (Catbox). Images and GIFs still go to the Janitor Media Library.
+- Test after saving and refreshing, as with audio.
+
+#### 28.1.3 Native form controls on cards
+
+@Dezea's card shows working checklists, sliders, a dropdown, and a meter bar, all themed with `accent-color`:
+
+```html
+<input type="checkbox" style="width:12px;height:12px;accent-color:#ff7a9c;flex:none;" checked>
+<input type="range" min="0" max="100" value="92" style="width:100%;accent-color:#ff4d43;cursor:pointer;">
+<select style="appearance:none;padding:5px 22px 5px 8px;border:1px solid rgba(183,140,255,.45);border-radius:2px;background-color:#111624;color:#c7a8ff;">
+  <option>as filed</option>
+  <option>by risk</option>
+</select>
+<progress value="6" max="6" style="width:118px;height:9px;accent-color:#b78cff;"></progress>
+```
+
+These are display props: a visitor can tick a box or drag a slider, but nothing is saved and nothing reacts unless it is CSS. Keep `<details>` as the engine for tabs and panels. `<button>` and `<label>` were not part of this check.
+
+#### 28.1.4 Inline `data:image/svg+xml` textures and stamps
+
+External `background:url(...)` images are still disabled on cards, but @Dezea's card uses `url('data:image/svg+xml;utf8,...')` for small inline SVG: film-grain noise (an SVG `feTurbulence` filter), grid overlays, vector stamps/seals, and small icons such as the arrow on her `<select>`. Nothing needs hosting.
+
+```html
+<div style="background-color:#0c1020;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.35%22/%3E%3C/svg%3E');">...</div>
+```
+
+This only applies to data URIs. A `url()` that points at a hosted file is still disabled. URL-encode the SVG (`%3C`, `%22`, `%23`) and keep it small. This is different from an inline `<svg>` tag, which is still stripped.
+
+#### 28.1.5 Small styling polish
+
+- `writing-mode:vertical-rl` for sideways dossier or spine labels along the edge of a panel (she uses it six times as vertical section labels).
+- CSS `filter:` for photo grading and glows: `grayscale()`, `sepia()`, `contrast()`, `saturate()`, `brightness()`, and `drop-shadow()` (for example `filter:grayscale(.2) contrast(1.08) sepia(.08)` and `filter:drop-shadow(0 0 14px rgba(183,140,255,.5))`).
+- The same core engine as our library: `display:grid` + `grid-area:1/1` layering, exclusive `<details name="user-content-...">` tabs, and `container-type` with `cqw`/`clamp()` for scaling.
+
+#### 28.1.6 Card paste hygiene (verified across all 60 library files)
+
+The full-library check on December 18, 2026 fixed 34 card/widget files. The rules:
+
+- **No blank lines, and no lines starting with `- `, inside multiline HTML text blocks** such as phone or computer Notes apps. Markdown ends an HTML block at a blank line, and `- ` lines become spaced-out `<ul><li>` lists. Use `<br>` for line breaks inside those blocks.
+- **Strip every HTML comment (`<!-- ... -->`)** from card paste files. A comment sitting where an attribute belongs (for example after `<img ...>`) can print raw attributes on the page or break rendering.
+- **Prefix every `<details name="...">` with `user-content-`**, matching the `user-content-` prefix Janitor's sanitizer adds to IDs.
+- **No nested `<p>` tags** (a `<p>` inside a `<p>` gets split by the browser).
+- **Replace `background:url(...)` wallpapers with a real `<img>`** layered behind the content with `display:grid` + `grid-area:1/1`.
+
+The 13 profile files were checked against profile rules and needed none of these card fixes: `<style>`, positioning, custom keyframes, and instructional comments are allowed on profiles.
+
+#### 28.1.7 Creator tools and community references
+
+- [JAI Bio Publisher](https://dezea.cat/publisher), by @Dezea: a third-party HTML bio editor for JanitorAI creators. It shows a live preview with Janitor's real stylesheet, warns about CSS Janitor will strip before you paste, can import the live HTML back from a bot, and can push raw HTML to a bot, lorebook, or script through a browser extension or a Console snippet. It is a third-party tool, so treat it as optional help, and never sign in anywhere on the assistant's computer.
+- [JAI bio guide by DelightfulTempe](https://rentry.co/jai-bio-guide-by-delightfultempe): a community bio guide linked from her card.
+
+### 28.2 Profile-only discoveries (do not use on character cards)
+
+All of these need a profile `<style>` block, classes, `position:fixed`, `:has()`, or custom `@keyframes`. None of them can be pasted into a bot description.
+
+#### 28.2.1 Dismissible full-screen splash screen and floating corner drawer (`@lilynx`)
+
+@lilynx's Netflix-style profile opens with a full-screen welcome gate. It is a `<details open>` whose `<summary>` is the whole screen (`position:fixed;inset:0`). Clicking "ENTER PROFILE" closes the `<details>`, and one rule hides the screen:
+
+```html
+<div class="titoo-welcome">
+  <details open>
+    <summary class="tw-screen">
+      <span class="tw-enter">ENTER PROFILE</span>
+    </summary>
+  </details>
+</div>
+```
+
+```css
+.titoo-welcome .tw-screen { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 999999; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.titoo-welcome details:not([open]) .tw-screen { display: none; }
+```
+
+The same profile pins a red "STATUS UPDATES" `<details>` to the bottom-right corner (`.titoo-netflix { position: fixed; right: 22px; bottom: 22px; z-index: 999999; }`). Clicking its summary opens a floating panel (`.titoo-netflix[open] .tnf-popup { display: block; }`) that stays put while the page scrolls. It also rewrites the top bar and search placeholder, runs an infinite tagline ticker, and uses 12 `:has()` rules (mostly for search and notification styling).
+
+#### 28.2.2 Page-reactive pure-CSS corner mascot (`@Renderfull`)
+
+@Renderfull's Zenless Zone Zero profile has a small Bangboo in the bottom-right corner, drawn and animated entirely in CSS (`.zz-boo { position: fixed; right: 22px; bottom: 14px; pointer-events: none; }`). About 200 of the profile's 238 `:has()` selectors tie it to the rest of the page: hovering bot cards, the avatar, Follow, Options, events, quests, or opening its dropdowns makes the mascot dance, hop, shiver, tilt, or look sad, and swaps its speech bubble. No JavaScript.
+
+Our profile mascot is **Ani and Grok Bot**. The same pattern can make them react to whatever part of Styx's profile a visitor hovers, for example:
+
+```css
+.profile-page-container:has(.pp-uc-follow-button:hover) .ag-mascot-bubble .ag-line { display: none; }
+.profile-page-container:has(.pp-uc-follow-button:hover) .ag-mascot-bubble .ag-line-follow { display: block; }
+.profile-page-container:has(.pp-cc-wrapper:hover) .ag-mascot { animation: ag-hop .6s ease-in-out infinite; }
+```
+
+Keep the mascot wrapper `pointer-events:none` so it never blocks site buttons.
+
+#### 28.2.3 Auto-dismissing boot / intro overlay (`@Renderfull`)
+
+The profile opens with an "INTER-KNOT // ESTABLISHING LINK" overlay that plays once and then disappears by itself. The overlay is `position:fixed` over the full screen with `pointer-events:none`, so it never blocks clicks, starts as `visibility:hidden`, and its keyframes reveal it and then hide it again at the end:
+
+```css
+.zz-intro { position: fixed; inset: 0; z-index: 60; pointer-events: none; visibility: hidden; animation: zz-in-vis 2.6s linear backwards; }
+@keyframes zz-in-vis { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .zz-intro { display: none !important; } }
+```
+
+(The brief described this as `forwards`; the live CSS uses `backwards` fill plus a final hidden keyframe. The result is the same: it plays once and ends hidden.)
+
+#### 28.2.4 Two-column split-screen desktop layout (`@_Mavuika_`)
+
+On desktop, @_Mavuika_'s monochrome profile shows the avatar, bio, three `<details>` dropdowns, and follow button as a left sidebar, with a dense six-column character grid on the right, instead of the usual stacked layout. The whole Janitor chrome is restyled black and white, with 29 `:has()` rules, 34 `backdrop-filter` rules, a grey `::selection`, and a sheen that sweeps across dropdowns, buttons, and card names on hover. Check the phone width too: a split layout has to stack on narrow screens.
+
+#### 28.2.5 Advanced profile styling and site-UI reskinning
+
+- **`clip-path` angled corners:** @Renderfull uses 17 `clip-path` rules, mostly `polygon()` chamfered corners such as `polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px))`, plus a starburst badge. @gohan-0509 uses `clip-path: inset(...)` slices for glitch effects.
+- **CSS `mask` and `backdrop-filter`:** frosted panels and shaped layers (Renderfull 10 `mask` rules; Mavuika 34 `backdrop-filter` rules).
+- **Custom `::selection`** colors to match the theme.
+- **Overriding Janitor's own classes:** `.profile-avatar` / `.pp-uc-avatar-container` (avatar frame, orbiting glow), `.pp-uc-follow-button`, `.pp-cc-*` (bot cards: idle pulse and hover light sweep on @gohan-0509), `.pp-tabs-*` (renamed tabs), `.pp-fl-*` (filters and search), and `.pp-top-bar-logo` (swapped branding). @gohan-0509 relabels the follower count with `.pp-uc-followers-count::after { content: " Vibers"; }` and adds `.pp-uc-title::after { content: "\25C6  VIBE STATION \25C6"; }`.
+- **Clean markup:** @gohan-0509's profile HTML is only `div`, `a`, `img`, `span`, and one `<style>`, with 10 custom `@keyframes` (`neon-flicker`, `scan-line`, `circuit-boot`, `avatar-orbit`, `card-signal-sweep`, ...).
+- Visitors can turn custom CSS off, so the profile text must still read without it, and overlays must keep `pointer-events:none`.
+
+### 28.3 Quick card vs. profile table for today's findings
+
+| Technique | Character card | Profile |
+|---|---|---|
+| Inline `animation:` with site keyframes (`shine`, `dot`, `jump`, `custom-flicker`) | Works | Works |
+| Custom `@keyframes` | No | Yes |
+| `<video>` with a direct MP4 | Works (verified live) | Not for profiles (same as `<audio>`) |
+| `<input type="checkbox">`, `<input type="range">`, `<select>`, `<progress>` | Works (verified live) | Yes |
+| `url('data:image/svg+xml,...')` textures and icons | Works | Works |
+| `writing-mode:vertical-rl`, `filter:` | Works | Works |
+| `<details open>` splash, `position:fixed` corner drawer | No (no `position:fixed`, no `<style>`) | Yes |
+| `:has()` page-reactive mascot | No | Yes |
+| Auto-dismissing boot overlay | No | Yes |
+| Split-screen sidebar layout, `.pp-*` reskin, relabeled counters | No | Yes |
 
 ---
 
