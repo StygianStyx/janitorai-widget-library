@@ -13,7 +13,7 @@
 
 <p align="center"><img src="https://ella.janitorai.com/media-approved/gmCKJqOtdVmSEgn81jz2I.webp" width="80%"></p>
 
-Copy-paste widgets (31 Underworld card widgets plus a 6-piece Nightmare Before Christmas collection), profile templates and a full showcase card for **JanitorAI** character descriptions and profile pages, plus **AniGrok's Guide**, the handbook behind them. Every file is standalone: open it, copy it, paste it. Every image is a labeled example (**EXAMPLE 1** to **EXAMPLE 15**) so you can see exactly which slot to swap.
+Copy-paste widgets (31 Underworld card widgets, 2 video widgets (gift unwrap reveal, TV channel switcher) plus a 6-piece Nightmare Before Christmas collection), profile templates and a full showcase card for **JanitorAI** character descriptions and profile pages, plus **AniGrok's Guide**, the handbook behind them. Every file is standalone: open it, copy it, paste it. Every image is a labeled example (**EXAMPLE 1** to **EXAMPLE 15**) so you can see exactly which slot to swap.
 
 Every widget is a .txt of raw HTML you open, copy and paste straight into JanitorAI.
 
@@ -66,6 +66,7 @@ Widgets are grouped into category folders inside [`widgets/`](widgets) (see the 
 | **Menus** | [`widgets/menus/`](widgets/menus) | 28 |
 | **Gauges** | [`widgets/gauges/`](widgets/gauges) | 26 |
 | **Pets** | [`widgets/pets/`](widgets/pets) | 23 |
+| **Video Players** | [`widgets/video-players/`](widgets/video-players) | 32, 33 |
 | **Full cards** | [`cards/`](cards) | Underworld showcase (Persephone), Hades showcase, Sovereign Couple, Nightmare Before Christmas collection, Pure Placeholder Card Template (male, female, standalone phones) |
 | **Profiles** | [`profiles/`](profiles) | Underworld & Spring, Blinking Corner Helper, Nightmare Before Christmas |
 | **Guide** | [`anigroks-guide/`](anigroks-guide) | AniGrok's Guide |
@@ -105,6 +106,10 @@ Widgets are grouped into category folders inside [`widgets/`](widgets) (see the 
 | 29 | **Household Group Chat** | [`group-chat.txt`](widgets/chats/29-household-group-chat/group-chat.txt) | <a href="widgets/chats/29-household-group-chat"><img src="widgets/chats/29-household-group-chat/preview.png" width="160"></a> |
 | 30 | **Charon Ferry Receipt** | [`receipt.txt`](widgets/maps-and-travel/30-ferry-receipt/receipt.txt) | <a href="widgets/maps-and-travel/30-ferry-receipt"><img src="widgets/maps-and-travel/30-ferry-receipt/preview.png" width="160"></a> |
 | 31 | **Hades & Persephone's Shared Desktop PC** (classic desktop, Sovereign Couple wallpaper, realistic icons) | [`desktop-pc.txt`](widgets/computers/31-shared-desktop-pc/desktop-pc.txt) | <a href="widgets/computers/31-shared-desktop-pc"><img src="widgets/computers/31-shared-desktop-pc/preview.png" width="160"></a> |
+| 32 | **Gift Unwrap → Video Reveal** (tap the wrapped gift to reveal a silent looping video; tap again to re-wrap) | [`gift-unwrap-video-reveal.txt`](widgets/video-players/32-gift-unwrap-video-reveal/gift-unwrap-video-reveal.txt) | <a href="widgets/video-players/32-gift-unwrap-video-reveal"><img src="widgets/video-players/32-gift-unwrap-video-reveal/preview.png" width="160"></a> |
+| 33 | **TV Video Channel Switcher** (STANDBY + 3 voiced video channels + POWER, pure HTML) | [`tv-video-channel-switcher.txt`](widgets/video-players/33-tv-video-channel-switcher/tv-video-channel-switcher.txt) | <a href="widgets/video-players/33-tv-video-channel-switcher"><img src="widgets/video-players/33-tv-video-channel-switcher/preview.png" width="160"></a> |
+
+> 🎬 **Video hosting warning (32, 33):** the `<video>` tag works on JanitorAI cards, but do **not** host MP4s on ImageKit's free tier (`ik.imagekit.io`). A public card that used it got `HTTP 429` (`Bandwidth Limit Exceeded`) and every video turned into a black box. Upload MP4s to **Catbox** and use the direct `https://files.catbox.moe/NAME.mp4` link, and always set `poster` to a still from the Janitor Media Library. How-to and pitfalls: [AniGrok's Guide, section 28.4](anigroks-guide/AniGroks_Guide.md#284-working-videos-pure-html-tv-channel-switchers-zero-height-summary-triggers--gift-unwrap-video-reveals-december-19-2026).
 
 ## 🎃 Nightmare Before Christmas collection
 
@@ -156,7 +161,7 @@ Blank templates with placeholder text and flat labeled example images, in [cards
 
 <img src="https://ella.janitorai.com/media-approved/o_LrsDKhEztA-Vg-1xJGB.webp" width="110" align="right">
 
-The full handbook: what JanitorAI strips, what survives, the cookbook for every widget here, animated profiles, writing the bot, lorebooks and scripts, import files, art and GIFs, and a pre-delivery checklist. 27 chapters with AniGrok and Grok Bot as your guides.
+The full handbook: what JanitorAI strips, what survives, the cookbook for every widget here, animated profiles, writing the bot, lorebooks and scripts, import files, art and GIFs, and a pre-delivery checklist. 28 chapters with AniGrok and Grok Bot as your guides.
 
 ➡️ [`anigroks-guide/`](anigroks-guide) &#183; [Table of contents](anigroks-guide/README.md)
 
@@ -224,12 +229,12 @@ Every file in `widgets/` and `cards/` (including `cards/nightmare-before-christm
 
 ```
 janitorai-widget-library/
-├── anigroks-guide/        AniGrok's Guide (27 chapters) + table of contents
-├── widgets/               31 standalone card widgets (01-31), grouped into category folders:
+├── anigroks-guide/        AniGrok's Guide (28 chapters) + table of contents
+├── widgets/               33 standalone card widgets (01-33), grouped into category folders:
 │   phones/ computers/ photo-frames/ photo-galleries/ music-players/
 │   jukeboxes/ record-players/ wristbands/ mood-rings/ doors-and-vaults/
 │   boards/ tabs-and-info-blocks/ helpers/ games-and-tickets/
-│   maps-and-travel/ chats/ tickers/ menus/ gauges/ pets/
+│   maps-and-travel/ chats/ tickers/ menus/ gauges/ pets/ video-players/
 │                          (each widget keeps its own numbered folder, README and preview.png)
 ├── cards/                 themed full cards, one subfolder each:
 │                          hades-showcase-card/, persephone-showcase-card/, sovereign-couple-card/,

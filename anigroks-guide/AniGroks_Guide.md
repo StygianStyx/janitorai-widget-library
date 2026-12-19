@@ -3372,6 +3372,145 @@ On desktop, @_Mavuika_'s monochrome profile shows the avatar, bio, three `<detai
 | Auto-dismissing boot overlay | No | Yes |
 | Split-screen sidebar layout, `.pp-*` reskin, relabeled counters | No | Yes |
 
+
+### 28.4 Working Videos, Pure-HTML TV Channel Switchers, Zero-Height Summary Triggers & Gift-Unwrap Video Reveals (December 19, 2026)
+
+Source: a live public character card (the "Emma Carter" Christmas card) whose description uses four `<video>` players, a CRT TV with channel buttons and a power button, and a gift box that unwraps into a looping video. Its saved HTML was loaded in headless Chrome and every control was clicked, at desktop and phone widths. Styx also tested the live card and found that **a lot of it doesn't actually work**: unwrapping the gift shows a black box, and the intro videos won't play.
+
+> ### ⚠️ CRITICAL VIDEO HOSTING WARNING
+> **The `<video>` technique works on JanitorAI cards. The videos on that card are dead because of where they are hosted.**
+> All four of its MP4s are on ImageKit (`ik.imagekit.io`). On December 19, 2026 every one of them returned **`HTTP 429`** with the body **`Bandwidth Limit Exceeded`** (an HTML error page instead of a video). The browser can't decode that, so the `<video>` shows only its `background:#000`: a black box.
+>
+> - **Do NOT host card MP4s on ImageKit's free tier.** Once a card gets traffic, its bandwidth cap turns every video into a dead black box.
+> - **Use Catbox direct links instead:** `https://files.catbox.moe/NAME.mp4` (up to 200 MB per file; the same host our cards already use for MP3s), or another direct-link host/CDN that doesn't throttle bandwidth.
+> - **Always add a `poster`:** `poster="https://ella.janitorai.com/media-approved/....webp"`, a still frame uploaded to the Janitor Media Library. Tested in Chrome: when the MP4 fails with 429, a `<video>` with a poster still displays the poster, so viewers see a picture instead of a black box, both before playback and if the video fails.
+> - Check a link before delivery: `curl -sI https://files.catbox.moe/NAME.mp4` must show `200` and `content-type: video/mp4`. Check again after the card is public.
+
+#### 28.4.1 The two `<video>` patterns that work on cards
+
+Both use a direct `.mp4` URL in `src`. No `<source>`, no `<iframe>`, no YouTube or Vimeo embeds. Cards only; profiles strip players.
+
+**Silent autoplaying loop** (background or reveal video):
+
+```html
+<video autoplay muted loop playsinline preload="auto" poster="https://ella.janitorai.com/media-approved/POSTER.webp" src="https://files.catbox.moe/LOOP.mp4" style="display:block;width:100%;height:100%;object-fit:cover;background:#000;"></video>
+```
+
+- Autoplay is only allowed by browsers when the video is **muted**, so loops must keep `muted`.
+- `playsinline` keeps iPhones from opening the video fullscreen.
+- `object-fit:cover` fills the frame and crops the edges. A muted loop with these attributes was verified autoplaying in headless Chrome.
+
+**Voiced video the viewer starts:**
+
+```html
+<video controls playsinline preload="metadata" poster="https://ella.janitorai.com/media-approved/POSTER.webp" src="https://files.catbox.moe/CLIP.mp4" style="display:block;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:auto;"></video>
+```
+
+- `controls` shows the native play, seek, volume and fullscreen bar. `preload="metadata"` loads only the header until the viewer presses play.
+- `object-fit:contain` shows the whole picture, letterboxed on black.
+- This updates 28.1.2's "never autoplay": **muted** autoplay loops work; autoplay with sound is blocked by browsers.
+
+#### 28.4.2 The zero-height `<summary>` button (`height:0;overflow:visible`)
+
+A `<summary>` with `height:0` takes up no space, but with `overflow:visible` a child can stick out of it and still be clicked, and clicking it still opens or closes the `<details>`. That lets a button drawn in one part of a stacked layout control a `<details>` whose content sits somewhere else.
+
+```html
+<details name="user-content-tv-ch" style="grid-area:1/1;align-self:start;margin:0;">
+  <summary style="list-style:none;display:block;height:0;overflow:visible;padding:0;margin:0;border:0;pointer-events:none;">
+    <span style="display:block;height:0;overflow:visible;pointer-events:none;">
+      <span style="pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:110px;height:26px;margin-left:calc(100% + 10px);margin-top:60px;opacity:0;">CH 01</span>
+    </span>
+  </summary>
+  <!-- this channel's screen + caption -->
+</details>
+```
+
+How to build it so it doesn't break:
+
+1. Give the `<summary>` and its wrapper `pointer-events:none`, and only the button `pointer-events:auto`, so the invisible summary never blocks clicks.
+2. Make the button `display:inline-flex` (or `inline-block`). A `display:block` button inside a `height:0` summary collapses its top margin through the summary and pushes the summary, and everything after it, down the page.
+3. Don't `float` the button. A floated button shortens the content below it and breaks the layout.
+4. Move the button with `margin-top` / `margin-left`, never `position:absolute` (stripped on cards). `opacity:0` makes the hit area invisible so the drawn button underneath shows through.
+5. If several `<details>` each carry a button, stack those `<details>` in the **same grid cell** (`grid-area:1/1`). Otherwise later `<details>` start below the earlier one's open content and their buttons drift down.
+
+#### 28.4.3 Letting other layers react to a `<details>` opening (container-query state sensor)
+
+Cards can't use selectors, so the Emma card passes "open or closed" to neighbouring layers with container query units:
+
+```html
+<div style="display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;isolation:isolate;">
+  <div style="grid-area:1/1;container-type:size;overflow:visible;pointer-events:none;">
+    <div style="height:calc(100cqw * 3 / 4);display:grid;grid-template-columns:minmax(0,1fr);">
+      <!-- a layer that appears when opened -->
+      <div style="grid-area:1/1;opacity:clamp(0,2 * tan(atan2(100cqh,2px)),1);transition:opacity .8s ease;">...</div>
+      <!-- a layer that disappears when opened -->
+      <div style="grid-area:1/1;pointer-events:none;opacity:clamp(0,1 - clamp(0,2 * tan(atan2(100cqh,2px)),1),1);transition:opacity .45s ease;">...</div>
+    </div>
+  </div>
+  <details style="grid-area:1/1;align-self:start;margin:0;pointer-events:none;">
+    <summary style="display:block;list-style:none;height:0;overflow:visible;cursor:pointer;padding:0;margin:0;border:0;">
+      <div style="width:100%;height:calc(100cqw * 3 / 4);pointer-events:auto;font-size:0;line-height:0;">&nbsp;</div>
+    </summary>
+    <div style="height:2px;overflow:hidden;font-size:0;line-height:0;">&nbsp;</div>
+  </details>
+  <div style="grid-area:2/1;height:calc(100cqw * 3 / 4);pointer-events:none;font-size:0;line-height:0;">&nbsp;</div>
+</div>
+```
+
+- Row 1 is only as tall as the `<details>`. Closed, the summary is 0 high, so the size container is 0 px tall. Open, the 2 px sensor `<div>` shows, so it is 2 px tall.
+- `clamp(0, 2 * tan(atan2(100cqh, 2px)), 1)` is **0 when closed and 1 when open**. The inverse form is 1 when closed and 0 when open. Use the value as `opacity`, or inside `calc()` for `scale`, `translate` or `rotate`.
+- The row-2 spacer is what gives the widget its visible height, because row 1 is 0 to 2 px tall and the layers overflow it visibly.
+- Verified in Chrome on the Emma card's gift and postcard. It needs `container-type:size` and `tan()`/`atan2()` (Chrome 111+, Safari 15.4+, Firefox 108+).
+
+#### 28.4.4 Gift unwrap → autoplaying video reveal
+
+The gift stacks a looping video layer, a CSS-built 3D gift box, ribbon bow, tag and "tap to unwrap" pill in one grid cell. One `<details>` has a zero-height summary whose child is a transparent sheet covering the whole box, so tapping anywhere on the box toggles it. Opening flips the sensor from 0 to 1: the box, bow and tag fade out, and the video layer fades in showing `<video autoplay muted loop>`. Tapping again re-wraps it.
+
+In Chrome the original gift **does open and close correctly** (video layer opacity 0 → 1 → 0). What the viewer sees after unwrapping is black only because the MP4 host returns 429. **Fix: host the loop on Catbox and add a `poster`.**
+
+Ready-made template: [`widgets/video-players/32-gift-unwrap-video-reveal/`](../widgets/video-players/32-gift-unwrap-video-reveal).
+
+#### 28.4.5 Pure-HTML TV / multi-channel video switcher
+
+How the Emma card's TV is built (no JavaScript, no `<style>`):
+
+- Four channel `<details name="user-content-tv-ch">`: a DVD idle screen plus CH 01 to CH 03, each holding a voiced `<video controls>`. They share one `name`, so they act as an exclusive accordion: opening one closes the others. They are stacked in the same grid cell, so each channel's screen lands in the same spot.
+- Each channel's `<summary>` is a zero-height summary whose button is pushed onto the TV's right-hand button panel with `margin-top`.
+- Each channel's content holds the screen and a caption card under the TV.
+- A separate **POWER** `<details open>` (no `name`, so it is independent) feeds the state sensor in 28.4.3, which dims and collapses the screen when power is off.
+
+In Chrome, the original TV's channel buttons, channel switching and power button **all respond correctly**, and the video is the element under the pointer, so its controls are reachable. The videos themselves fail only because of the 429 host.
+
+Traps found on that TV and while rebuilding it:
+
+| Trap | What happens | Do this instead |
+|---|---|---|
+| ImageKit MP4 links | `429 Bandwidth Limit Exceeded`, black screen, Play does nothing | Catbox MP4 + `poster` |
+| No `poster` | A failed or not-yet-played video is a black box | Always set `poster` to a Media Library still |
+| `pointer-events:none` on a parent `<details>` | It is **inherited**: videos and buttons inside stop receiving clicks | Put `pointer-events:auto` on every `<video>` and button. Check with `document.elementFromPoint()` over the play button: it must return the `VIDEO` |
+| Fixed-pixel `margin-top` on buttons | Buttons only line up while everything above them keeps the same height | Use offsets relative to the panel, and test at phone width |
+| Power effect built on the container sensor | More moving parts; depends on `tan()`/`atan2()` support | Put the channels **inside** the power `<details open>`. Closing power hides them natively and shows the standby screen behind |
+| Switching channels or powering off | A hidden video **keeps playing**, so its sound continues until the clip ends | Keep voiced clips short; cards have no JavaScript to pause them |
+
+Ready-made template: [`widgets/video-players/33-tv-video-channel-switcher/`](../widgets/video-players/33-tv-video-channel-switcher). It was click-tested in headless Chrome at 900 px and 400 px: STANDBY, CH 01, CH 02, CH 03, POWER off and POWER on all land on their buttons and switch correctly; the video is clickable and plays; the poster shows when an MP4 fails.
+
+#### 28.4.6 Other techniques on that card (all responded in Chrome)
+
+- **Voice mood tabs** (three `<details name="user-content-emma-voice">` with zero-height summaries; buttons placed side by side with `margin-left`).
+- **Postcard flip**: the same state sensor drives `rotateY(180deg)` on a `preserve-3d` card with `backface-visibility:hidden` faces; the handwritten words fade in one by one (about 3 s).
+- **Polaroid snapshots**: a horizontal swipe strip (`overflow-x:auto; scroll-snap-type:x mandatory`), each polaroid a `<details>` that opens a handwritten note under the photo.
+- **Checklists**: `<label>` + `<input type="checkbox" style="accent-color:...">`; **`<meter>`** score bar.
+- **Dropdowns**: courier note, fears, after hours, playlist (`<details>` + styled `<summary>`).
+- **Decoration**: `<ruby>`/`<rt>` subtitles under quotes, `<fieldset>`/`<legend>` case file, `<marquee>` quote ticker, `column-count` TV-guide columns, receipt with zigzag torn edges (`mask` + `conic-gradient`), `corner-shape`, plaid and stripe backgrounds, `writing-mode:vertical-rl` side labels, and **SMIL-animated SVG inside `data:image/svg+xml` backgrounds** (falling snow, pulsing glow, swinging ornaments, moving dashed border lights) which animate without CSS keyframes.
+
+#### 28.4.7 Video checklist before delivery
+
+1. Every MP4 URL returns `200` and `video/mp4` (Catbox or another non-throttled direct host; never ImageKit free tier).
+2. Every `<video>` has a `poster` from the Janitor Media Library.
+3. Loops: `autoplay muted loop playsinline`. Voiced clips: `controls playsinline preload="metadata"`.
+4. Every `<video>` under a `pointer-events:none` ancestor has `pointer-events:auto`.
+5. Click every channel, power, unwrap and re-wrap, at desktop and phone width, after saving and refreshing.
+
 ---
 
 ## Appendix: Where an animated GIF fits (library examples)

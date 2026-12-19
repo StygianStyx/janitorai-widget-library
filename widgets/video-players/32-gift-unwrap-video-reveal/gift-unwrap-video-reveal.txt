@@ -1,0 +1,27 @@
+<div style="container-type:inline-size;width:100%;max-width:720px;margin:0 auto;box-sizing:border-box;padding:clamp(12px,2.6cqw,20px);border-radius:16px;background:linear-gradient(160deg,#1d1a2e,#0d0b16);border:2px solid #c9a227;color:#f5efe0;font-family:Georgia,'Times New Roman',serif;">
+<div style="text-align:center;margin:0 0 12px;font-family:Consolas,'Courier New',monospace;font-size:clamp(10px,1.8cqw,12px);font-weight:800;letter-spacing:.18em;color:#f3d97e;">&#127873; TAP THE GIFT TO UNWRAP</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;isolation:isolate;border-radius:14px;overflow:hidden;border:2px solid #6b4a2e;background:#0b0a12;">
+<div style="grid-area:1/1;container-type:size;overflow:visible;pointer-events:none;">
+<div style="height:calc(100cqw * 3 / 4);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;isolation:isolate;background:#000;">
+<div id="user-content-gift-video-layer" style="grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);background:#000;opacity:clamp(0,2 * tan(atan2(100cqh,2px)),1);transition:opacity .8s ease .2s;">
+<video autoplay muted loop playsinline preload="auto" poster="https://ella.janitorai.com/media-approved/REPLACE_WITH_POSTER.webp" src="https://files.catbox.moe/REPLACE_WITH_LOOP.mp4" style="grid-area:1/1;display:block;width:100%;height:100%;object-fit:cover;background:#000;"></video>
+<div style="grid-area:1/1;align-self:end;justify-self:start;margin:0 0 clamp(8px,1.8cqw,14px) clamp(8px,1.8cqw,14px);"><span style="display:inline-block;padding:4px 10px;border-radius:4px;background:linear-gradient(180deg,#f3d97e,#c9a227);color:#2b1b12;font-family:Consolas,'Courier New',monospace;font-size:clamp(9px,1.5cqw,11px);font-weight:900;letter-spacing:.1em;">&#9733; UNWRAPPED</span></div>
+<div style="grid-area:1/1;align-self:start;justify-self:end;margin:clamp(8px,1.8cqw,14px) clamp(8px,1.8cqw,14px) 0 0;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(11,10,18,.85);border:1px solid #c9a227;color:#f3d97e;font-family:Consolas,'Courier New',monospace;font-size:clamp(9px,1.5cqw,11px);font-weight:800;letter-spacing:.1em;">&#8634; TAP TO RE-WRAP</span></div>
+</div>
+<div id="user-content-gift-cover-layer" style="grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);pointer-events:none;opacity:clamp(0,1 - clamp(0,2 * tan(atan2(100cqh,2px)),1),1);transition:opacity .45s ease;">
+<div style="grid-area:1/1;background:radial-gradient(circle at 50% 45%,#2a2440 0%,#0b0a12 78%);"></div>
+<div style="grid-area:1/1;align-self:center;justify-self:center;margin-top:-4cqw;width:34cqw;height:34cqw;display:grid;grid-template-columns:minmax(0,1fr);animation:jump 3s ease-in-out infinite;">
+<div style="grid-area:1/1;border-radius:6px;background:linear-gradient(90deg,transparent 43%,#f3d97e 43% 57%,transparent 57%),linear-gradient(180deg,transparent 43%,#f3d97e 43% 57%,transparent 57%),linear-gradient(145deg,#b91c1c,#7f1d1d);border:2px solid #c9a227;box-shadow:0 18px 36px rgba(0,0,0,.6);"></div>
+<div style="grid-area:1/1;align-self:start;height:16%;margin:-5% -3% 0;border-radius:5px;background:linear-gradient(90deg,transparent 44%,#f3d97e 44% 56%,transparent 56%),linear-gradient(145deg,#dc2626,#991b1b);border:2px solid #f3d97e;"></div>
+</div>
+<div style="grid-area:1/1;align-self:end;justify-self:center;margin-bottom:clamp(10px,2.4cqw,18px);"><span style="display:inline-block;padding:6px 16px;border-radius:999px;background:linear-gradient(135deg,#f3d97e,#c9a227);color:#2b1b12;border:2px solid #f5efe0;font-family:Consolas,'Courier New',monospace;font-size:clamp(10px,1.7cqw,12px);font-weight:900;letter-spacing:.12em;box-shadow:0 0 20px rgba(201,162,39,.6);animation:dot 1.6s ease-in-out infinite;">&#127873; TAP TO UNWRAP</span></div>
+</div>
+</div>
+</div>
+<details id="user-content-gift" style="grid-area:1/1;align-self:start;margin:0;pointer-events:none;">
+<summary style="display:block;list-style:none;height:0;overflow:visible;cursor:pointer;padding:0;margin:0;border:0;"><div style="width:100%;height:calc(100cqw * 3 / 4);pointer-events:auto;font-size:0;line-height:0;">&nbsp;</div></summary>
+<div style="height:2px;overflow:hidden;font-size:0;line-height:0;">&nbsp;</div>
+</details>
+<div style="grid-area:2/1;height:calc(100cqw * 3 / 4);pointer-events:none;font-size:0;line-height:0;">&nbsp;</div>
+</div>
+</div>
