@@ -1,7 +1,5 @@
 # 📺 TV Video Channel Switcher (33)
 
-![Preview](./preview.png)
-
 A retro TV with a side panel of buttons: **STANDBY**, **CH 01**, **CH 02**, **CH 03** and **POWER**. Each channel shows its own voiced video with native controls and a caption card underneath. Only one channel shows at a time. POWER turns the screen off to the standby picture, and on again. Pure HTML, no JavaScript, no `<style>`.
 
 **File to copy:** [`tv-video-channel-switcher.txt`](tv-video-channel-switcher.txt) (open it, click **Raw**, copy everything, paste into your character's Description)

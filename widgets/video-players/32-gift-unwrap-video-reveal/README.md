@@ -1,7 +1,5 @@
 # 🎁 Gift Unwrap → Video Reveal (32)
 
-![Preview](./preview.png)
-
 A wrapped gift box drawn in pure CSS. Tap anywhere on the box and the wrapping fades away to reveal a silent looping video with an "UNWRAPPED" label and a "TAP TO RE-WRAP" pill. Tap again to wrap it back up. No JavaScript and no `<style>`: the open/closed state reaches the layers through a `container-type:size` box and `clamp(0, 2 * tan(atan2(100cqh, 2px)), 1)`.
 
 **File to copy:** [`gift-unwrap-video-reveal.txt`](gift-unwrap-video-reveal.txt) (open it, click **Raw**, copy everything, paste into your character's Description)
